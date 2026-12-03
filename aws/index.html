@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governed Data Lake Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an instructor-led lab manual students follow step by step
+   IDEA an engineering datasheet: cobalt title strip, exact panels, dense reference tables
+   PICTURE the full pipeline diagram, On-Prem to Gold with Lake Formation governing, large under the title
+   COLOUR white ground, near-black ink, cobalt #1240e0 lead, pale #eef2ff zones, bronze/silver/gold only in the diagram
+   TYPE Space Grotesk 600 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: cobalt strip with title and figures, diagram full width beneath, then sticky contents rail beside the manual; phone: title, diagram, collapsible contents, manual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#10131c,#e8ebf5);--mute:light-dark(#4a5163,#a3aac0);--rule:light-dark(#d9deea,#262c40);--zone:light-dark(#eef2ff,#121a33);--cobalt:#1240e0;--link:light-dark(#1240e0,#8ea6ff);--code:#0d1224;--codeink:#e6e9f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cobalt);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:#dfe6ff}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28)}
+.figs div{background:var(--cobalt);padding:12px 14px}
+.figs b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#dfe6ff}
+.diagram{background:#f6f8ff;border-bottom:1px solid var(--rule)}
+.diagram .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center}
+.diagram pre.mermaid{margin:0;background:transparent;overflow-x:auto;text-align:center;color:#10131c}
+.flow{list-style:none;margin:0;padding:0;color:#10131c;font-size:15px}
+.flow li{padding:10px 0 10px 14px;border-left:4px solid var(--c);margin-bottom:6px;background:#fff}
+.flow b{font-family:"Space Grotesk",sans-serif;display:block}
+.main .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.rail summary{font:600 15px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;list-style:none}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.rail a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.35}
+.rail a:hover,.rail a.on{color:var(--link);border-left-color:var(--cobalt)}
+article{max-width:860px}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;border-top:4px solid var(--ink);padding-top:18px;margin:56px 0 18px}
+article h2:first-child{margin-top:0}
+article h3{font:600 21px/1.25 "Space Grotesk",sans-serif;margin:34px 0 10px}
+article h4{font:600 17px/1.3 "Space Grotesk",sans-serif;margin:26px 0 8px;color:var(--link)}
+article hr{border:0;margin:0}
+article p,article li{max-width:72ch}
+article code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0 20px}
+.code pre{background:var(--code);color:var(--codeink);padding:16px 18px;margin:0;overflow-x:auto;border-radius:4px;border-left:4px solid var(--cobalt)}
+.code pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;background:#26304f;color:#e6e9f5;border:1px solid #3a4670;border-radius:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{background:#34407a}.copy:focus-visible{outline:2px solid #8ea6ff;outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px Inter,sans-serif;text-align:left;background:var(--zone);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote.note{margin:18px 0;padding:12px 18px;background:var(--zone);border-left:4px solid var(--cobalt)}
+blockquote.note p{margin:6px 0}
+.answers{margin-top:16px;border:1px solid var(--rule);padding:10px 16px}
+.answers summary{font-weight:600;cursor:pointer;min-height:32px}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#8ea6ff}
+.hljs-string{color:#9be2a8}
+.hljs-comment{color:#8890a8;font-style:italic}
+.hljs-number,.hljs-variable,.hljs-template-variable{color:#ffc58a}
+.hljs-title,.hljs-function,.hljs-attr{color:#f3a4ff}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media(max-width:900px){.strip .wrap,.diagram .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static;max-height:none;border:1px solid var(--rule);padding:4px 14px}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px}.flow li{margin:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="band strip">
+  <div class="wrap">
+    <div>
+      <h1>Building a governed data lake on AWS</h1>
+      <p class="lede">An instructor-led, hands-on lab: replicate an on-prem database into S3, refine it through Bronze, Silver and Gold with AWS Glue, explore raw data in Athena, and lock it all down with AWS Lake Formation.</p>
+    </div>
+    <div class="figs">
+      <div><b>11 labs</b><span>plus concepts module</span></div>
+      <div><b>≈ 7 hours</b><span>one training day</span></div>
+      <div><b>3 layers</b><span>Bronze · Silver · Gold</span></div>
+      <div><b>6 services</b><span>DMS, Glue, S3, Athena, RDS, Lake Formation</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band diagram" aria-label="Architecture">
+  <div class="wrap">
+    <pre class="mermaid">flowchart LR
+    subgraph SRC[&quot;On-Prem Sources (simulated)&quot;]
+        direction TB
+        PG[(&quot;PostgreSQL&lt;br/&gt;salesdb&quot;)]
+        CSV[&quot;state_region.csv&quot;]
+    end
+
+    subgraph ING[&quot;Ingestion&quot;]
+        direction TB
+        DMS[&quot;AWS DMS&lt;br/&gt;Full Load + CDC&quot;]
+        GLI[&quot;Glue Job&lt;br/&gt;dl-ingest-files&quot;]
+    end
+
+    subgraph LAKE[&quot;S3 Data Lake&quot;]
+        direction LR
+        BRZ[(&quot;🥉 Bronze&lt;br/&gt;raw, as-is&quot;)]
+        SLV[(&quot;🥈 Silver&lt;br/&gt;clean, latest state&quot;)]
+        GLD[(&quot;🥇 Gold&lt;br/&gt;facts, dims, aggregates&quot;)]
+    end
+
+    ATH[&quot;🔍 Athena&lt;br/&gt;explore raw data&quot;]
+    CAT[&quot;Glue Data Catalog&quot;]
+    LF[&quot;🔐 Lake Formation&lt;br/&gt;grants, LF-Tags,&lt;br/&gt;column &amp; row security&quot;]
+    BI[&quot;Athena / QuickSight&lt;br/&gt;business users&quot;]
+
+    PG --&gt; DMS --&gt; BRZ
+    CSV --&gt; GLI --&gt; BRZ
+    BRZ --&gt;|&quot;Glue ETL&lt;br/&gt;bronze_to_silver&quot;| SLV
+    SLV --&gt;|&quot;Glue ETL&lt;br/&gt;silver_to_gold&quot;| GLD
+    BRZ ==&gt; ATH
+    GLD --&gt; BI
+    BRZ -.-&gt; CAT
+    SLV -.-&gt; CAT
+    GLD -.-&gt; CAT
+    LF -.governs.-&gt; CAT
+    LF -.governs.-&gt; ATH
+    LF -.governs.-&gt; BI
+
+    classDef bronze fill:#cd7f32,stroke:#7a4a1a,color:#fff
+    classDef silver fill:#c0c0c0,stroke:#666,color:#000
+    classDef gold fill:#ffd700,stroke:#b8860b,color:#000
+    classDef gov fill:#e1bee7,stroke:#4a148c,color:#000
+    classDef ath fill:#c8e6c9,stroke:#1b5e20,color:#000
+    class BRZ bronze
+    class SLV silver
+    class GLD gold
+    class LF,CAT gov
+    class ATH,BI ath
+</pre>
+    <ol class="flow">
+      <li style="--c:#cd7f32"><b>Bronze</b>DMS (full load + CDC) and a Glue file job land raw data. Analysts profile it in Athena, PII hidden.</li>
+      <li style="--c:#9a9a9a"><b>Silver</b>Glue keeps the latest version of each row, cleans values and quarantines bad rows.</li>
+      <li style="--c:#d4a900"><b>Gold</b>Glue builds dimensions, a fact table and a daily sales aggregate.</li>
+      <li style="--c:#7b3fa0"><b>Lake Formation</b>Grants, LF-Tags and row filters decide who reads what. Users need no S3 access.</li>
+    </ol>
+  </div>
+</section>
+
+<main class="band main">
+  <div class="wrap">
+    <nav class="rail" aria-label="Contents">
+      <details id="toc" open><summary>Contents</summary><ol><li><a href="#0-about-this-tutorial">About this tutorial</a></li><li><a href="#module-1-concepts-instructor-talk-track">Module 1 · Concepts (instructor talk track)</a></li><li><a href="#lab-1-environment-setup">Lab 1 · Environment setup</a></li><li><a href="#lab-2-lake-formation-foundation">Lab 2 · Lake Formation foundation</a></li><li><a href="#lab-3-simulated-on-prem-source-rds-postgresql">Lab 3 · Simulated on-prem source (RDS PostgreSQL)</a></li><li><a href="#lab-4-ingest-to-bronze">Lab 4 · Ingest to Bronze</a></li><li><a href="#lab-5-catalog-bronze-with-a-crawler">Lab 5 · Catalog Bronze with a crawler</a></li><li><a href="#lab-6-explore-bronze-with-athena-with-pii-hidden">Lab 6 · Explore Bronze with Athena, with PII hidden</a></li><li><a href="#lab-7-bronze-silver-with-glue-etl">Lab 7 · Bronze → Silver with Glue ETL</a></li><li><a href="#lab-8-silver-gold-with-glue-etl">Lab 8 · Silver → Gold with Glue ETL</a></li><li><a href="#lab-9-scale-governance-with-lf-tags-and-row-filters">Lab 9 · Scale governance with LF-Tags and row filters</a></li><li><a href="#lab-10-cdc-end-to-end-then-automate-with-a-glue-workflow">Lab 10 · CDC end to end, then automate with a Glue Workflow</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#lab-11-cleanup">Lab 11 · Cleanup</a></li><li><a href="#going-further">Going further</a></li><li><a href="#knowledge-check">Knowledge check</a></li></ol></details>
+    </nav>
+    <article><h2 id="0-about-this-tutorial">0. About this tutorial</h2>
+<h3 id="what-you-will-build">What you will build</h3>
+<p>A working <strong>medallion data lake</strong> on Amazon S3 that:</p>
+<ol>
+<li>Pulls data from an "on-prem" PostgreSQL database with <strong>AWS DMS</strong> (full load + ongoing change data capture).</li>
+<li>Pulls a reference file (CSV) with an <strong>AWS Glue</strong> ingest job.</li>
+<li>Lands everything raw in <strong>Bronze</strong>, where analysts can explore it with <strong>Amazon Athena</strong> before it is transformed.</li>
+<li>Cleans and de-duplicates the data into <strong>Silver</strong> with a Glue ETL job.</li>
+<li>Builds business-ready facts, dimensions and aggregates in <strong>Gold</strong> with a second Glue ETL job.</li>
+<li>Protects all of it with <strong>AWS Lake Formation</strong>: registered locations, database and table grants, hidden PII columns, LF-Tags and row filters.</li>
+<li>Runs end to end as a <strong>Glue Workflow</strong>.</li>
+</ol>
+<p>The architecture diagram at the top of this page shows the full pipeline.</p>
+<h3 id="learning-objectives">Learning objectives</h3>
+<p>By the end, students can:</p>
+<ul>
+<li>Explain the medallion (Bronze / Silver / Gold) pattern and what belongs in each layer.</li>
+<li>Replicate a relational database to S3 with DMS, including CDC.</li>
+<li>Catalog raw data with a Glue crawler and query it with Athena.</li>
+<li>Write Glue PySpark jobs that de-duplicate CDC data, clean it and build a star schema.</li>
+<li>Explain why Lake Formation replaces S3 bucket policies for data access, and set it up.</li>
+<li>Hide PII columns, filter rows and grant access by tag instead of by table.</li>
+</ul>
+<h3 id="suggested-agenda-one-full-day">Suggested agenda (one full day)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Topic</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Concepts: data lake, medallion, Lake Formation</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Lab 1</td>
+<td>Environment: buckets, IAM roles</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Lab 2</td>
+<td>Lake Formation foundation</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Lab 3</td>
+<td>Simulated on-prem source (RDS PostgreSQL)</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Lab 4</td>
+<td>Ingest to Bronze: DMS + Glue file ingest</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>Lab 5</td>
+<td>Catalog Bronze with a crawler</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>Lab 6</td>
+<td>Explore Bronze with Athena (PII hidden)</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>Lab 7</td>
+<td>Bronze → Silver Glue ETL</td>
+<td>50 min</td>
+</tr>
+<tr>
+<td>Lab 8</td>
+<td>Silver → Gold Glue ETL</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>Lab 9</td>
+<td>LF-Tags and row-level security</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>Lab 10</td>
+<td>CDC end-to-end + Glue Workflow</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Lab 11</td>
+<td>Cleanup</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>An AWS account where you are an administrator (a sandbox or training account, <strong>not production</strong>: Lab 2 changes account-wide Lake Formation settings).</li>
+<li>AWS CloudShell (recommended) or a terminal with AWS CLI v2.</li>
+<li>Basic SQL and basic Python.</li>
+</ul>
+<h3 id="cost-note">Cost note</h3>
+<p>RDS <code>db.t3.micro</code>, a DMS <code>dms.t3.medium</code> instance and a few short Glue runs. Expect a few dollars for the day <strong>if you complete Lab 11 (cleanup)</strong>. DMS and RDS bill by the hour while running.</p>
+<hr />
+<h2 id="module-1-concepts-instructor-talk-track">Module 1: Concepts (instructor talk track)</h2>
+<p><strong>Data lake</strong>: one S3 store for all data, in open formats (Parquet), with the schema kept separately in a catalog. Compute (Glue, Athena, EMR, Redshift Spectrum) is separate from storage.</p>
+<p><strong>Medallion layers</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Contents</th>
+<th>Who uses it</th>
+<th>Rule of thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bronze</td>
+<td>Exact copy of the source, plus load metadata (<code>op</code>, <code>dms_commit_ts</code>, <code>ingest_ts</code>)</td>
+<td>Data engineers, analysts doing profiling</td>
+<td>Never edit; append only; can always replay from here</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>Cleaned, typed, de-duplicated, latest state per key; bad rows quarantined</td>
+<td>Data engineers, data scientists</td>
+<td>One table per business entity</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>Facts, dimensions, aggregates shaped for questions</td>
+<td>Analysts, BI, executives</td>
+<td>Built for reading, not for storing history</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why Lake Formation?</strong> Without it, access is controlled by IAM + S3 bucket policies, which only understand <em>files</em>. You cannot say "this analyst can read the <code>customers</code> table but not the <code>email</code> column" with an S3 policy. Lake Formation adds a permission layer on the <strong>catalog</strong> (databases, tables, columns, rows). When an engine like Athena runs a query, Lake Formation checks the grant and hands the engine short-lived credentials to read only the allowed data. Users then need <strong>no S3 permissions at all</strong> on the lake.</p>
+<p>Key Lake Formation terms:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data lake administrator</td>
+<td>The principal that can grant anything in Lake Formation</td>
+</tr>
+<tr>
+<td>Registered location</td>
+<td>An S3 path Lake Formation manages access to</td>
+</tr>
+<tr>
+<td>Data location permission</td>
+<td>Permission to create tables that point at a registered path</td>
+</tr>
+<tr>
+<td><code>IAMAllowedPrincipals</code></td>
+<td>Legacy compatibility group that lets plain IAM policies keep working. We switch it off so Lake Formation is in charge</td>
+</tr>
+<tr>
+<td>LF-Tag</td>
+<td>A key/value label on databases, tables and columns; grants can target tags instead of names</td>
+</tr>
+<tr>
+<td>Data cells filter</td>
+<td>A saved row filter and/or column list on a table</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lab-1-environment-setup">Lab 1: Environment setup</h2>
+<p>Open <strong>AWS CloudShell</strong> in the region you will use for the whole day (examples use <code>us-east-1</code>).</p>
+<h3 id="11-variables">1.1 Variables</h3>
+<p>Run this at the start of <strong>every</strong> CloudShell session (CloudShell forgets variables when it restarts).</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">export AWS_REGION=us-east-1
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export PREFIX=tini-dl                      # change if you share an account
+export LAKE_BUCKET=${PREFIX}-lake-${ACCOUNT_ID}
+export ATHENA_BUCKET=${PREFIX}-athena-${ACCOUNT_ID}
+export GLUE_ROLE=${PREFIX}-glue-role
+export DMS_S3_ROLE=${PREFIX}-dms-s3-role
+echo $LAKE_BUCKET $ATHENA_BUCKET
+</code></pre></div>
+<h3 id="12-buckets-and-folder-layout">1.2 Buckets and folder layout</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 mb s3://$LAKE_BUCKET
+aws s3 mb s3://$ATHENA_BUCKET
+
+aws s3api put-public-access-block --bucket $LAKE_BUCKET \
+  --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+</code></pre></div>
+<p>Layout we will use:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>s3://&lt;LAKE_BUCKET&gt;/
+├── landing/        files dropped by source systems (CSV)
+├── bronze/
+│   ├── dms/        written by DMS  (bronze/dms/public/&lt;table&gt;/)
+│   └── files/      written by the Glue ingest job
+├── silver/
+├── gold/
+└── scripts/        Glue job scripts
+</code></pre></div>
+<h3 id="13-iam-role-for-glue-jobs-and-crawlers">1.3 IAM role for Glue (jobs and crawlers)</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; glue-trust.json &lt;&lt;'EOF'
+{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,
+ &quot;Principal&quot;:{&quot;Service&quot;:&quot;glue.amazonaws.com&quot;},&quot;Action&quot;:&quot;sts:AssumeRole&quot;}]}
+EOF
+
+aws iam create-role --role-name $GLUE_ROLE --assume-role-policy-document file://glue-trust.json
+aws iam attach-role-policy --role-name $GLUE_ROLE \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole
+
+cat &gt; glue-inline.json &lt;&lt;EOF
+{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;s3:GetObject&quot;,&quot;s3:PutObject&quot;,&quot;s3:DeleteObject&quot;,&quot;s3:ListBucket&quot;],
+  &quot;Resource&quot;:[&quot;arn:aws:s3:::${LAKE_BUCKET}&quot;,&quot;arn:aws:s3:::${LAKE_BUCKET}/*&quot;]},
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;lakeformation:GetDataAccess&quot;],&quot;Resource&quot;:&quot;*&quot;}]}
+EOF
+aws iam put-role-policy --role-name $GLUE_ROLE --policy-name lake-access \
+  --policy-document file://glue-inline.json
+
+export GLUE_ROLE_ARN=arn:aws:iam::${ACCOUNT_ID}:role/${GLUE_ROLE}
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> the Glue role has IAM permission to touch S3, <em>and</em> it will need Lake Formation grants (Lab 2). Both checks must pass. Lake Formation never grants more than IAM allows; it narrows access.</p>
+</blockquote>
+<h3 id="14-iam-roles-for-dms">1.4 IAM roles for DMS</h3>
+<p>DMS needs a role it uses to write to S3, plus a role with the <strong>exact name</strong> <code>dms-vpc-role</code> to manage networking. Skip the <code>dms-vpc-role</code> commands if the role already exists in the account.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; dms-trust.json &lt;&lt;'EOF'
+{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,
+ &quot;Principal&quot;:{&quot;Service&quot;:&quot;dms.amazonaws.com&quot;},&quot;Action&quot;:&quot;sts:AssumeRole&quot;}]}
+EOF
+
+aws iam create-role --role-name dms-vpc-role --assume-role-policy-document file://dms-trust.json
+aws iam attach-role-policy --role-name dms-vpc-role \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AmazonDMSVPCManagementRole
+
+aws iam create-role --role-name $DMS_S3_ROLE --assume-role-policy-document file://dms-trust.json
+cat &gt; dms-s3.json &lt;&lt;EOF
+{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;s3:PutObject&quot;,&quot;s3:DeleteObject&quot;,&quot;s3:PutObjectTagging&quot;],
+  &quot;Resource&quot;:&quot;arn:aws:s3:::${LAKE_BUCKET}/bronze/dms/*&quot;},
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;s3:ListBucket&quot;],&quot;Resource&quot;:&quot;arn:aws:s3:::${LAKE_BUCKET}&quot;}]}
+EOF
+aws iam put-role-policy --role-name $DMS_S3_ROLE --policy-name bronze-write \
+  --policy-document file://dms-s3.json
+
+export DMS_S3_ROLE_ARN=arn:aws:iam::${ACCOUNT_ID}:role/${DMS_S3_ROLE}
+</code></pre></div>
+<h3 id="15-an-analyst-user-for-labs-6-and-9">1.5 An analyst user (for Labs 6 and 9)</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws iam create-user --user-name dl-analyst
+aws iam create-login-profile --user-name dl-analyst \
+  --password 'ChangeMe-Analyst-2026!' --password-reset-required
+
+cat &gt; analyst.json &lt;&lt;EOF
+{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;athena:StartQueryExecution&quot;,&quot;athena:GetQueryExecution&quot;,
+   &quot;athena:GetQueryResults&quot;,&quot;athena:StopQueryExecution&quot;,&quot;athena:GetWorkGroup&quot;,
+   &quot;athena:ListWorkGroups&quot;,&quot;athena:ListQueryExecutions&quot;,&quot;athena:ListDataCatalogs&quot;,
+   &quot;athena:ListDatabases&quot;,&quot;athena:ListTableMetadata&quot;,&quot;athena:GetTableMetadata&quot;,
+   &quot;athena:GetDatabase&quot;,&quot;athena:GetDataCatalog&quot;],&quot;Resource&quot;:&quot;*&quot;},
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;glue:GetDatabase&quot;,&quot;glue:GetDatabases&quot;,&quot;glue:GetTable&quot;,
+   &quot;glue:GetTables&quot;,&quot;glue:GetPartition&quot;,&quot;glue:GetPartitions&quot;,&quot;glue:BatchGetPartition&quot;],
+  &quot;Resource&quot;:&quot;*&quot;},
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;lakeformation:GetDataAccess&quot;],&quot;Resource&quot;:&quot;*&quot;},
+ {&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:[&quot;s3:GetObject&quot;,&quot;s3:PutObject&quot;,&quot;s3:ListBucket&quot;,&quot;s3:GetBucketLocation&quot;],
+  &quot;Resource&quot;:[&quot;arn:aws:s3:::${ATHENA_BUCKET}&quot;,&quot;arn:aws:s3:::${ATHENA_BUCKET}/*&quot;]}]}
+EOF
+aws iam put-user-policy --user-name dl-analyst --policy-name athena-analyst \
+  --policy-document file://analyst.json
+
+export ANALYST_ARN=arn:aws:iam::${ACCOUNT_ID}:user/dl-analyst
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> look closely at the analyst policy. It has <strong>no S3 access to the lake bucket</strong>, only to the Athena results bucket. Every byte the analyst reads from the lake will come through Lake Formation.</p>
+</blockquote>
+<h3 id="16-athena-workgroup">1.6 Athena workgroup</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; wg.json &lt;&lt;EOF
+{&quot;ResultConfiguration&quot;:{&quot;OutputLocation&quot;:&quot;s3://${ATHENA_BUCKET}/results/&quot;},
+ &quot;EnforceWorkGroupConfiguration&quot;:true}
+EOF
+aws athena create-work-group --name dl-analysts --configuration file://wg.json
+</code></pre></div>
+<p>✅ <strong>Checkpoint:</strong> <code>aws s3 ls</code> shows both buckets; <code>aws iam get-role --role-name $GLUE_ROLE</code> succeeds.</p>
+<hr />
+<h2 id="lab-2-lake-formation-foundation">Lab 2: Lake Formation foundation</h2>
+<blockquote class="note">
+<p>⚠️ Run this lab <strong>before</strong> creating any databases. The settings below only apply to databases and tables created afterwards.</p>
+</blockquote>
+<h3 id="21-make-yourself-the-data-lake-administrator-and-switch-off-iam-only-mode">2.1 Make yourself the data lake administrator and switch off IAM-only mode</h3>
+<p>Find <strong>your</strong> principal ARN:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text
+</code></pre></div>
+<ul>
+<li>If it looks like <code>arn:aws:iam::&lt;acct&gt;:user/&lt;name&gt;</code>, use it as is.</li>
+<li>If it looks like <code>arn:aws:sts::&lt;acct&gt;:assumed-role/&lt;RoleName&gt;/&lt;session&gt;</code>, convert it to the <strong>role</strong> ARN: <code>arn:aws:iam::&lt;acct&gt;:role/&lt;RoleName&gt;</code> (for SSO roles, include the path, e.g. <code>role/aws-reserved/sso.amazonaws.com/&lt;RoleName&gt;</code>).</li>
+</ul>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">export ADMIN_ARN=&lt;your user or role ARN&gt;
+
+cat &gt; lf-settings.json &lt;&lt;EOF
+{&quot;DataLakeAdmins&quot;:[{&quot;DataLakePrincipalIdentifier&quot;:&quot;${ADMIN_ARN}&quot;}],
+ &quot;CreateDatabaseDefaultPermissions&quot;:[],
+ &quot;CreateTableDefaultPermissions&quot;:[]}
+EOF
+aws lakeformation put-data-lake-settings --data-lake-settings file://lf-settings.json
+</code></pre></div>
+<p>Console equivalent: <strong>Lake Formation → Administration → Administrative roles and tasks → Add administrator</strong>, then <strong>Data Catalog settings → untick both "Use only IAM access control…" boxes</strong>.</p>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> emptying the two default-permission lists removes <code>IAMAllowedPrincipals</code> from new databases and tables. From now on, a principal sees a table only if Lake Formation says so.</p>
+</blockquote>
+<h3 id="22-register-the-lake-locations">2.2 Register the lake locations</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">for layer in bronze silver gold; do
+  aws lakeformation register-resource \
+    --resource-arn arn:aws:s3:::${LAKE_BUCKET}/${layer} \
+    --use-service-linked-role
+done
+aws lakeformation list-resources --query 'ResourceInfoList[].ResourceArn'
+</code></pre></div>
+<h3 id="23-create-one-database-per-layer">2.3 Create one database per layer</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">for layer in bronze silver gold; do
+  aws glue create-database --database-input \
+    &quot;{\&quot;Name\&quot;:\&quot;${layer}_db\&quot;,\&quot;LocationUri\&quot;:\&quot;s3://${LAKE_BUCKET}/${layer}/\&quot;}&quot;
+done
+</code></pre></div>
+<h3 id="24-grant-the-glue-role-what-it-needs">2.4 Grant the Glue role what it needs</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">for layer in bronze silver gold; do
+  # create tables that point at this layer's S3 path
+  aws lakeformation grant-permissions \
+    --principal DataLakePrincipalIdentifier=$GLUE_ROLE_ARN \
+    --permissions DATA_LOCATION_ACCESS \
+    --resource &quot;{\&quot;DataLocation\&quot;:{\&quot;ResourceArn\&quot;:\&quot;arn:aws:s3:::${LAKE_BUCKET}/${layer}\&quot;}}&quot;
+
+  # create / alter tables in the database
+  aws lakeformation grant-permissions \
+    --principal DataLakePrincipalIdentifier=$GLUE_ROLE_ARN \
+    --permissions ALL \
+    --resource &quot;{\&quot;Database\&quot;:{\&quot;Name\&quot;:\&quot;${layer}_db\&quot;}}&quot;
+
+  # read / write every table in the database (current and future)
+  aws lakeformation grant-permissions \
+    --principal DataLakePrincipalIdentifier=$GLUE_ROLE_ARN \
+    --permissions ALL \
+    --resource &quot;{\&quot;Table\&quot;:{\&quot;DatabaseName\&quot;:\&quot;${layer}_db\&quot;,\&quot;TableWildcard\&quot;:{}}}&quot;
+done
+</code></pre></div>
+<h3 id="25-let-yourself-query-the-tables">2.5 Let yourself query the tables</h3>
+<p>Being a data lake administrator lets you <em>grant</em> anything, but it does not let you <em>read</em> tables that another principal (the Glue role) creates. Grant yourself read access so you can check each lab's output in Athena:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">for layer in bronze silver gold; do
+  aws lakeformation grant-permissions \
+    --principal DataLakePrincipalIdentifier=$ADMIN_ARN \
+    --permissions SELECT DESCRIBE \
+    --resource &quot;{\&quot;Table\&quot;:{\&quot;DatabaseName\&quot;:\&quot;${layer}_db\&quot;,\&quot;TableWildcard\&quot;:{}}}&quot;
+done
+</code></pre></div>
+<p>✅ <strong>Checkpoint:</strong> <strong>Lake Formation → Data permissions</strong> lists the Glue role on all three databases. <strong>Data lake locations</strong> lists three paths.</p>
+<hr />
+<h2 id="lab-3-simulated-on-prem-source-rds-postgresql">Lab 3: Simulated on-prem source (RDS PostgreSQL)</h2>
+<p>In real projects the source is in your data center and DMS reaches it over <strong>VPN or Direct Connect</strong>. In class we use an RDS PostgreSQL instance as a stand-in; DMS treats it the same way.</p>
+<h3 id="31-parameter-group-with-logical-replication-needed-for-cdc">3.1 Parameter group with logical replication (needed for CDC)</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws rds create-db-parameter-group --db-parameter-group-name ${PREFIX}-pg16-cdc \
+  --db-parameter-group-family postgres16 --description &quot;logical replication for DMS CDC&quot;
+aws rds modify-db-parameter-group --db-parameter-group-name ${PREFIX}-pg16-cdc \
+  --parameters &quot;ParameterName=rds.logical_replication,ParameterValue=1,ApplyMethod=pending-reboot&quot;
+</code></pre></div>
+<h3 id="32-create-the-database-console">3.2 Create the database (console)</h3>
+<p><strong>RDS → Create database</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td>PostgreSQL 16</td>
+</tr>
+<tr>
+<td>Template</td>
+<td>Free tier / Dev-Test</td>
+</tr>
+<tr>
+<td>DB identifier</td>
+<td><code>tini-dl-source</code></td>
+</tr>
+<tr>
+<td>Master username / password</td>
+<td><code>dl_admin</code> / choose one and note it</td>
+</tr>
+<tr>
+<td>Instance</td>
+<td><code>db.t3.micro</code>, 20 GB</td>
+</tr>
+<tr>
+<td>Public access</td>
+<td><strong>Yes</strong> (class only), security group allows port 5432 from <strong>your IP only</strong></td>
+</tr>
+<tr>
+<td>Additional configuration → Initial database name</td>
+<td><code>salesdb</code></td>
+</tr>
+<tr>
+<td>DB parameter group</td>
+<td><code>tini-dl-pg16-cdc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>When the status is <strong>Available</strong>, note the <strong>endpoint</strong>.</p>
+<h3 id="33-load-sample-data">3.3 Load sample data</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sudo dnf install -y postgresql15
+export PGHOST=&lt;rds-endpoint&gt; PGUSER=dl_admin PGDATABASE=salesdb PGPASSWORD='&lt;password&gt;'
+psql -c &quot;show rds.logical_replication;&quot;     # must say: on
+</code></pre></div>
+<p>Save as <code>seed.sql</code> and run <code>psql -f seed.sql</code>. The data is <strong>messy on purpose</strong>: mixed case, stray spaces, null phones and a few zero-quantity orders give Bronze exploration and Silver cleaning something to find.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">DROP TABLE IF EXISTS orders, products, customers;
+
+CREATE TABLE customers (
+  customer_id int PRIMARY KEY,
+  first_name  varchar(50),
+  last_name   varchar(50),
+  email       varchar(100),
+  phone       varchar(20),
+  city        varchar(50),
+  state       varchar(20),
+  created_at  timestamp
+);
+INSERT INTO customers
+SELECT g,
+       (ARRAY['john','MARY',' ravi','Ana','li '])[1 + g % 5],
+       (ARRAY['smith','Patel','GARCIA','lee','Brown'])[1 + g % 5],
+       ' User' || g || '@Example.COM ',
+       CASE WHEN g % 7 = 0 THEN NULL
+            ELSE '(555) 01' || lpad(g::text, 2, '0') || '-' || lpad((g * 7 % 10000)::text, 4, '0') END,
+       (ARRAY['Austin','Dallas','Newark','Chicago','Seattle'])[1 + g % 5],
+       (ARRAY['tx','TX ','nj','il','Wa'])[1 + g % 5],
+       now() - (g || ' days')::interval
+FROM generate_series(1, 50) g;
+
+CREATE TABLE products (
+  product_id   int PRIMARY KEY,
+  product_name varchar(100),
+  category     varchar(50),
+  unit_price   numeric(10,2)
+);
+INSERT INTO products VALUES
+ (1,'Laptop Pro 14',' electronics',1299.00), (2,'Wireless Mouse','Electronics ',24.99),
+ (3,'Standing Desk','FURNITURE',449.00),       (4,'Office Chair','furniture',289.50),
+ (5,'Coffee Beans 1kg','grocery',18.75),       (6,'Green Tea 100ct','Grocery',9.99),
+ (7,'Noise-Cancel Headphones','electronics',199.00), (8,'Desk Lamp','Furniture',39.90),
+ (9,'Water Bottle','outdoors',14.50),          (10,'Hiking Backpack','OUTDOORS ',89.00);
+
+CREATE TABLE orders (
+  order_id    int PRIMARY KEY,
+  customer_id int,
+  product_id  int,
+  quantity    int,
+  order_ts    timestamp,
+  status      varchar(20)
+);
+INSERT INTO orders
+SELECT g,
+       1 + (g * 13) % 50,
+       1 + (g * 7) % 10,
+       CASE WHEN g % 50 = 0 THEN 0 ELSE 1 + g % 4 END,          -- 10 bad rows (quantity 0)
+       now() - ((g % 30) || ' days')::interval - ((g % 24) || ' hours')::interval,
+       (ARRAY['Completed','SHIPPED','pending ','completed','Cancelled'])[1 + g % 5]
+FROM generate_series(1, 500) g;
+
+SELECT 'customers', count(*) FROM customers UNION ALL
+SELECT 'products',  count(*) FROM products  UNION ALL
+SELECT 'orders',    count(*) FROM orders;
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Why primary keys?</strong> PostgreSQL CDC needs a key to describe which row an UPDATE or DELETE changed. Tables without one only replicate inserts.</p>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> counts are 50, 10, 500.</p>
+<hr />
+<h2 id="lab-4-ingest-to-bronze">Lab 4: Ingest to Bronze</h2>
+<h3 id="4a-database-bronze-with-aws-dms">4A. Database → Bronze with AWS DMS</h3>
+<h4 id="4a1-replication-instance-console">4A.1 Replication instance (console)</h4>
+<p><strong>DMS → Replication instances → Create</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>tini-dl-dms</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>dms.t3.medium</code></td>
+</tr>
+<tr>
+<td>Engine version</td>
+<td>latest default</td>
+</tr>
+<tr>
+<td>Multi-AZ</td>
+<td>Dev or test (single AZ)</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>20 GB</td>
+</tr>
+<tr>
+<td>VPC</td>
+<td>same VPC as the RDS instance</td>
+</tr>
+<tr>
+<td>Publicly accessible</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then edit the <strong>RDS security group</strong> to allow port 5432 from the <strong>DMS replication instance's security group</strong>.</p>
+<h4 id="4a2-source-endpoint-postgresql">4A.2 Source endpoint (PostgreSQL)</h4>
+<p><strong>DMS → Endpoints → Create endpoint → Source</strong>: engine PostgreSQL, server = RDS endpoint, port 5432, database <code>salesdb</code>, user <code>dl_admin</code>. Click <strong>Run test</strong> against <code>tini-dl-dms</code> → must show <em>successful</em>.</p>
+<h4 id="4a3-target-endpoint-s3-bronze">4A.3 Target endpoint (S3 Bronze)</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; s3-target.json &lt;&lt;EOF
+{&quot;ServiceAccessRoleArn&quot;:&quot;${DMS_S3_ROLE_ARN}&quot;,
+ &quot;BucketName&quot;:&quot;${LAKE_BUCKET}&quot;,
+ &quot;BucketFolder&quot;:&quot;bronze/dms&quot;,
+ &quot;DataFormat&quot;:&quot;parquet&quot;,
+ &quot;ParquetVersion&quot;:&quot;parquet-2-0&quot;,
+ &quot;ParquetTimestampInMillisecond&quot;:true,
+ &quot;IncludeOpForFullLoad&quot;:true,
+ &quot;TimestampColumnName&quot;:&quot;dms_commit_ts&quot;}
+EOF
+aws dms create-endpoint --endpoint-identifier tini-dl-bronze \
+  --endpoint-type target --engine-name s3 --s3-settings file://s3-target.json
+</code></pre></div>
+<p>What the settings do:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DataFormat: parquet</code></td>
+<td>Columnar files, cheap to scan with Athena</td>
+</tr>
+<tr>
+<td><code>IncludeOpForFullLoad</code></td>
+<td>Adds an <code>Op</code> column (<code>I</code>, <code>U</code>, <code>D</code>) to full-load rows too, so every Bronze row has the same shape</td>
+</tr>
+<tr>
+<td><code>TimestampColumnName</code></td>
+<td>Adds <code>dms_commit_ts</code>: when the change happened. Silver uses it to pick the latest version of each row</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test this endpoint from the console as well.</p>
+<h4 id="4a4-migration-task-full-load-cdc">4A.4 Migration task: full load + CDC</h4>
+<p><strong>DMS → Database migration tasks → Create</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifier</td>
+<td><code>tini-dl-salesdb-to-bronze</code></td>
+</tr>
+<tr>
+<td>Instance / source / target</td>
+<td><code>tini-dl-dms</code> / PostgreSQL source / <code>tini-dl-bronze</code></td>
+</tr>
+<tr>
+<td>Migration type</td>
+<td><strong>Migrate existing data and replicate ongoing changes</strong></td>
+</tr>
+<tr>
+<td>Table mappings → Selection rule</td>
+<td>schema <code>public</code>, table <code>%</code>, action <strong>Include</strong></td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Automatically on create</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the task shows <strong>Load complete, replication ongoing</strong>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 ls s3://$LAKE_BUCKET/bronze/dms/public/ --recursive
+# bronze/dms/public/customers/LOAD00000001.parquet
+# bronze/dms/public/orders/LOAD00000001.parquet
+# bronze/dms/public/products/LOAD00000001.parquet
+</code></pre></div>
+<p>Leave the task running; Lab 10 uses it for CDC.</p>
+<h3 id="4b-file-bronze-with-a-glue-job">4B. File → Bronze with a Glue job</h3>
+<h4 id="4b1-drop-the-file-in-landing">4B.1 Drop the file in landing</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; state_region.csv &lt;&lt;'EOF'
+state,region
+TX,South
+nj ,Northeast
+IL,Midwest
+wa,West
+CA,West
+NY,Northeast
+EOF
+aws s3 cp state_region.csv s3://$LAKE_BUCKET/landing/state_region/state_region.csv
+</code></pre></div>
+<h4 id="4b2-the-ingest-job">4B.2 The ingest job</h4>
+<p>Save as <code>ingest_files_to_bronze.py</code>. It copies the file <strong>as is</strong> (no cleaning, which is Silver's job) and only adds load metadata.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
+from awsglue.utils import getResolvedOptions
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from pyspark.context import SparkContext
+from pyspark.sql import functions as F
+
+args = getResolvedOptions(sys.argv, [&quot;JOB_NAME&quot;, &quot;LAKE_BUCKET&quot;])
+glue = GlueContext(SparkContext.getOrCreate())
+spark = glue.spark_session
+job = Job(glue)
+job.init(args[&quot;JOB_NAME&quot;], args)
+bucket = args[&quot;LAKE_BUCKET&quot;]
+
+df = (spark.read.option(&quot;header&quot;, &quot;true&quot;)
+      .csv(f&quot;s3://{bucket}/landing/state_region/&quot;)
+      .withColumn(&quot;ingest_ts&quot;, F.current_timestamp())
+      .withColumn(&quot;source_file&quot;, F.input_file_name()))
+
+df.write.mode(&quot;overwrite&quot;).parquet(f&quot;s3://{bucket}/bronze/files/state_region/&quot;)
+print(f&quot;rows written: {df.count()}&quot;)
+job.commit()
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 cp ingest_files_to_bronze.py s3://$LAKE_BUCKET/scripts/
+
+aws glue create-job --name dl-ingest-files --role $GLUE_ROLE_ARN \
+  --glue-version 5.0 --worker-type G.1X --number-of-workers 2 \
+  --command Name=glueetl,ScriptLocation=s3://$LAKE_BUCKET/scripts/ingest_files_to_bronze.py,PythonVersion=3 \
+  --default-arguments &quot;{\&quot;--LAKE_BUCKET\&quot;:\&quot;${LAKE_BUCKET}\&quot;}&quot;
+
+aws glue start-job-run --job-name dl-ingest-files
+</code></pre></div>
+<p>✅ <strong>Checkpoint:</strong> <code>aws s3 ls s3://$LAKE_BUCKET/bronze/files/state_region/</code> shows Parquet files.</p>
+<hr />
+<h2 id="lab-5-catalog-bronze-with-a-crawler">Lab 5: Catalog Bronze with a crawler</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; crawler-targets.json &lt;&lt;EOF
+{&quot;S3Targets&quot;:[
+  {&quot;Path&quot;:&quot;s3://${LAKE_BUCKET}/bronze/dms/public/&quot;},
+  {&quot;Path&quot;:&quot;s3://${LAKE_BUCKET}/bronze/files/&quot;}]}
+EOF
+aws glue create-crawler --name dl-bronze-crawler --role $GLUE_ROLE_ARN \
+  --database-name bronze_db --targets file://crawler-targets.json
+aws glue start-crawler --name dl-bronze-crawler
+</code></pre></div>
+<p>After about a minute:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws glue get-tables --database-name bronze_db --query 'TableList[].Name'
+# [&quot;customers&quot;, &quot;orders&quot;, &quot;products&quot;, &quot;state_region&quot;]
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> the crawler could create tables only because of the Lab 2 grants (<code>DATA_LOCATION_ACCESS</code> on <code>bronze/</code> and <code>ALL</code> on <code>bronze_db</code>). Ask the class to predict what happens if you revoke one of them and re-run. (Answer: the crawler fails with <em>Insufficient Lake Formation permission(s)</em>.)</p>
+</blockquote>
+<hr />
+<h2 id="lab-6-explore-bronze-with-athena-with-pii-hidden">Lab 6: Explore Bronze with Athena, with PII hidden</h2>
+<p>The goal: analysts see the <strong>raw</strong> data before any transformation, so they can spot quality issues early, but they never see customer email or phone numbers.</p>
+<h3 id="61-grant-the-analyst-bronze-access-minus-pii">6.1 Grant the analyst Bronze access minus PII</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions DESCRIBE --resource '{&quot;Database&quot;:{&quot;Name&quot;:&quot;bronze_db&quot;}}'
+
+for t in orders products state_region; do
+  aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+    --permissions SELECT \
+    --resource &quot;{\&quot;Table\&quot;:{\&quot;DatabaseName\&quot;:\&quot;bronze_db\&quot;,\&quot;Name\&quot;:\&quot;$t\&quot;}}&quot;
+done
+
+# customers: every column EXCEPT email and phone
+aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions SELECT \
+  --resource '{&quot;TableWithColumns&quot;:{&quot;DatabaseName&quot;:&quot;bronze_db&quot;,&quot;Name&quot;:&quot;customers&quot;,
+               &quot;ColumnWildcard&quot;:{&quot;ExcludedColumnNames&quot;:[&quot;email&quot;,&quot;phone&quot;]}}}'
+</code></pre></div>
+<h3 id="62-profile-the-raw-data-sign-in-as-dl-analyst-workgroup-dl-analysts">6.2 Profile the raw data (sign in as <code>dl-analyst</code>, workgroup <code>dl-analysts</code>)</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 1. What did DMS land? Every full-load row has op = 'I'
+SELECT op, count(*) AS rows FROM bronze_db.orders GROUP BY op;
+
+-- 2. Inconsistent status values: needs standardizing in Silver
+SELECT status, count(*) FROM bronze_db.orders GROUP BY status ORDER BY 2 DESC;
+
+-- 3. Inconsistent state codes: needs trim + upper in Silver
+SELECT state, length(state) AS len, count(*) FROM bronze_db.customers GROUP BY 1, 2;
+
+-- 4. Invalid quantities: Silver must quarantine these
+SELECT * FROM bronze_db.orders WHERE quantity &lt;= 0;
+
+-- 5. Category casing in products
+SELECT DISTINCT category FROM bronze_db.products;
+
+-- 6. Try the hidden column
+SELECT email FROM bronze_db.customers LIMIT 5;
+</code></pre></div>
+<p>Query 6 fails with a column-not-found or permission error, and <code>SELECT *</code> on <code>customers</code> returns every column except <code>email</code> and <code>phone</code>.</p>
+<h3 id="63-class-discussion-write-the-cleaning-spec">6.3 Class discussion: write the cleaning spec</h3>
+<p>From what the queries found, agree on the Silver rules as a class. This becomes the spec for Lab 7:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Issue found in Bronze</th>
+<th>Silver rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>customers</td>
+<td>names in mixed case, extra spaces</td>
+<td><code>initcap(trim())</code></td>
+</tr>
+<tr>
+<td>customers</td>
+<td>email with spaces and capitals</td>
+<td><code>lower(trim())</code></td>
+</tr>
+<tr>
+<td>customers</td>
+<td><code>tx</code>, <code>TX</code>, <code>Wa</code></td>
+<td><code>upper(trim())</code></td>
+</tr>
+<tr>
+<td>customers</td>
+<td>phone formatted <code>(555) 0101-0007</code></td>
+<td>keep digits only; null if empty</td>
+</tr>
+<tr>
+<td>products</td>
+<td>category casing and spaces</td>
+<td><code>initcap(trim())</code></td>
+</tr>
+<tr>
+<td>orders</td>
+<td><code>Completed</code>, <code>completed</code>, <code>pending</code></td>
+<td><code>lower(trim())</code></td>
+</tr>
+<tr>
+<td>orders</td>
+<td><code>quantity &lt;= 0</code></td>
+<td>send to quarantine, not to Silver</td>
+</tr>
+<tr>
+<td>all</td>
+<td>CDC can produce several versions of a row</td>
+<td>keep the latest per key; drop deletes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lab-7-bronze-silver-with-glue-etl">Lab 7: Bronze → Silver with Glue ETL</h2>
+<p>Save as <code>bronze_to_silver.py</code>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
+from awsglue.utils import getResolvedOptions
+from awsglue.context import GlueContext
+from awsglue.dynamicframe import DynamicFrame
+from awsglue.job import Job
+from pyspark.context import SparkContext
+from pyspark.sql import functions as F, Window
+
+args = getResolvedOptions(sys.argv, [&quot;JOB_NAME&quot;, &quot;LAKE_BUCKET&quot;])
+glue = GlueContext(SparkContext.getOrCreate())
+spark = glue.spark_session
+job = Job(glue)
+job.init(args[&quot;JOB_NAME&quot;], args)
+bucket = args[&quot;LAKE_BUCKET&quot;]
+
+
+def read(db, table):
+    &quot;&quot;&quot;Read through the Data Catalog, so Lake Formation permissions apply.&quot;&quot;&quot;
+    return glue.create_dynamic_frame.from_catalog(database=db, table_name=table).toDF()
+
+
+def latest_state(df, key):
+    &quot;&quot;&quot;DMS writes one row per change. Keep the newest version of each key; drop deleted keys.&quot;&quot;&quot;
+    w = Window.partitionBy(key).orderBy(F.col(&quot;dms_commit_ts&quot;).cast(&quot;timestamp&quot;).desc())
+    return (df.withColumn(&quot;_rn&quot;, F.row_number().over(w))
+              .filter(&quot;_rn = 1&quot;)
+              .filter(F.col(&quot;op&quot;) != &quot;D&quot;)
+              .drop(&quot;_rn&quot;, &quot;op&quot;, &quot;dms_commit_ts&quot;))
+
+
+def write(df, db, table, partition_keys=None):
+    &quot;&quot;&quot;Replace the table's files and create/update the catalog table.&quot;&quot;&quot;
+    path = f&quot;s3://{bucket}/{db.replace('_db', '')}/{table}/&quot;
+    glue.purge_s3_path(path, {&quot;retentionPeriod&quot;: 0})
+    sink = glue.getSink(connection_type=&quot;s3&quot;, path=path, enableUpdateCatalog=True,
+                        updateBehavior=&quot;UPDATE_IN_DATABASE&quot;,
+                        partitionKeys=partition_keys or [])
+    sink.setFormat(&quot;glueparquet&quot;)
+    sink.setCatalogInfo(catalogDatabase=db, catalogTableName=table)
+    sink.writeFrame(DynamicFrame.fromDF(df, glue, table))
+    print(f&quot;{db}.{table}: {df.count()} rows&quot;)
+
+
+# ---------- customers ----------
+customers = latest_state(read(&quot;bronze_db&quot;, &quot;customers&quot;), &quot;customer_id&quot;)
+phone_digits = F.regexp_replace(&quot;phone&quot;, &quot;[^0-9]&quot;, &quot;&quot;)
+customers = customers.select(
+    F.col(&quot;customer_id&quot;).cast(&quot;int&quot;),
+    F.initcap(F.trim(&quot;first_name&quot;)).alias(&quot;first_name&quot;),
+    F.initcap(F.trim(&quot;last_name&quot;)).alias(&quot;last_name&quot;),
+    F.lower(F.trim(&quot;email&quot;)).alias(&quot;email&quot;),
+    F.when(F.length(phone_digits) &gt; 0, phone_digits).alias(&quot;phone&quot;),
+    F.initcap(F.trim(&quot;city&quot;)).alias(&quot;city&quot;),
+    F.upper(F.trim(&quot;state&quot;)).alias(&quot;state&quot;),
+    F.col(&quot;created_at&quot;).cast(&quot;timestamp&quot;),
+)
+write(customers, &quot;silver_db&quot;, &quot;customers&quot;)
+
+# ---------- products ----------
+products = latest_state(read(&quot;bronze_db&quot;, &quot;products&quot;), &quot;product_id&quot;).select(
+    F.col(&quot;product_id&quot;).cast(&quot;int&quot;),
+    F.trim(&quot;product_name&quot;).alias(&quot;product_name&quot;),
+    F.initcap(F.trim(&quot;category&quot;)).alias(&quot;category&quot;),
+    F.col(&quot;unit_price&quot;).cast(&quot;decimal(10,2)&quot;),
+)
+write(products, &quot;silver_db&quot;, &quot;products&quot;)
+
+# ---------- orders (with data-quality quarantine) ----------
+orders = latest_state(read(&quot;bronze_db&quot;, &quot;orders&quot;), &quot;order_id&quot;).select(
+    F.col(&quot;order_id&quot;).cast(&quot;int&quot;),
+    F.col(&quot;customer_id&quot;).cast(&quot;int&quot;),
+    F.col(&quot;product_id&quot;).cast(&quot;int&quot;),
+    F.col(&quot;quantity&quot;).cast(&quot;int&quot;),
+    F.col(&quot;order_ts&quot;).cast(&quot;timestamp&quot;),
+    F.lower(F.trim(&quot;status&quot;)).alias(&quot;status&quot;),
+).withColumn(&quot;order_date&quot;, F.to_date(&quot;order_ts&quot;)) \
+ .withColumn(&quot;order_month&quot;, F.date_format(&quot;order_ts&quot;, &quot;yyyy-MM&quot;))
+
+is_valid = (F.col(&quot;quantity&quot;) &gt; 0) &amp; F.col(&quot;customer_id&quot;).isNotNull() &amp; F.col(&quot;product_id&quot;).isNotNull()
+rejected = orders.filter(~is_valid).withColumn(&quot;reject_reason&quot;, F.lit(&quot;quantity&lt;=0 or missing key&quot;))
+rejected.write.mode(&quot;overwrite&quot;).parquet(f&quot;s3://{bucket}/silver/_quarantine/orders/&quot;)
+print(f&quot;quarantined orders: {rejected.count()}&quot;)
+
+write(orders.filter(is_valid), &quot;silver_db&quot;, &quot;orders&quot;, partition_keys=[&quot;order_month&quot;])
+
+# ---------- state_region (from the file feed) ----------
+state_region = (read(&quot;bronze_db&quot;, &quot;state_region&quot;)
+                .select(F.upper(F.trim(&quot;state&quot;)).alias(&quot;state&quot;),
+                        F.initcap(F.trim(&quot;region&quot;)).alias(&quot;region&quot;))
+                .dropDuplicates([&quot;state&quot;]))
+write(state_region, &quot;silver_db&quot;, &quot;state_region&quot;)
+
+job.commit()
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 cp bronze_to_silver.py s3://$LAKE_BUCKET/scripts/
+aws glue create-job --name dl-bronze-to-silver --role $GLUE_ROLE_ARN \
+  --glue-version 5.0 --worker-type G.1X --number-of-workers 2 \
+  --command Name=glueetl,ScriptLocation=s3://$LAKE_BUCKET/scripts/bronze_to_silver.py,PythonVersion=3 \
+  --default-arguments &quot;{\&quot;--LAKE_BUCKET\&quot;:\&quot;${LAKE_BUCKET}\&quot;}&quot;
+aws glue start-job-run --job-name dl-bronze-to-silver
+</code></pre></div>
+<p>Watch the run in <strong>Glue → ETL jobs → dl-bronze-to-silver → Runs</strong>, and read the printed row counts in the CloudWatch output log.</p>
+<h3 id="verify-as-admin-in-athena">Verify (as admin, in Athena)</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT status, count(*) FROM silver_db.orders GROUP BY status;          -- 4 clean values
+SELECT DISTINCT state FROM silver_db.customers;                         -- TX, NJ, IL, WA
+SELECT count(*) FROM silver_db.orders;                                  -- 490 (500 - 10 quarantined)
+SELECT * FROM silver_db.customers LIMIT 5;
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Teaching points</strong>
+- <code>latest_state</code> is the heart of CDC handling. Draw a timeline for one customer: <code>I</code> at 09:00, <code>U</code> at 10:00, <code>U</code> at 11:00 → Silver keeps only 11:00. If the newest is <code>D</code>, the customer disappears from Silver but stays in Bronze for audit.
+- The job rebuilds Silver from all of Bronze each run. That is simple and fine for class-sized data. In production you would switch Silver to <strong>Apache Iceberg</strong> tables and use <code>MERGE INTO</code> to apply only new changes. See <em>Going further</em>.
+- Quarantine, don't drop: rejected rows are kept with a reason, so someone can fix the source.</p>
+</blockquote>
+<hr />
+<h2 id="lab-8-silver-gold-with-glue-etl">Lab 8: Silver → Gold with Glue ETL</h2>
+<p>Gold answers business questions: a small <strong>star schema</strong> plus one pre-aggregated table for dashboards.</p>
+<p>Save as <code>silver_to_gold.py</code>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
+from awsglue.utils import getResolvedOptions
+from awsglue.context import GlueContext
+from awsglue.dynamicframe import DynamicFrame
+from awsglue.job import Job
+from pyspark.context import SparkContext
+from pyspark.sql import functions as F
+
+args = getResolvedOptions(sys.argv, [&quot;JOB_NAME&quot;, &quot;LAKE_BUCKET&quot;])
+glue = GlueContext(SparkContext.getOrCreate())
+spark = glue.spark_session
+job = Job(glue)
+job.init(args[&quot;JOB_NAME&quot;], args)
+bucket = args[&quot;LAKE_BUCKET&quot;]
+
+
+def read(table):
+    return glue.create_dynamic_frame.from_catalog(database=&quot;silver_db&quot;, table_name=table).toDF()
+
+
+def write(df, table, partition_keys=None):
+    path = f&quot;s3://{bucket}/gold/{table}/&quot;
+    glue.purge_s3_path(path, {&quot;retentionPeriod&quot;: 0})
+    sink = glue.getSink(connection_type=&quot;s3&quot;, path=path, enableUpdateCatalog=True,
+                        updateBehavior=&quot;UPDATE_IN_DATABASE&quot;,
+                        partitionKeys=partition_keys or [])
+    sink.setFormat(&quot;glueparquet&quot;)
+    sink.setCatalogInfo(catalogDatabase=&quot;gold_db&quot;, catalogTableName=table)
+    sink.writeFrame(DynamicFrame.fromDF(df, glue, table))
+    print(f&quot;gold_db.{table}: {df.count()} rows&quot;)
+
+
+customers, products, orders, regions = (read(t) for t in
+                                        [&quot;customers&quot;, &quot;products&quot;, &quot;orders&quot;, &quot;state_region&quot;])
+
+# ---------- dim_customer ----------
+dim_customer = (customers.join(regions, &quot;state&quot;, &quot;left&quot;)
+                .withColumn(&quot;region&quot;, F.coalesce(&quot;region&quot;, F.lit(&quot;Unknown&quot;)))
+                .withColumn(&quot;full_name&quot;, F.concat_ws(&quot; &quot;, &quot;first_name&quot;, &quot;last_name&quot;)))
+write(dim_customer, &quot;dim_customer&quot;)
+
+# ---------- dim_product ----------
+write(products, &quot;dim_product&quot;)
+
+# ---------- fact_orders ----------
+fact_orders = (orders.join(products.select(&quot;product_id&quot;, &quot;unit_price&quot;, &quot;category&quot;), &quot;product_id&quot;, &quot;left&quot;)
+               .withColumn(&quot;amount&quot;, (F.col(&quot;quantity&quot;) * F.col(&quot;unit_price&quot;)).cast(&quot;decimal(12,2)&quot;))
+               .select(&quot;order_id&quot;, &quot;customer_id&quot;, &quot;product_id&quot;, &quot;category&quot;, &quot;order_date&quot;,
+                       &quot;order_month&quot;, &quot;status&quot;, &quot;quantity&quot;, &quot;unit_price&quot;, &quot;amount&quot;))
+write(fact_orders, &quot;fact_orders&quot;, partition_keys=[&quot;order_month&quot;])
+
+# ---------- agg_daily_sales (excludes cancelled orders) ----------
+agg = (fact_orders.filter(F.col(&quot;status&quot;) != &quot;cancelled&quot;)
+       .join(dim_customer.select(&quot;customer_id&quot;, &quot;region&quot;), &quot;customer_id&quot;, &quot;left&quot;)
+       .groupBy(&quot;order_date&quot;, &quot;region&quot;, &quot;category&quot;)
+       .agg(F.countDistinct(&quot;order_id&quot;).alias(&quot;orders&quot;),
+            F.sum(&quot;quantity&quot;).alias(&quot;units&quot;),
+            F.sum(&quot;amount&quot;).cast(&quot;decimal(14,2)&quot;).alias(&quot;revenue&quot;)))
+write(agg, &quot;agg_daily_sales&quot;)
+
+job.commit()
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 cp silver_to_gold.py s3://$LAKE_BUCKET/scripts/
+aws glue create-job --name dl-silver-to-gold --role $GLUE_ROLE_ARN \
+  --glue-version 5.0 --worker-type G.1X --number-of-workers 2 \
+  --command Name=glueetl,ScriptLocation=s3://$LAKE_BUCKET/scripts/silver_to_gold.py,PythonVersion=3 \
+  --default-arguments &quot;{\&quot;--LAKE_BUCKET\&quot;:\&quot;${LAKE_BUCKET}\&quot;}&quot;
+aws glue start-job-run --job-name dl-silver-to-gold
+</code></pre></div>
+<h3 id="verify">Verify</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- Revenue by region
+SELECT region, sum(revenue) AS revenue, sum(orders) AS orders
+FROM gold_db.agg_daily_sales GROUP BY region ORDER BY revenue DESC;
+
+-- Top products
+SELECT p.product_name, sum(f.amount) AS revenue
+FROM gold_db.fact_orders f JOIN gold_db.dim_product p ON f.product_id = p.product_id
+WHERE f.status &lt;&gt; 'cancelled'
+GROUP BY p.product_name ORDER BY revenue DESC LIMIT 5;
+</code></pre></div>
+<hr />
+<h2 id="lab-9-scale-governance-with-lf-tags-and-row-filters">Lab 9: Scale governance with LF-Tags and row filters</h2>
+<p>Granting table by table (Lab 6) does not scale to hundreds of tables. <strong>LF-Tags</strong> let you grant on labels instead, and new tables inherit their database's tags automatically.</p>
+<h3 id="91-remove-the-lab-6-named-grants">9.1 Remove the Lab 6 named grants</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">for t in orders products state_region; do
+  aws lakeformation revoke-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+    --permissions SELECT --resource &quot;{\&quot;Table\&quot;:{\&quot;DatabaseName\&quot;:\&quot;bronze_db\&quot;,\&quot;Name\&quot;:\&quot;$t\&quot;}}&quot;
+done
+aws lakeformation revoke-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions SELECT \
+  --resource '{&quot;TableWithColumns&quot;:{&quot;DatabaseName&quot;:&quot;bronze_db&quot;,&quot;Name&quot;:&quot;customers&quot;,
+               &quot;ColumnWildcard&quot;:{&quot;ExcludedColumnNames&quot;:[&quot;email&quot;,&quot;phone&quot;]}}}'
+aws lakeformation revoke-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions DESCRIBE --resource '{&quot;Database&quot;:{&quot;Name&quot;:&quot;bronze_db&quot;}}'
+</code></pre></div>
+<h3 id="92-create-tags-and-label-the-lake">9.2 Create tags and label the lake</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws lakeformation create-lf-tag --tag-key layer --tag-values bronze silver gold
+aws lakeformation create-lf-tag --tag-key pii   --tag-values true false
+
+# every database gets its layer, and pii=false by default (tables and columns inherit)
+for layer in bronze silver gold; do
+  aws lakeformation add-lf-tags-to-resource \
+    --resource &quot;{\&quot;Database\&quot;:{\&quot;Name\&quot;:\&quot;${layer}_db\&quot;}}&quot; \
+    --lf-tags &quot;[{\&quot;TagKey\&quot;:\&quot;layer\&quot;,\&quot;TagValues\&quot;:[\&quot;${layer}\&quot;]},{\&quot;TagKey\&quot;:\&quot;pii\&quot;,\&quot;TagValues\&quot;:[\&quot;false\&quot;]}]&quot;
+done
+
+# override: the sensitive columns are pii=true
+for target in &quot;bronze_db customers&quot; &quot;silver_db customers&quot; &quot;gold_db dim_customer&quot;; do
+  set -- $target
+  aws lakeformation add-lf-tags-to-resource \
+    --resource &quot;{\&quot;TableWithColumns\&quot;:{\&quot;DatabaseName\&quot;:\&quot;$1\&quot;,\&quot;Name\&quot;:\&quot;$2\&quot;,\&quot;ColumnNames\&quot;:[\&quot;email\&quot;,\&quot;phone\&quot;]}}&quot; \
+    --lf-tags '[{&quot;TagKey&quot;:&quot;pii&quot;,&quot;TagValues&quot;:[&quot;true&quot;]}]'
+done
+</code></pre></div>
+<h3 id="93-one-policy-for-the-analyst-persona">9.3 One policy for the analyst persona</h3>
+<p>"Analysts can read Bronze (for exploration) and Gold (for reporting), never Silver, and never PII columns":</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions DESCRIBE \
+  --resource '{&quot;LFTagPolicy&quot;:{&quot;ResourceType&quot;:&quot;DATABASE&quot;,
+     &quot;Expression&quot;:[{&quot;TagKey&quot;:&quot;layer&quot;,&quot;TagValues&quot;:[&quot;bronze&quot;,&quot;gold&quot;]}]}}'
+
+aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$ANALYST_ARN \
+  --permissions SELECT DESCRIBE \
+  --resource '{&quot;LFTagPolicy&quot;:{&quot;ResourceType&quot;:&quot;TABLE&quot;,
+     &quot;Expression&quot;:[{&quot;TagKey&quot;:&quot;layer&quot;,&quot;TagValues&quot;:[&quot;bronze&quot;,&quot;gold&quot;]},
+                   {&quot;TagKey&quot;:&quot;pii&quot;,&quot;TagValues&quot;:[&quot;false&quot;]}]}}'
+</code></pre></div>
+<p>Sign in as <code>dl-analyst</code> and check:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT * FROM gold_db.dim_customer LIMIT 5</code></td>
+<td>works, no <code>email</code> / <code>phone</code> columns</td>
+</tr>
+<tr>
+<td><code>SELECT * FROM bronze_db.orders LIMIT 5</code></td>
+<td>works</td>
+</tr>
+<tr>
+<td><code>SELECT * FROM silver_db.orders LIMIT 5</code></td>
+<td>fails: <code>silver_db</code> is not visible</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="94-row-level-security-stretch">9.4 Row-level security (stretch)</h3>
+<p>A regional analyst should only see customers in the South region.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; south-filter.json &lt;&lt;EOF
+{&quot;TableCatalogId&quot;:&quot;${ACCOUNT_ID}&quot;,&quot;DatabaseName&quot;:&quot;gold_db&quot;,&quot;TableName&quot;:&quot;dim_customer&quot;,
+ &quot;Name&quot;:&quot;south_only&quot;,&quot;RowFilter&quot;:{&quot;FilterExpression&quot;:&quot;region = 'South'&quot;},
+ &quot;ColumnNames&quot;:[&quot;customer_id&quot;,&quot;full_name&quot;,&quot;city&quot;,&quot;state&quot;,&quot;region&quot;,&quot;created_at&quot;]}
+EOF
+aws lakeformation create-data-cells-filter --table-data file://south-filter.json
+</code></pre></div>
+<p>Grant it to a second user (create <code>dl-analyst-south</code> the same way as in Lab 1.5):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws lakeformation grant-permissions \
+  --principal DataLakePrincipalIdentifier=arn:aws:iam::${ACCOUNT_ID}:user/dl-analyst-south \
+  --permissions SELECT \
+  --resource &quot;{\&quot;DataCellsFilter\&quot;:{\&quot;TableCatalogId\&quot;:\&quot;${ACCOUNT_ID}\&quot;,\&quot;DatabaseName\&quot;:\&quot;gold_db\&quot;,\&quot;TableName\&quot;:\&quot;dim_customer\&quot;,\&quot;Name\&quot;:\&quot;south_only\&quot;}}&quot;
+aws lakeformation grant-permissions \
+  --principal DataLakePrincipalIdentifier=arn:aws:iam::${ACCOUNT_ID}:user/dl-analyst-south \
+  --permissions DESCRIBE --resource '{&quot;Database&quot;:{&quot;Name&quot;:&quot;gold_db&quot;}}'
+</code></pre></div>
+<p><code>SELECT region, count(*) FROM gold_db.dim_customer GROUP BY region</code> as that user returns only <code>South</code>.</p>
+<hr />
+<h2 id="lab-10-cdc-end-to-end-then-automate-with-a-glue-workflow">Lab 10: CDC end to end, then automate with a Glue Workflow</h2>
+<h3 id="101-change-the-source">10.1 Change the source</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- in psql against salesdb
+UPDATE customers SET city = 'Houston' WHERE customer_id = 1;
+DELETE FROM orders WHERE order_id = 10;
+INSERT INTO orders VALUES (501, 2, 3, 2, now(), 'pending');
+</code></pre></div>
+<p>Within a minute, DMS writes new CDC files next to the load files:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 ls s3://$LAKE_BUCKET/bronze/dms/public/customers/
+#   LOAD00000001.parquet
+#   20261202-101503123.parquet      &lt;- CDC file
+</code></pre></div>
+<p>In Athena, Bronze now holds <strong>history</strong>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT customer_id, op, city, dms_commit_ts
+FROM bronze_db.customers WHERE customer_id = 1 ORDER BY dms_commit_ts;
+-- I  Dallas   &lt;load time&gt;
+-- U  Houston  &lt;change time&gt;
+</code></pre></div>
+<h3 id="102-build-the-workflow">10.2 Build the workflow</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws glue create-workflow --name dl-medallion
+
+aws glue create-trigger --name dl-start --workflow-name dl-medallion --type ON_DEMAND \
+  --actions '[{&quot;JobName&quot;:&quot;dl-ingest-files&quot;}]'
+
+aws glue create-trigger --name dl-after-ingest --workflow-name dl-medallion \
+  --type CONDITIONAL --start-on-creation \
+  --predicate '{&quot;Conditions&quot;:[{&quot;LogicalOperator&quot;:&quot;EQUALS&quot;,&quot;JobName&quot;:&quot;dl-ingest-files&quot;,&quot;State&quot;:&quot;SUCCEEDED&quot;}]}' \
+  --actions '[{&quot;CrawlerName&quot;:&quot;dl-bronze-crawler&quot;}]'
+
+aws glue create-trigger --name dl-after-crawl --workflow-name dl-medallion \
+  --type CONDITIONAL --start-on-creation \
+  --predicate '{&quot;Conditions&quot;:[{&quot;LogicalOperator&quot;:&quot;EQUALS&quot;,&quot;CrawlerName&quot;:&quot;dl-bronze-crawler&quot;,&quot;CrawlState&quot;:&quot;SUCCEEDED&quot;}]}' \
+  --actions '[{&quot;JobName&quot;:&quot;dl-bronze-to-silver&quot;}]'
+
+aws glue create-trigger --name dl-after-silver --workflow-name dl-medallion \
+  --type CONDITIONAL --start-on-creation \
+  --predicate '{&quot;Conditions&quot;:[{&quot;LogicalOperator&quot;:&quot;EQUALS&quot;,&quot;JobName&quot;:&quot;dl-bronze-to-silver&quot;,&quot;State&quot;:&quot;SUCCEEDED&quot;}]}' \
+  --actions '[{&quot;JobName&quot;:&quot;dl-silver-to-gold&quot;}]'
+
+aws glue start-workflow-run --name dl-medallion
+</code></pre></div>
+<p>Open <strong>Glue → Workflows → dl-medallion → History</strong> to watch the graph run.</p>
+<h3 id="103-verify-the-changes-reached-gold">10.3 Verify the changes reached Gold</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT customer_id, city FROM gold_db.dim_customer WHERE customer_id = 1;     -- Houston
+SELECT count(*) FROM gold_db.fact_orders WHERE order_id = 10;                 -- 0 (deleted)
+SELECT * FROM gold_db.fact_orders WHERE order_id = 501;                       -- new row
+</code></pre></div>
+<blockquote class="note">
+<p>To run on a schedule, change <code>dl-start</code> to <code>--type SCHEDULED --schedule "cron(0 2 * * ? *)"</code>.</p>
+</blockquote>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Insufficient Lake Formation permission(s)</code> on a crawler or job</td>
+<td>Missing <code>DATA_LOCATION_ACCESS</code> or database grant for the Glue role</td>
+<td>Re-run Lab 2.4</td>
+</tr>
+<tr>
+<td>Athena: <code>Table not found</code> but the table exists</td>
+<td>No <code>DESCRIBE</code>/<code>SELECT</code> grant for this user</td>
+<td>Check <strong>Lake Formation → Data permissions</strong> for the principal</td>
+</tr>
+<tr>
+<td>Athena: <code>Access denied</code> on S3 for a lake path</td>
+<td>Location not registered, so Lake Formation is not vending credentials</td>
+<td>Lab 2.2; check <strong>Data lake locations</strong></td>
+</tr>
+<tr>
+<td>Tables still visible to everyone</td>
+<td><code>IAMAllowedPrincipals</code> still granted (databases created before Lab 2.1)</td>
+<td>Revoke <code>IAMAllowedPrincipals</code> on those databases and tables, or recreate them</td>
+</tr>
+<tr>
+<td>DMS task error <code>logical replication</code></td>
+<td>Parameter group not applied</td>
+<td>Attach <code>tini-dl-pg16-cdc</code> and <strong>reboot</strong> RDS</td>
+</tr>
+<tr>
+<td>DMS endpoint test times out</td>
+<td>Security group</td>
+<td>Allow 5432 from the DMS instance security group</td>
+</tr>
+<tr>
+<td>Crawler creates one table per file, or one merged table</td>
+<td>Folder layout or schemas too similar</td>
+<td>Point targets at the folder <em>above</em> the table folders (as in Lab 5)</td>
+</tr>
+<tr>
+<td><code>put-data-lake-settings</code> removed another admin</td>
+<td>The call replaces the whole settings object</td>
+<td>Run <code>get-data-lake-settings</code> first and merge</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lab-11-cleanup">Lab 11: Cleanup</h2>
+<p>Delete in this order (stop the billable resources first):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash"># DMS: stop and delete the task, then endpoints and instance (console is easiest)
+# RDS: delete tini-dl-source (skip final snapshot), then the parameter group
+aws rds delete-db-parameter-group --db-parameter-group-name ${PREFIX}-pg16-cdc
+
+# Glue
+for t in dl-start dl-after-ingest dl-after-crawl dl-after-silver; do aws glue delete-trigger --name $t; done
+aws glue delete-workflow --name dl-medallion
+for j in dl-ingest-files dl-bronze-to-silver dl-silver-to-gold; do aws glue delete-job --job-name $j; done
+aws glue delete-crawler --name dl-bronze-crawler
+for db in bronze_db silver_db gold_db; do aws glue delete-database --name $db; done
+
+# Lake Formation
+aws lakeformation delete-data-cells-filter --table-catalog-id $ACCOUNT_ID \
+  --database-name gold_db --table-name dim_customer --name south_only 2&gt;/dev/null
+for layer in bronze silver gold; do
+  aws lakeformation deregister-resource --resource-arn arn:aws:s3:::${LAKE_BUCKET}/${layer}
+done
+aws lakeformation delete-lf-tag --tag-key layer
+aws lakeformation delete-lf-tag --tag-key pii
+
+# Athena, S3
+aws athena delete-work-group --work-group dl-analysts --recursive-delete-option
+aws s3 rb s3://$LAKE_BUCKET --force
+aws s3 rb s3://$ATHENA_BUCKET --force
+
+# IAM: delete users dl-analyst (and dl-analyst-south) and roles
+#      tini-dl-glue-role, tini-dl-dms-s3-role (detach/delete policies first)
+</code></pre></div>
+<hr />
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><strong>Apache Iceberg in Silver/Gold</strong>: Glue 5.0 and Athena support Iceberg natively. Replace the rebuild-everything pattern with <code>MERGE INTO silver.customers USING bronze_changes …</code> and get time travel and ACID writes.</li>
+<li><strong>Glue job bookmarks</strong>: process only Bronze files that arrived since the last run.</li>
+<li><strong>Data quality</strong>: add <strong>Glue Data Quality</strong> rulesets (<code>IsComplete "email"</code>, <code>ColumnValues "quantity" &gt; 0</code>) to fail the workflow on bad data.</li>
+<li><strong>Cross-account sharing</strong>: share <code>gold_db</code> with a consumer account through Lake Formation and AWS RAM.</li>
+<li><strong>Redshift Spectrum / QuickSight</strong>: both respect Lake Formation grants on Gold.</li>
+</ul>
+<hr />
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why does the analyst IAM policy have no S3 permissions on the lake bucket, yet Athena queries still work?</li>
+<li>What does <code>IncludeOpForFullLoad</code> give you, and what breaks in <code>latest_state</code> without it?</li>
+<li>A customer is inserted, updated twice, then deleted. How many rows are in Bronze? In Silver?</li>
+<li>Why keep quarantined rows instead of dropping them?</li>
+<li>You add a new table <code>bronze_db.returns</code>. Does the analyst see it without a new grant? Why?</li>
+<li>What is <code>IAMAllowedPrincipals</code>, and why did we switch it off before creating databases?</li>
+<li>When would you choose LF-Tags over named-resource grants?</li>
+</ol>
+<details class="answers"><summary>Answers</summary><ol>
+<li>Lake Formation checks the grant and gives Athena temporary credentials for the registered S3 location. The user never touches S3 directly.</li>
+<li>It adds the <code>Op</code> column to full-load rows. Without it, load rows have a null <code>op</code>, and the files have a different shape from the CDC files.</li>
+<li>Bronze: 4 rows (I, U, U, D). Silver: 0 rows, because the latest version is a delete.</li>
+<li>To keep an audit trail and allow fixing and reprocessing, so data is never silently lost.</li>
+<li>Yes. The new table inherits <code>layer=bronze</code> and <code>pii=false</code> from the database, which matches the tag policy.</li>
+<li>It is a group that keeps plain IAM access working for compatibility. Left on, anyone with IAM Glue/S3 access sees everything, and Lake Formation grants have no effect.</li>
+<li>When there are many tables, or the rules follow categories (layer, domain, sensitivity) rather than individual tables.</li>
+</ol></details></article>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Tinitiate AI Academy · Data Engineering track. Run the labs in a sandbox AWS account and finish with Lab 11 (cleanup) to stop charges.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  try { hljs.highlightAll(); } catch (e) {}
+
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+
+  const toc = document.getElementById('toc');
+  const narrow = matchMedia('(max-width:900px)');
+  const setToc = () => { toc.open = !narrow.matches; };
+  setToc(); narrow.addEventListener('change', setToc);
+
+  const links = [...document.querySelectorAll('.rail a')];
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(a => a.classList.remove('on'));
+        const a = byId.get(en.target.id); if (a) a.classList.add('on');
+      }
+    });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  document.querySelectorAll('article h2[id]').forEach(h => spy.observe(h));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>try{mermaid.initialize({startOnLoad:true,theme:"default"});}catch(e){}</script>
+</body>
+</html>
