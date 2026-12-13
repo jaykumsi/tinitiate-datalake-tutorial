@@ -359,7 +359,7 @@ table: <code>patients</code>, <code>doctors</code>, <code>medications</code>, <c
 and choose <strong>Upload</strong>. For example <code>encounters.csv</code> goes to
 <code>landing/healthcare-amerimed/encounters/</code>.</li>
 </ol>
-<p><img src="../../../../images/advanced/s3iceberg-01-s3-landing-folders.svg" alt="S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions" loading="lazy">
+<p><img src="../../../../images/screenshot/s3iceberg-01-s3-landing-folders.svg" alt="S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions" loading="lazy">
 <em>Figure 1: S3 → <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code> → <code>healthcare-amerimed/</code>, one folder per table. Illustration.</em></p>
 <p>Each table gets its own <strong>folder</strong>, because an Athena table's <code>LOCATION</code> is a
 folder and every file in it belongs to the table.</p>
@@ -372,7 +372,7 @@ workgroup <strong>primary</strong>:</p>
 find-and-replace (Ctrl+H) does it in one go.</li>
 <li>Run one statement at a time: highlight it and choose <strong>Run</strong>.</li>
 </ol>
-<p><img src="../../../../images/advanced/s3iceberg-02-athena-replace-run.svg" alt="Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button" loading="lazy">
+<p><img src="../../../../images/screenshot/s3iceberg-02-athena-replace-run.svg" alt="Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button" loading="lazy">
 <em>Figure 2: replace the bucket placeholder, highlight one statement, choose Run. Illustration.</em></p>
 <p>What to point out:</p>
 <ul>

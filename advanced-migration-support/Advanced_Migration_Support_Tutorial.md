@@ -79,7 +79,7 @@ The table order is the load order: patients, doctors and medications before the 
 3. Open `silver_db` → `encounters`. Its schema must list exactly the manifest's `columns` keys, in the same names and types.
 4. Repeat steps 2–3 for one master table (for example `patients`).
 
-![Glue table bronze_db.encounters, Schema tab, next to the manifest's encounters expressions, each Bronze column found](../images/advanced/lab1-01-glue-schema.svg)
+![Glue table bronze_db.encounters, Schema tab, next to the manifest's encounters expressions, each Bronze column found](../images/screenshot/lab1-01-glue-schema.svg)
 *Figure A1.1: Glue → Tables → encounters → Schema, checked against the manifest. Illustration.*
 
 **Checkpoint:**
@@ -133,7 +133,7 @@ It needs no direct S3 access to Bronze or Silver: Lake Formation hands out the d
 
 2. **IAM → Roles → Create role.** Trusted entity **AWS service** ①. For **Service or use case**, choose **EMR Serverless** ②. Choose **Next** ③.
 
-   ![IAM Create role, Select trusted entity: AWS service, the use case EMR Serverless, and the trust policy for emr-serverless.amazonaws.com](../images/advanced/lab2-01-iam-emr-trust.svg)
+   ![IAM Create role, Select trusted entity: AWS service, the use case EMR Serverless, and the trust policy for emr-serverless.amazonaws.com](../images/screenshot/lab2-01-iam-emr-trust.svg)
    *Figure A2.1: IAM → Roles → Create role, trusted by EMR Serverless. Illustration.*
 
 3. Tick `tini-dl-emr-runtime-policy`, choose **Next**, name the role `tini-dl-emr-runtime-role` and choose **Create role**.
@@ -161,7 +161,7 @@ The role can read Bronze but not change it, and it fully manages Silver. It has 
 4. **Application setup options:** choose **Use custom settings** ③.
 5. Under **Additional configurations**, tick **Use Lake Formation for fine-grained access control** ④. Leave capacity, limits and network at their defaults. Choose **Create and start application** ⑤.
 
-![EMR Studio Create application: the name tini-dl-migration, type Spark, release emr-7.14.0, custom settings, and Lake Formation fine-grained access control ticked](../images/advanced/lab2-02-emr-create-application.svg)
+![EMR Studio Create application: the name tini-dl-migration, type Spark, release emr-7.14.0, custom settings, and Lake Formation fine-grained access control ticked](../images/screenshot/lab2-02-emr-create-application.svg)
 *Figure A2.2: EMR Studio → Applications → Create application. Illustration.*
 
 > If your console has no Lake Formation box, look for **Application configuration** in the custom settings. Add a `spark-defaults` classification with the property `spark.emr-serverless.lakeformation.enabled` = `true`.
@@ -191,7 +191,7 @@ Two other AmeriMed implementations exist for comparison:
 2. In the **S3** console open `<LAKE_BUCKET>` → `scripts/`. Choose **Create folder**, name it `advanced`, and open it.
 3. Choose **Upload** ① **→ Add files**, pick both files and choose **Upload**. The folder lists both ②.
 
-![S3 folder scripts/advanced/ with bronze_to_silver.py and migration_manifest.json, and their S3 URIs](../images/advanced/lab3-01-s3-upload.svg)
+![S3 folder scripts/advanced/ with bronze_to_silver.py and migration_manifest.json, and their S3 URIs](../images/screenshot/lab3-01-s3-upload.svg)
 *Figure A3.1: S3 → `<LAKE_BUCKET>` → `scripts/` → `advanced/`. Illustration.*
 
 ### 3.2 Submit the job run
@@ -224,12 +224,12 @@ Spark properties:
 
 <ol start="3"><li>Choose <strong>Submit job run</strong> ⑥.</li></ol>
 
-![EMR Studio Submit job run: name, runtime role, script location, script arguments, Spark properties in text, and the Submit job run button](../images/advanced/lab3-02-emr-submit-job-run.svg)
+![EMR Studio Submit job run: name, runtime role, script location, script arguments, Spark properties in text, and the Submit job run button](../images/screenshot/lab3-02-emr-submit-job-run.svg)
 *Figure A3.2: Applications → tini-dl-migration → Submit job run. Illustration.*
 
 The run's status goes **Pending → Scheduled → Running → Success** in a few minutes. Open the run and choose **View logs** ① **→ Driver → stdout** ②. There is one JSON line per table with `inserts_or_updates`, `deletes` and `rejected`.
 
-![EMR Studio job run bronze-to-silver-001 with status Success, the View logs, Spark UI and Clone job run buttons, and five JSON lines in driver stdout](../images/advanced/lab3-03-emr-job-run.svg)
+![EMR Studio job run bronze-to-silver-001 with status Success, the View logs, Spark UI and Clone job run buttons, and five JSON lines in driver stdout](../images/screenshot/lab3-03-emr-job-run.svg)
 *Figure A3.3: the job run page and its driver stdout. Illustration.*
 
 **About the arguments:**
@@ -283,7 +283,7 @@ A migration is not complete merely because Spark returned `SUCCESS`. Reconciliat
 
 4. Keep the evidence. Athena already saved the result as CSV in `s3://<ATHENA_BUCKET>/…`. Copy the **Query ID** ① from the query's details into your run log, next to the EMR job run ID, or choose **Download results**.
 
-![Athena query results for reconcile.sql: mandatory checks true, informational values 13, 1965.00 and 9, and release_decision PASS](../images/advanced/lab4-01-athena-reconcile.svg)
+![Athena query results for reconcile.sql: mandatory checks true, informational values 13, 1965.00 and 9, and release_decision PASS](../images/screenshot/lab4-01-athena-reconcile.svg)
 *Figure A4.1: the reconciliation result in the Athena query editor. Illustration.*
 
 **Checkpoint:** every mandatory check is `true` and `release_decision` is `PASS`.
@@ -311,7 +311,7 @@ A console grant is configuration, not proof. Here you create four consumer roles
 1. **IAM → Policies → Create policy → JSON.** Paste the foundation analyst policy, [athena-analyst.json](../lab-files/iam/athena-analyst.json) (the same JSON as foundation Lab 1.5), and replace `<ATHENA_BUCKET>`. Name it `tini-dl-athena-query-policy`.
 2. **IAM → Roles → Create role.** Trusted entity type **AWS account** ①, then **This account (`<ACCOUNT_ID>`)** ②. Choose **Next** ③.
 
-   ![IAM Create role, Select trusted entity: AWS account, This account, and the trust policy for the account root](../images/advanced/lab5-01-iam-role-this-account.svg)
+   ![IAM Create role, Select trusted entity: AWS account, This account, and the trust policy for the account root](../images/screenshot/lab5-01-iam-role-this-account.svg)
    *Figure A5.1: IAM → Roles → Create role, trusted by this account. Illustration.*
 
 3. Tick `tini-dl-athena-query-policy`, choose **Next**, name the role `migration-engineer-role` and choose **Create role**.
@@ -337,7 +337,7 @@ If you skipped foundation Lab 9.4, create the `south_only` filter first as descr
 1. At the top right of the console open the account menu and choose **Switch role**. If the console shows an introduction page, choose **Switch role** again.
 2. **Account ID:** `<ACCOUNT_ID>` ①. **IAM role name:** `south-analyst-role` ②. **Display name:** `south-analyst` ③. Choose **Switch Role** ④.
 
-![Switch Role: the account ID, the IAM role name south-analyst-role, a display name, and the Switch Role button; after switching the top bar shows the display name](../images/advanced/lab5-02-switch-role.svg)
+![Switch Role: the account ID, the IAM role name south-analyst-role, a display name, and the Switch Role button; after switching the top bar shows the display name](../images/screenshot/lab5-02-switch-role.svg)
 *Figure A5.2: account menu → Switch role. Illustration.*
 
 3. Open **Athena**, choose the workgroup **`dl-analysts`** at the top of the query editor, and run that role's queries from the matrix below.
@@ -358,12 +358,12 @@ If you skipped foundation Lab 9.4, create the `south_only` filter first as descr
 
 Write down the **exact error text** of each denial. A denial is a passing test only if it fails for the expected reason. A Lake Formation denial is "Insufficient Lake Formation permission(s)" or a missing table or column. An IAM denial, such as "not authorized to perform athena:…", means the IAM policy is wrong instead.
 
-![Athena as consumer-application: SELECT * from dim_patient returns patient_id and region only; SELECT patient_name fails with COLUMN_NOT_FOUND](../images/advanced/lab5-03-athena-allowed-denied.svg)
+![Athena as consumer-application: SELECT * from dim_patient returns patient_id and region only; SELECT patient_name fails with COLUMN_NOT_FOUND](../images/screenshot/lab5-03-athena-allowed-denied.svg)
 *Figure A5.3: one allowed and one denied query as `consumer-application-role`. Illustration.*
 
 **Audit trail for the PII auditor.** As the administrator, open **CloudTrail → Event history**. Filter on **Event name** = `GetDataAccess` ① and open the latest events ②: each shows the role (`pii-auditor-role`) and the table it read through Lake Formation. Athena's own **Recent queries** tab, viewed as that role, shows the query text.
 
-![CloudTrail Event history filtered on GetDataAccess, and an event record naming the assumed role pii-auditor-role and the table gold_db.dim_patient](../images/advanced/lab5-04-cloudtrail-getdataaccess.svg)
+![CloudTrail Event history filtered on GetDataAccess, and an event record naming the assumed role pii-auditor-role and the table gold_db.dim_patient](../images/screenshot/lab5-04-cloudtrail-getdataaccess.svg)
 *Figure A5.4: CloudTrail → Event history, the Lake Formation audit trail. Illustration.*
 
 **Checkpoint:** every allowed query succeeds, and every denied query fails for the expected Lake Formation reason.
@@ -433,7 +433,7 @@ Capture a baseline before changing configuration. For each run, open it in EMR S
 - **Spark UI** → **Stages**: duration ①, input bytes and shuffle read/write ②. The **SQL / DataFrame** tab ③ shows the plan: broadcast or sort-merge join, and the AQE changes.
 - **Job run details**: total vCPU-hours, memory GB-hours and storage, which drive the cost.
 
-![Spark UI Stages tab: duration, tasks, input and shuffle read and write per stage, with the SQL / DataFrame tab](../images/advanced/lab8-01-spark-ui-stages.svg)
+![Spark UI Stages tab: duration, tasks, input and shuffle read and write per stage, with the SQL / DataFrame tab](../images/screenshot/lab8-01-spark-ui-stages.svg)
 *Figure A8.1: Spark UI → Stages (example values). Illustration.*
 
 Change one setting per run, using **Clone job run** and adding a `--conf` line in **Spark properties**:

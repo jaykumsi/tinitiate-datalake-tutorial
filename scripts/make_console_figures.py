@@ -514,7 +514,7 @@ s.text(274, 472, "Spark jobs then read and write only what Lake Formation grants
 s.callout(670, 445, 4)
 s.text(250, 510, "Leave capacity, limits and network at their defaults.", 13, MUTED)
 s.button(830, 560, "Create and start application", primary=True, w=225); s.callout(1055, 545, 5)
-s.save("advanced/lab2-02-emr-create-application.svg")
+s.save("screenshot/lab2-02-emr-create-application.svg")
 
 s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  Submit job run")
 s.nav(EMR_NAV, "Applications")
@@ -539,7 +539,7 @@ for i, line in enumerate(["--conf spark.sql.catalog.glue_catalog=org.apache.iceb
     s.text(262, 428 + i * 26, line, 12, INK, mono=True)
 s.callout(975, 460, 5)
 s.button(905, 560, "Submit job run", primary=True, w=150); s.callout(1055, 545, 6)
-s.save("advanced/lab3-02-emr-submit-job-run.svg")
+s.save("screenshot/lab3-02-emr-submit-job-run.svg")
 
 s = Svg("AWS Management Console", "Account menu (top right)  >  Switch role")
 panel(s, 20, 90, 1060, 520)
@@ -562,7 +562,7 @@ s.text(660, 324, "Open Athena, choose workgroup dl-analysts,", 13)
 s.text(660, 348, "and run the role's test queries.", 13)
 s.text(660, 372, "Account menu → Switch back returns to you.", 12, MUTED)
 s.text(640, 430, "Not available when signed in as the root user.", 13, "#d91515", 700)
-s.save("advanced/lab5-02-switch-role.svg")
+s.save("screenshot/lab5-02-switch-role.svg")
 
 
 def tabs(s, x, y, names, active):
@@ -609,7 +609,7 @@ for i, (target, expr) in enumerate([("encounter_id", "CAST(encounterid AS int)")
 s.text(620, 490, "✓ = the Bronze column used in the expression is in the Schema.", 13, GREEN, 700)
 s.text(620, 514, "A missing column fails the job later, after compute starts.", 13, MUTED)
 s.text(250, 540, "Bronze keeps SQL Server's names in lower case; the manifest renames them for Silver.", 13, MUTED)
-s.save("advanced/lab1-01-glue-schema.svg")
+s.save("screenshot/lab1-01-glue-schema.svg")
 
 # Lab 2: runtime role trusted by EMR Serverless
 s = Svg("IAM", "IAM  >  Roles  >  Create role  >  Select trusted entity")
@@ -633,7 +633,7 @@ s.text(620, 330, "Trust policy the console writes:", 13, INK, 700)
 code_box(s, 620, 345, 440, ['"Principal": {', '  "Service": "emr-serverless.amazonaws.com"', '},',
                             '"Action": "sts:AssumeRole"'])
 s.button(960, 560, "Next", primary=True, w=90); s.callout(1050, 545, 3)
-s.save("advanced/lab2-01-iam-emr-trust.svg")
+s.save("screenshot/lab2-01-iam-emr-trust.svg")
 
 # Lab 3: the job and manifest in S3
 s = Svg("Amazon S3", "Amazon S3  >  Buckets  >  tini-dl-lake-123456789012  >  scripts/  >  advanced/")
@@ -652,7 +652,7 @@ code_box(s, 40, 345, 1020, ["s3://tini-dl-lake-123456789012/scripts/advanced/bro
 s.text(40, 450, "Select a file and choose Copy S3 URI to copy it exactly.", 13, MUTED)
 s.text(40, 474, "The runtime role may read this folder (ReadScriptAndManifest in its policy), and nothing else in scripts/.",
        13, MUTED)
-s.save("advanced/lab3-01-s3-upload.svg")
+s.save("screenshot/lab3-01-s3-upload.svg")
 
 # Lab 3: job run result and driver stdout
 s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  bronze-to-silver-001")
@@ -678,7 +678,7 @@ code_box(s, 250, 250, 810, [
 s.text(250, 435, "One line per table, in manifest order. Counts are after keeping the newest event per key.", 13, MUTED)
 s.text(250, 459, "deletes = keys whose newest event is a delete (medication 5, prescription 5).", 13, MUTED)
 s.text(250, 495, "Failed run? View logs → Driver → stderr has the exception; State details has the reason.", 13, INK, 700)
-s.save("advanced/lab3-03-emr-job-run.svg")
+s.save("screenshot/lab3-03-emr-job-run.svg")
 
 # Lab 4: reconciliation result in Athena
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor  >  reconcile.sql")
@@ -699,7 +699,7 @@ s.text(702, 474, "PASS", 13, GREEN, 700, mono=True)
 s.callout(870, 468, 2)
 s.text(40, 530, "Any mandatory result false → release_decision FAIL. Record the Query ID next to the EMR job run ID.",
        13, MUTED)
-s.save("advanced/lab4-01-athena-reconcile.svg")
+s.save("screenshot/lab4-01-athena-reconcile.svg")
 
 # Lab 5: test roles trusted by this account
 s = Svg("IAM", "IAM  >  Roles  >  Create role  >  Select trusted entity")
@@ -725,7 +725,7 @@ code_box(s, 620, 345, 440, ['"Principal": {', '  "AWS": "arn:aws:iam::1234567890
 s.text(620, 470, "Lets IAM users and roles of this account that are", 12, MUTED)
 s.text(620, 490, "allowed sts:AssumeRole (you, the admin) take the role.", 12, MUTED)
 s.button(960, 560, "Next", primary=True, w=90); s.callout(1050, 545, 3)
-s.save("advanced/lab5-01-iam-role-this-account.svg")
+s.save("screenshot/lab5-01-iam-role-this-account.svg")
 
 # Lab 5: an allowed and a denied query as the consumer role
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor   (switched role: consumer-application · workgroup dl-analysts)")
@@ -751,7 +751,7 @@ s.text(580, 426, "Lake Formation → missing table or column, or", 13)
 s.text(600, 448, "\"Insufficient Lake Formation permission(s)\".", 13)
 s.text(580, 474, "IAM → \"not authorized to perform athena:…\":", 13)
 s.text(600, 496, "the role's IAM policy is wrong, not the grant.", 13)
-s.save("advanced/lab5-03-athena-allowed-denied.svg")
+s.save("screenshot/lab5-03-athena-allowed-denied.svg")
 
 # Lab 5: CloudTrail audit trail
 s = Svg("AWS CloudTrail", "CloudTrail  >  Event history")
@@ -774,7 +774,7 @@ code_box(s, 250, 372, 810, [
     '"requestParameters": { "tableArn": "arn:aws:glue:us-east-1:123456789012:table/gold_db/dim_patient", … }'],
     size=12)
 s.text(250, 520, "The assumed-role ARN names the role; tableArn names what it read through Lake Formation.", 13, MUTED)
-s.save("advanced/lab5-04-cloudtrail-getdataaccess.svg")
+s.save("screenshot/lab5-04-cloudtrail-getdataaccess.svg")
 
 # Lab 8: Spark UI stages
 s = Svg("Spark UI  (opened from EMR Studio)", "Spark UI  >  Stages     example values from one run")
@@ -800,6 +800,6 @@ s.text(40, 419, "then compare Duration and the task count. Change one setting pe
 s.text(40, 465, "Record per run: total time, Input, Shuffle read/write, executors (Executors tab), and vCPU-hours", 13,
        INK, 700)
 s.text(40, 489, "from the job run page, which set the cost.", 13, INK, 700)
-s.save("advanced/lab8-01-spark-ui-stages.svg")
+s.save("screenshot/lab8-01-spark-ui-stages.svg")
 
-print("wrote the console figures to images/lab1-lab10/ and images/advanced/")
+print("wrote the console figures to images/lab1-lab10/ and images/screenshot/")

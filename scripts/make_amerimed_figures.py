@@ -1,7 +1,7 @@
 """Draw the console illustrations for the advanced course's AmeriMed pages.
 
-Writes images/advanced/amerimed-*.svg (domains/healthcare-amerimed/README.md)
-and images/advanced/s3iceberg-*.svg (its s3-to-iceberg/README.md). Like the
+Writes images/screenshot/amerimed-*.svg (domains/healthcare-amerimed/README.md)
+and images/screenshot/s3iceberg-*.svg (its s3-to-iceberg/README.md). Like the
 other console figures these are drawings of where to click, not screenshots.
 
     python scripts/make_amerimed_figures.py
@@ -51,7 +51,7 @@ s.callout(720, 443, 3)
 s.text(274, 470, "Leave it unticked, so Lake Formation grants control the new Iceberg tables.", 12, MUTED)
 s.button(850, 560, "Cancel", w=80)
 s.button(940, 560, "Create database", primary=True, w=130); s.callout(1060, 545, 4)
-s.save("advanced/amerimed-01-lf-create-database.svg")
+s.save("screenshot/amerimed-01-lf-create-database.svg")
 
 # 2. Glue: job details
 s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  dl-amerimed-bronze-to-silver")
@@ -76,7 +76,7 @@ s.field(660, 385, "Job bookmark", "Disable", w=180, dropdown=True); s.callout(86
 s.text(250, 475, "Advanced properties ▸", 14, BLUE, 700)
 s.text(250, 500, "Open it to add the job parameters (next figure).", 13, MUTED)
 s.text(250, 560, "Runs tab: wait for Run status Succeeded (about 2–4 minutes).", 13, INK, 700)
-s.save("advanced/amerimed-02-glue-job-details.svg")
+s.save("screenshot/amerimed-02-glue-job-details.svg")
 
 # 3. Glue: job parameters
 s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  dl-amerimed-bronze-to-silver  >  Job details  >  Advanced properties")
@@ -97,7 +97,7 @@ s.callout(300, 180, 1); s.callout(480, 442, 2)
 s.button(250, 480, "Add new parameter", w=170)
 s.text(250, 545, "--conf is one line: the whole text from the page, with <LAKE_BUCKET> replaced.", 13, INK, 700)
 s.text(250, 569, "Then choose Save at the top of the job.", 13, MUTED)
-s.save("advanced/amerimed-03-glue-job-parameters.svg")
+s.save("screenshot/amerimed-03-glue-job-parameters.svg")
 
 # 4. Athena: Silver row counts
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor")
@@ -120,7 +120,7 @@ s.callout(460, 395, 2)
 s.text(500, 420, "Before the CDC changes: 5, 5, 5, 12, 5.", 13, INK, 700)
 s.text(500, 444, "After them (Demonstrate CDC): doctors 6, encounters 13,", 13)
 s.text(500, 468, "known charges 1965, and a new row in encounters$snapshots.", 13)
-s.save("advanced/amerimed-04-athena-silver-counts.svg")
+s.save("screenshot/amerimed-04-athena-silver-counts.svg")
 
 # 5. S3: landing folders for the s3-to-iceberg lab
 s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {BUCKET}  >  landing/  >  healthcare-amerimed/")
@@ -137,7 +137,7 @@ s.text(40, 430, "Each folder holds one file, for example encounters/encounters.c
 code_box(s, 40, 445, 1020, [f"s3://{BUCKET}/landing/healthcare-amerimed/encounters/encounters.csv"], size=13)
 s.text(40, 530, "An Athena table's LOCATION is a folder, and every file in it belongs to the table.", 13, MUTED)
 s.text(40, 554, "Step 5 adds cdc/<table>/ folders here for the change files.", 13, MUTED)
-s.save("advanced/s3iceberg-01-s3-landing-folders.svg")
+s.save("screenshot/s3iceberg-01-s3-landing-folders.svg")
 
 # 6. Athena: replace the bucket and run one statement
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor  >  02_silver_iceberg_ddl.sql")
@@ -169,6 +169,6 @@ s.text(40, 470, "1  Replace every ${LAKE_BUCKET} with your lake bucket name.", 1
 s.text(40, 494, "2  Highlight one statement, from its first word to its semicolon.", 13, INK)
 s.text(40, 518, "3  Choose Run, wait for Completed, then highlight the next statement.", 13, INK)
 s.text(40, 560, "Run the files in order: 01, 02, 03, 04. Later: 05 (CDC), 04 again, 06.", 13, INK, 700)
-s.save("advanced/s3iceberg-02-athena-replace-run.svg")
+s.save("screenshot/s3iceberg-02-athena-replace-run.svg")
 
-print("wrote images/advanced/amerimed-*.svg and s3iceberg-*.svg")
+print("wrote images/screenshot/amerimed-*.svg and s3iceberg-*.svg")
