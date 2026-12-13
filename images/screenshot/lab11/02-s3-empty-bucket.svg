@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon S3</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon S3  &gt;  Buckets  &gt;  Empty bucket</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Empty bucket</text>
+<rect x="40" y="150" width="1020" height="80" rx="6" fill="#fff7e6" stroke="#f0a000" />
+<text x="60" y="180" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">⚠ Emptying the bucket deletes all objects, and this can&#x27;t be undone.</text>
+<text x="60" y="206" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Objects added while the bucket is being emptied may also be deleted.</text>
+<text x="40" y="260" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Bucket</text>
+<rect x="40" y="270" width="460" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="292" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-123456789012</text>
+<text x="40" y="335" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">To confirm deletion, type permanently delete in the text input field.</text>
+<rect x="40" y="345" width="460" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="367" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">permanently delete</text>
+<circle cx="525" cy="377" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="525" y="382" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="40" y="420" width="90" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="85.0" y="441" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Cancel</text>
+<rect x="145" y="420" width="90" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="190.0" y="441" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Empty</text>
+<circle cx="255" cy="436" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="255" y="441" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="600" y="280" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Then, back on Buckets:</text>
+<text x="600" y="304" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">select the bucket → Delete, type the bucket</text>
+<text x="600" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">name and choose Delete bucket.</text>
+<text x="600" y="370" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Do it for both buckets:</text>
+<text x="600" y="394" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-&lt;ACCOUNT_ID&gt;</text>
+<text x="600" y="418" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-athena-&lt;ACCOUNT_ID&gt;</text>
+<text x="40" y="530" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">A bucket must be empty before it can be deleted.</text>
+</svg>

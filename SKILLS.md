@@ -33,8 +33,8 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    then run sync_index.py, which adds `download` to such links.
    Don't indent a Markdown table inside a numbered list: mistune prints it as raw text. End the list, put the table at
    column 0, and continue the list with the next number.
-5. Console pictures are SVG illustrations in `images/screenshot/lab1`–`lab10/`, drawn by `scripts/make_console_figures.py` (Labs
-   1–4, 6, 9, 10) and `scripts/make_lab5_figures.py` (Lab 5), with shared helpers in `scripts/console_svg.py`. Yellow
+5. Console pictures are SVG illustrations in `images/screenshot/lab1`–`lab11/` and `bonus/`, drawn by `scripts/make_console_figures.py` (Labs
+   1–4, 6–11 and the Bonus lab) and `scripts/make_lab5_figures.py` (Lab 5), with shared helpers in `scripts/console_svg.py`. Yellow
    numbered callouts match the numbered steps. To use a real screenshot, save a PNG and change that link in the
    Markdown, then re-sync. After changing a figure, render it with headless Edge and check that no callout covers a label.
    The advanced course's figures are in `images/screenshot/advanced/`: the lab figures are drawn by the same script, the AmeriMed page figures by `scripts/make_amerimed_figures.py`.

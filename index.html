@@ -2096,7 +2096,7 @@ job.commit()
 </tr>
 </tbody>
 </table></div>
-<p>Under <strong>Advanced properties → Job parameters</strong>, add three parameters (choose <strong>Add new parameter</strong> for each):</p>
+<p>Under <strong>Advanced properties → Job parameters</strong>, add three parameters (choose <strong>Add new parameter</strong> for each). <code>--datalake-formats</code> ① and <code>--conf</code> ② are the two that Lab 4B did not need:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2124,8 +2124,12 @@ job.commit()
 <blockquote class="note">
 <p>Glue accepts only one <code>--conf</code> key, so the extra Spark settings go inside its value, each after its own <code>--conf</code>. <code>--datalake-formats iceberg</code> adds the Iceberg libraries; the <code>glue_catalog</code> settings tell Spark that tables named <code>glue_catalog.silver_db.*</code> are Iceberg tables stored in the Glue Data Catalog.</p>
 </blockquote>
+<p><img src="images/screenshot/lab7/01-glue-iceberg-job-parameters.svg" alt="Glue job parameters for dl-bronze-to-silver: --LAKE_BUCKET, --datalake-formats iceberg, and the one-line --conf value" />
+<em>Figure 7.1: Job details → Advanced properties → Job parameters. Illustration.</em></p>
 <p>Choose <strong>Save</strong>, then <strong>Run</strong>.</p>
-<p>Watch the run on the job's <strong>Runs</strong> tab, and open <strong>Output logs</strong> to read the printed row counts: 5, 5, 5, 12, 5 and 3 rows, and <code>quarantined encounter_types: 1</code> (every other table quarantines 0).</p>
+<p>Watch the run on the job's <strong>Runs</strong> tab ①, and open <strong>Output logs</strong> ② to read the printed row counts ③: 5, 5, 5, 12, 5 and 3 rows, and <code>quarantined encounter_types: 1</code> (every other table quarantines 0).</p>
+<p><img src="images/screenshot/lab7/02-glue-run-output-logs.svg" alt="Glue Runs tab: the run Succeeded, and the Output logs list each Silver table's quarantined count and row count" />
+<em>Figure 7.2: the Runs tab and the job's Output logs. Illustration.</em></p>
 <h3 id="verify-as-admin-in-athena">Verify (as admin, in Athena)</h3>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT 'patients' AS table_name, count(*) AS row_count FROM silver_db.patients
 UNION ALL SELECT 'doctors', count(*) FROM silver_db.doctors
@@ -2149,6 +2153,8 @@ FROM &quot;silver_db&quot;.&quot;encounters$snapshots&quot;
 ORDER BY committed_at DESC;
 </code></pre></div>
 <p>In the <strong>S3</strong> console, open <code>&lt;LAKE_BUCKET&gt;</code> → <code>silver/</code>. Each table folder now contains both <code>data/</code> and <code>metadata/</code>, and <code>encounters/data/</code> is split into one folder per month (<code>encounter_month=2024-01/</code> …). <code>silver/_quarantine/encounter_types/</code> holds the rejected code <code>D</code>.</p>
+<p><img src="images/screenshot/lab7/03-s3-iceberg-folders.svg" alt="S3 folder silver/encounters/ with data/ and metadata/, data/ split into encounter_month folders, and the metadata files of an Iceberg table" />
+<em>Figure 7.3: S3 → <code>&lt;LAKE_BUCKET&gt;</code> → <code>silver/</code> → <code>encounters/</code>: ① the two folders, ② one data folder per month, ③ the Iceberg metadata. Illustration.</em></p>
 <blockquote class="note">
 <p><strong>Teaching points</strong></p>
 <ul>
@@ -2294,6 +2300,9 @@ write(agg, &quot;agg_monthly_encounters&quot;)
 job.commit()
 </code></pre></div>
 <p>Create the job like Lab 4B.2: <strong>ETL jobs → Script editor → Spark → Start fresh</strong>, paste the script, and on <strong>Job details</strong> set the name <code>dl-silver-to-gold</code>, role <code>tini-dl-glue-role</code>, Glue 5.0, G 1X with 2 workers, job bookmark <strong>Disable</strong>, and the job parameter <code>--LAKE_BUCKET</code> = <code>&lt;LAKE_BUCKET&gt;</code>. Gold is plain Parquet, so this job needs no Iceberg parameters. <strong>Save</strong>, then <strong>Run</strong>, and wait for <em>Succeeded</em>.</p>
+<p>The job writes the catalog entries itself, so no crawler is needed: in <strong>Glue → Data Catalog → Tables</strong>, filter on <code>gold_db</code> ① to see the six Gold tables ②.</p>
+<p><img src="images/screenshot/lab8/01-glue-gold-tables.svg" alt="Glue Data Catalog Tables filtered on gold_db: agg_monthly_encounters, dim_doctor, dim_medication, dim_patient, fact_encounters and fact_prescriptions, each Parquet in gold/" />
+<em>Figure 8.1: Glue → Data Catalog → Tables, filtered on <code>gold_db</code>. Illustration.</em></p>
 <h3 id="verify">Verify</h3>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- Encounters and charges by patient region
 SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges,
@@ -2318,6 +2327,9 @@ SELECT encounter_month, sum(encounters) AS encounters, sum(known_charges) AS cha
 FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_month;
 -- 2024-01 4 500 / 2024-02 3 350 / 2024-03 2 450 / 2024-11 1 80 / 2024-12 1 120 / 2025-01 1 200
 </code></pre></div>
+<p>Run each query in the <strong>Athena</strong> query editor (database <code>gold_db</code>): highlight it, choose <strong>Run</strong> ① and compare the result ② with the comment under it.</p>
+<p><img src="images/screenshot/lab8/02-athena-gold-by-region.svg" alt="Athena result of the first Gold query: North 5 encounters 770, South 3 encounters 400 with 1 unknown charge, West 4 encounters 530" />
+<em>Figure 8.2: the first Verify query in the Athena query editor. Illustration.</em></p>
 <hr />
 <h2 id="lab-9-scale-governance-with-lf-tags-and-row-filters">Lab 9: Scale governance with LF-Tags and row filters</h2>
 <p>Granting table by table (Lab 6) does not scale to hundreds of tables. <strong>LF-Tags</strong> let you grant on labels instead, and new tables inherit their database's tags automatically. Do this lab in the <strong>Lake Formation</strong> console as the administrator.</p>
@@ -2668,7 +2680,7 @@ FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 </tbody>
 </table></div>
 <blockquote class="note">
-<p><strong>Running the SQL:</strong> paste the statements into the <strong>Athena query editor</strong> (as the administrator, workgroup <strong>primary</strong>). Replace every <code>${LAKE_BUCKET}</code> with your lake bucket name from Lab 1.1; the editor's find-and-replace (Ctrl+H) does it in one go. Run one statement at a time: highlight it and choose <strong>Run</strong>. (From a clone of the repository you can also run a whole file with <code>python3 run_athena.py sql/02_silver_iceberg_ddl.sql</code>, but the console is all you need.)</p>
+<p><strong>Running the SQL:</strong> paste the statements into the <strong>Athena query editor</strong> (as the administrator, workgroup <strong>primary</strong>). Replace every <code>${LAKE_BUCKET}</code> with your lake bucket name from Lab 1.1; the editor's find-and-replace (Ctrl+H) does it in one go. Run one statement at a time: highlight it and choose <strong>Run</strong> (Figure B.2). (From a clone of the repository you can also run a whole file with <code>python3 run_athena.py sql/02_silver_iceberg_ddl.sql</code>, but the console is all you need.)</p>
 </blockquote>
 <h3 id="b-1-land-the-raw-files-in-s3">B.1 Land the raw files in S3</h3>
 <p>The files hold the domain's sample rows exactly, including the messy encounter references (<code>'  Alpha-One  '</code>, <code>'Gamma-Three '</code>). Empty fields mean <code>NULL</code>. The first rows of <code>encounters.csv</code>:</p>
@@ -2716,6 +2728,10 @@ FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 <li>In the <strong>S3</strong> console open <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code>, choose <strong>Create folder</strong> and name it <code>healthcare-amerimed</code>. Open it and create the five folders <code>patients</code>, <code>doctors</code>, <code>medications</code>, <code>encounters</code> and <code>prescriptions</code>.</li>
 <li>Open each folder in turn, choose <strong>Upload → Add files</strong>, pick that table's file and choose <strong>Upload</strong>.</li>
 </ol>
+<p><img src="images/screenshot/advanced/s3iceberg-01-s3-landing-folders.svg" alt="S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions" />
+<em>Figure B.1: S3 → <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code> → <code>healthcare-amerimed/</code>, one folder per table. Illustration.</em></p>
+<p><img src="images/screenshot/advanced/s3iceberg-02-athena-replace-run.svg" alt="Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button" />
+<em>Figure B.2: how every SQL step of this lab is run: ① replace the bucket placeholder, ② highlight one statement, ③ choose Run. Illustration.</em></p>
 <p>Silver is already registered with Lake Formation (Lab 2.2). Give yourself location access so Athena can create tables there: in <strong>Lake Formation → Permissions → Data locations → Grant</strong>, choose your own user or role and the storage location <code>s3://&lt;LAKE_BUCKET&gt;/silver</code>, then <strong>Grant</strong>.</p>
 <h3 id="b-2-ddl-external-tables-over-the-files">B.2 DDL: external tables over the files</h3>
 <p>An external table copies nothing: it is a schema in the Glue Data Catalog plus an S3 <code>LOCATION</code>, and Athena reads the CSV at query time. Every column is <code>string</code> on purpose. Raw files are untyped text, so typing and cleaning happen once, on the way into Iceberg. The headers are SQL Server PascalCase; the table maps columns by position, so it can use snake_case names.</p>
@@ -3587,6 +3603,8 @@ FROM &quot;silver_healthcare_db&quot;.&quot;encounters$partitions&quot;;
 FROM silver_healthcare_db.encounters FOR VERSION AS OF &lt;snapshot_id&gt;
 WHERE encounter_id = 4;      -- Open, NULL   (current version: Closed, 175)
 </code></pre></div>
+<p><img src="images/screenshot/bonus/01-athena-iceberg-snapshots.svg" alt="Athena: encounters$snapshots shows an append snapshot for the INSERT and an overwrite snapshot for the MERGE; time travel to the append snapshot shows encounter 4 Open with a NULL charge" />
+<em>Figure B.3: ① the INSERT snapshot, ② the MERGE snapshot, ③ time travel to ①. Illustration.</em></p>
 <blockquote class="note">
 <p><strong>Optional maintenance:</strong> <code>OPTIMIZE silver_healthcare_db.encounters REWRITE DATA USING BIN_PACK;</code> compacts files and folds the delete files back in. <code>VACUUM silver_healthcare_db.encounters;</code> expires snapshots older than 5 days and deletes the files no snapshot uses.</p>
 </blockquote>
@@ -3709,21 +3727,34 @@ DROP DATABASE IF EXISTS landing_healthcare_db;
 </blockquote>
 <p>Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.</p>
 <ol>
-<li><strong>DMS</strong> → Database migration tasks: select <code>tini-dl-amerimed-to-bronze</code> → <strong>Actions → Stop</strong>, wait until <em>Stopped</em>, then <strong>Actions → Delete</strong>. Then delete both endpoints (<code>tini-dl-sqlserver-source</code>, <code>tini-dl-bronze</code>) and the replication instance <code>tini-dl-dms</code>.</li>
-<li><strong>EC2</strong> → Instances: select <code>tini-dl-sqlserver</code> → <strong>Instance state → Terminate instance</strong>. The Docker volume is on the instance's disk and goes with it. After it is terminated, delete the security group <code>tini-dl-sqlserver-sg</code>.</li>
-<li><strong>Bonus lab</strong> (if you ran it): run its B.8 cleanup.</li>
-<li><strong>Glue</strong> → Workflows: delete <code>dl-medallion</code> (it deletes its triggers). → ETL jobs: delete <code>dl-ingest-files</code>, <code>dl-bronze-to-silver</code>, <code>dl-silver-to-gold</code>. → Crawlers: delete <code>dl-bronze-crawler</code>.</li>
-<li><strong>Lake Formation</strong> → Data filters: delete <code>south_only</code>. → Databases: delete <code>bronze_db</code>, <code>silver_db</code> and <code>gold_db</code> (this removes their tables from the catalog). → Data lake locations: select the three paths → <strong>Deregister</strong>. → LF-Tags and permissions: delete <code>layer</code> and <code>pii</code>.</li>
-<li><strong>Athena</strong> → Workgroups: delete <code>dl-analysts</code> (tick the box to delete its saved queries too).</li>
-<li><strong>S3</strong>: select each bucket → <strong>Empty</strong> (type <em>permanently delete</em>), then <strong>Delete</strong> (type the bucket name). Do the lake bucket and the Athena bucket.</li>
-<li><strong>IAM</strong>:<ul>
+<li><p><strong>DMS</strong> → Database migration tasks: select <code>tini-dl-amerimed-to-bronze</code> → <strong>Actions → Stop</strong>, wait until <em>Stopped</em>, then <strong>Actions → Delete</strong>. Then delete both endpoints (<code>tini-dl-sqlserver-source</code>, <code>tini-dl-bronze</code>) and the replication instance <code>tini-dl-dms</code>.</p>
+<p><img src="images/screenshot/lab11/01-dms-stop-delete-task.svg" alt="DMS Database migration tasks: the task tini-dl-amerimed-to-bronze selected, and the Actions menu with Stop and Delete" />
+<em>Figure 11.1: DMS → Database migration tasks: ① select, ② Actions, ③ Stop, then Delete. Illustration.</em></p>
+</li>
+<li><p><strong>EC2</strong> → Instances: select <code>tini-dl-sqlserver</code> → <strong>Instance state → Terminate instance</strong>. The Docker volume is on the instance's disk and goes with it. After it is terminated, delete the security group <code>tini-dl-sqlserver-sg</code>.</p>
+</li>
+<li><p><strong>Bonus lab</strong> (if you ran it): run its B.8 cleanup.</p>
+</li>
+<li><p><strong>Glue</strong> → Workflows: delete <code>dl-medallion</code> (it deletes its triggers). → ETL jobs: delete <code>dl-ingest-files</code>, <code>dl-bronze-to-silver</code>, <code>dl-silver-to-gold</code>. → Crawlers: delete <code>dl-bronze-crawler</code>.</p>
+</li>
+<li><p><strong>Lake Formation</strong> → Data filters: delete <code>south_only</code>. → Databases: delete <code>bronze_db</code>, <code>silver_db</code> and <code>gold_db</code> (this removes their tables from the catalog). → Data lake locations: select the three paths → <strong>Deregister</strong>. → LF-Tags and permissions: delete <code>layer</code> and <code>pii</code>.</p>
+</li>
+<li><p><strong>Athena</strong> → Workgroups: delete <code>dl-analysts</code> (tick the box to delete its saved queries too).</p>
+</li>
+<li><p><strong>S3</strong>: select each bucket → <strong>Empty</strong> (type <em>permanently delete</em>), then <strong>Delete</strong> (type the bucket name). Do the lake bucket and the Athena bucket.</p>
+<p><img src="images/screenshot/lab11/02-s3-empty-bucket.svg" alt="S3 Empty bucket page: the warning, permanently delete typed in the confirmation box, and the Empty button" />
+<em>Figure 11.2: S3 → Buckets → Empty: ① type <em>permanently delete</em>, ② choose Empty. Illustration.</em></p>
+</li>
+<li><p><strong>IAM</strong>:</p>
+<ul>
 <li>User groups: delete <code>tini-dl-engineers</code> (this removes its members from it, not the users).</li>
 <li>Users: delete <code>dl-analyst</code>, <code>dl-analyst-south</code>, <code>dl-engineer-1</code>, <code>dl-engineer-2</code> and <code>dl-engineer-3</code>.</li>
 <li>Roles: delete <code>tini-dl-glue-role</code> and <code>tini-dl-dms-s3-role</code>. Keep <code>dms-vpc-role</code> if other DMS work uses the account.</li>
 <li>Policies: filter by <strong>Customer managed</strong> and delete <code>tini-dl-glue-lake-policy</code>, <code>tini-dl-dms-bronze-policy</code> and <code>tini-dl-lake-browse-policy</code>.</li>
 </ul>
 </li>
-<li><strong>Lake Formation</strong> → Administrative roles and tasks: optionally remove yourself as data lake administrator, and in Data Catalog settings tick the two IAM boxes again if the account should go back to IAM-only access.</li>
+<li><p><strong>Lake Formation</strong> → Administrative roles and tasks: optionally remove yourself as data lake administrator, and in Data Catalog settings tick the two IAM boxes again if the account should go back to IAM-only access.</p>
+</li>
 </ol>
 <hr />
 <h2 id="appendix-cli-equivalents-optional">Appendix: CLI equivalents (optional)</h2>

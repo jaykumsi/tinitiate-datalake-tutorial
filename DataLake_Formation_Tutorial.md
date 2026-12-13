@@ -1482,7 +1482,7 @@ Create the job in the Glue console exactly as in Lab 4B.2 (**ETL jobs → Script
 | Job bookmark | **Disable** |
 | Advanced properties → **Use Glue data catalog as the Hive metastore** | ticked (the default) |
 
-Under **Advanced properties → Job parameters**, add three parameters (choose **Add new parameter** for each):
+Under **Advanced properties → Job parameters**, add three parameters (choose **Add new parameter** for each). `--datalake-formats` ① and `--conf` ② are the two that Lab 4B did not need:
 
 | Key | Value |
 |---|---|
@@ -1496,9 +1496,15 @@ spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExte
 
 > Glue accepts only one `--conf` key, so the extra Spark settings go inside its value, each after its own `--conf`. `--datalake-formats iceberg` adds the Iceberg libraries; the `glue_catalog` settings tell Spark that tables named `glue_catalog.silver_db.*` are Iceberg tables stored in the Glue Data Catalog.
 
+![Glue job parameters for dl-bronze-to-silver: --LAKE_BUCKET, --datalake-formats iceberg, and the one-line --conf value](images/screenshot/lab7/01-glue-iceberg-job-parameters.svg)
+*Figure 7.1: Job details → Advanced properties → Job parameters. Illustration.*
+
 Choose **Save**, then **Run**.
 
-Watch the run on the job's **Runs** tab, and open **Output logs** to read the printed row counts: 5, 5, 5, 12, 5 and 3 rows, and `quarantined encounter_types: 1` (every other table quarantines 0).
+Watch the run on the job's **Runs** tab ①, and open **Output logs** ② to read the printed row counts ③: 5, 5, 5, 12, 5 and 3 rows, and `quarantined encounter_types: 1` (every other table quarantines 0).
+
+![Glue Runs tab: the run Succeeded, and the Output logs list each Silver table's quarantined count and row count](images/screenshot/lab7/02-glue-run-output-logs.svg)
+*Figure 7.2: the Runs tab and the job's Output logs. Illustration.*
 
 ### Verify (as admin, in Athena)
 
@@ -1526,6 +1532,9 @@ ORDER BY committed_at DESC;
 ```
 
 In the **S3** console, open `<LAKE_BUCKET>` → `silver/`. Each table folder now contains both `data/` and `metadata/`, and `encounters/data/` is split into one folder per month (`encounter_month=2024-01/` …). `silver/_quarantine/encounter_types/` holds the rejected code `D`.
+
+![S3 folder silver/encounters/ with data/ and metadata/, data/ split into encounter_month folders, and the metadata files of an Iceberg table](images/screenshot/lab7/03-s3-iceberg-folders.svg)
+*Figure 7.3: S3 → `<LAKE_BUCKET>` → `silver/` → `encounters/`: ① the two folders, ② one data folder per month, ③ the Iceberg metadata. Illustration.*
 
 > **Teaching points**
 > - `latest_state` is the heart of CDC handling. Draw a timeline for encounter 4 (Lab 10 will create it): `I` at load, `U` at 08:00 (Pending, 160), `U` at 09:00 (closed, 175) → Silver keeps only 09:00. If the newest change is `D` (prescription 5 in Lab 10), the row disappears from Silver but stays in Bronze for audit.
@@ -1644,6 +1653,11 @@ job.commit()
 
 Create the job like Lab 4B.2: **ETL jobs → Script editor → Spark → Start fresh**, paste the script, and on **Job details** set the name `dl-silver-to-gold`, role `tini-dl-glue-role`, Glue 5.0, G 1X with 2 workers, job bookmark **Disable**, and the job parameter `--LAKE_BUCKET` = `<LAKE_BUCKET>`. Gold is plain Parquet, so this job needs no Iceberg parameters. **Save**, then **Run**, and wait for *Succeeded*.
 
+The job writes the catalog entries itself, so no crawler is needed: in **Glue → Data Catalog → Tables**, filter on `gold_db` ① to see the six Gold tables ②.
+
+![Glue Data Catalog Tables filtered on gold_db: agg_monthly_encounters, dim_doctor, dim_medication, dim_patient, fact_encounters and fact_prescriptions, each Parquet in gold/](images/screenshot/lab8/01-glue-gold-tables.svg)
+*Figure 8.1: Glue → Data Catalog → Tables, filtered on `gold_db`. Illustration.*
+
 ### Verify
 
 ```sql
@@ -1670,6 +1684,11 @@ SELECT encounter_month, sum(encounters) AS encounters, sum(known_charges) AS cha
 FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_month;
 -- 2024-01 4 500 / 2024-02 3 350 / 2024-03 2 450 / 2024-11 1 80 / 2024-12 1 120 / 2025-01 1 200
 ```
+
+Run each query in the **Athena** query editor (database `gold_db`): highlight it, choose **Run** ① and compare the result ② with the comment under it.
+
+![Athena result of the first Gold query: North 5 encounters 770, South 3 encounters 400 with 1 unknown charge, West 4 encounters 530](images/screenshot/lab8/02-athena-gold-by-region.svg)
+*Figure 8.2: the first Verify query in the Athena query editor. Illustration.*
 
 ---
 
@@ -1936,7 +1955,7 @@ All five Iceberg tables live in `silver_healthcare_db`:
 | `datetime2(3)` | `string` (`2024-01-01T12:30:45.123`) | `timestamp` |
 | `datetimeoffset(3)` | `string` (`…+00:00`) | `timestamp` (UTC) |
 
-> **Running the SQL:** paste the statements into the **Athena query editor** (as the administrator, workgroup **primary**). Replace every `${LAKE_BUCKET}` with your lake bucket name from Lab 1.1; the editor's find-and-replace (Ctrl+H) does it in one go. Run one statement at a time: highlight it and choose **Run**. (From a clone of the repository you can also run a whole file with `python3 run_athena.py sql/02_silver_iceberg_ddl.sql`, but the console is all you need.)
+> **Running the SQL:** paste the statements into the **Athena query editor** (as the administrator, workgroup **primary**). Replace every `${LAKE_BUCKET}` with your lake bucket name from Lab 1.1; the editor's find-and-replace (Ctrl+H) does it in one go. Run one statement at a time: highlight it and choose **Run** (Figure B.2). (From a clone of the repository you can also run a whole file with `python3 run_athena.py sql/02_silver_iceberg_ddl.sql`, but the console is all you need.)
 
 ### B.1 Land the raw files in S3
 
@@ -1964,6 +1983,12 @@ Upload each table to **its own folder**, because an Athena table's `LOCATION` is
 
 2. In the **S3** console open `<LAKE_BUCKET>` → `landing/`, choose **Create folder** and name it `healthcare-amerimed`. Open it and create the five folders `patients`, `doctors`, `medications`, `encounters` and `prescriptions`.
 3. Open each folder in turn, choose **Upload → Add files**, pick that table's file and choose **Upload**.
+
+![S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions](images/screenshot/advanced/s3iceberg-01-s3-landing-folders.svg)
+*Figure B.1: S3 → `<LAKE_BUCKET>` → `landing/` → `healthcare-amerimed/`, one folder per table. Illustration.*
+
+![Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button](images/screenshot/advanced/s3iceberg-02-athena-replace-run.svg)
+*Figure B.2: how every SQL step of this lab is run: ① replace the bucket placeholder, ② highlight one statement, ③ choose Run. Illustration.*
 
 Silver is already registered with Lake Formation (Lab 2.2). Give yourself location access so Athena can create tables there: in **Lake Formation → Permissions → Data locations → Grant**, choose your own user or role and the storage location `s3://<LAKE_BUCKET>/silver`, then **Grant**.
 
@@ -2763,6 +2788,9 @@ FROM silver_healthcare_db.encounters FOR VERSION AS OF <snapshot_id>
 WHERE encounter_id = 4;      -- Open, NULL   (current version: Closed, 175)
 ```
 
+![Athena: encounters$snapshots shows an append snapshot for the INSERT and an overwrite snapshot for the MERGE; time travel to the append snapshot shows encounter 4 Open with a NULL charge](images/screenshot/bonus/01-athena-iceberg-snapshots.svg)
+*Figure B.3: ① the INSERT snapshot, ② the MERGE snapshot, ③ time travel to ①. Illustration.*
+
 > **Optional maintenance:** `OPTIMIZE silver_healthcare_db.encounters REWRITE DATA USING BIN_PACK;` compacts files and folds the delete files back in. `VACUUM silver_healthcare_db.encounters;` expires snapshots older than 5 days and deletes the files no snapshot uses.
 
 ### B.8 Clean up
@@ -2826,12 +2854,20 @@ Then, in the **S3** console, open `landing/`, tick the `healthcare-amerimed/` fo
 Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.
 
 1. **DMS** → Database migration tasks: select `tini-dl-amerimed-to-bronze` → **Actions → Stop**, wait until *Stopped*, then **Actions → Delete**. Then delete both endpoints (`tini-dl-sqlserver-source`, `tini-dl-bronze`) and the replication instance `tini-dl-dms`.
+
+   ![DMS Database migration tasks: the task tini-dl-amerimed-to-bronze selected, and the Actions menu with Stop and Delete](images/screenshot/lab11/01-dms-stop-delete-task.svg)
+   *Figure 11.1: DMS → Database migration tasks: ① select, ② Actions, ③ Stop, then Delete. Illustration.*
+
 2. **EC2** → Instances: select `tini-dl-sqlserver` → **Instance state → Terminate instance**. The Docker volume is on the instance's disk and goes with it. After it is terminated, delete the security group `tini-dl-sqlserver-sg`.
 3. **Bonus lab** (if you ran it): run its B.8 cleanup.
 4. **Glue** → Workflows: delete `dl-medallion` (it deletes its triggers). → ETL jobs: delete `dl-ingest-files`, `dl-bronze-to-silver`, `dl-silver-to-gold`. → Crawlers: delete `dl-bronze-crawler`.
 5. **Lake Formation** → Data filters: delete `south_only`. → Databases: delete `bronze_db`, `silver_db` and `gold_db` (this removes their tables from the catalog). → Data lake locations: select the three paths → **Deregister**. → LF-Tags and permissions: delete `layer` and `pii`.
 6. **Athena** → Workgroups: delete `dl-analysts` (tick the box to delete its saved queries too).
 7. **S3**: select each bucket → **Empty** (type *permanently delete*), then **Delete** (type the bucket name). Do the lake bucket and the Athena bucket.
+
+   ![S3 Empty bucket page: the warning, permanently delete typed in the confirmation box, and the Empty button](images/screenshot/lab11/02-s3-empty-bucket.svg)
+   *Figure 11.2: S3 → Buckets → Empty: ① type *permanently delete*, ② choose Empty. Illustration.*
+
 8. **IAM**:
    - User groups: delete `tini-dl-engineers` (this removes its members from it, not the users).
    - Users: delete `dl-analyst`, `dl-analyst-south`, `dl-engineer-1`, `dl-engineer-2` and `dl-engineer-3`.

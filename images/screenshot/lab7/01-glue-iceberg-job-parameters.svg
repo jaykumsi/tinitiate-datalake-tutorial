@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  dl-bronze-to-silver  &gt;  Job details  &gt;  Advanced properties</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Job parameters</text>
+<text x="40" y="152" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Choose Add new parameter for each row. Keys start with two dashes.</text>
+<text x="40" y="185" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Key</text>
+<text x="330" y="185" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Value - optional</text>
+<rect x="40" y="195" width="270" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="217" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--LAKE_BUCKET</text>
+<rect x="330" y="195" width="620" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="342" y="217" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-123456789012</text>
+<rect x="965" y="196" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1005.0" y="217" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="40" y="241" width="270" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="263" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--datalake-formats</text>
+<rect x="330" y="241" width="620" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="342" y="263" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">iceberg</text>
+<rect x="965" y="242" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1005.0" y="263" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="40" y="287" width="270" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="309" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf</text>
+<rect x="330" y="287" width="620" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="342" y="309" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">spark.sql.extensions=org.apache.iceberg.spark.extensions.Iceb…</text>
+<rect x="965" y="288" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1005.0" y="309" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<circle cx="290" cy="258" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="290" y="263" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="290" cy="304" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="290" y="309" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="40" y="345" width="170" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="125.0" y="366" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Add new parameter</text>
+<text x="40" y="410" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">The --conf value is one line. Inside it each extra Spark setting starts with its own --conf:</text>
+<rect x="40" y="425" width="1020" height="68" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="451" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">spark.sql.extensions=…IcebergSparkSessionExtensions --conf spark.sql.catalog.glue_catalog=…SparkCatalog</text>
+<text x="54" y="473" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf spark.sql.catalog.glue_catalog.warehouse=s3://tini-dl-lake-123456789012/silver/ --conf …</text>
+<text x="40" y="540" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Then choose Save and Run. The Job details fields are the same as Lab 4B (name dl-bronze-to-silver).</text>
+</svg>

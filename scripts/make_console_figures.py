@@ -1,4 +1,4 @@
-"""Draw the console illustrations for Labs 1-4, 6, 9 and 10 (SVG wireframes in images/screenshot/labN/).
+"""Draw the console illustrations for Labs 1-4, 6-11, the Bonus lab and the advanced course (SVG wireframes in images/screenshot/labN/).
 
 Like make_lab5_figures.py, these are schematic drawings of where to click, not
 screenshots; the real console's layout and labels can differ. To use a real
@@ -802,4 +802,179 @@ s.text(40, 465, "Record per run: total time, Input, Shuffle read/write, executor
 s.text(40, 489, "from the job run page, which set the cost.", 13, INK, 700)
 s.save("screenshot/advanced/lab8-01-spark-ui-stages.svg")
 
-print("wrote the console figures to images/screenshot/lab1-lab10/ and images/screenshot/advanced/")
+# ---------------------------------------------------------------- Lab 7
+s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  dl-bronze-to-silver  >  Job details  >  Advanced properties")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Job parameters")
+s.text(40, 152, "Choose Add new parameter for each row. Keys start with two dashes.", 13, MUTED)
+s.text(40, 185, "Key", 13, INK, 700); s.text(330, 185, "Value - optional", 13, INK, 700)
+for i, (k, v) in enumerate([("--LAKE_BUCKET", "tini-dl-lake-123456789012"), ("--datalake-formats", "iceberg"),
+                            ("--conf", "spark.sql.extensions=org.apache.iceberg.spark.extensions.Iceb…")]):
+    y = 195 + i * 46
+    s.box(40, y, 270, 34, r=6, stroke="#8c96a3"); s.text(52, y + 22, k, 13, INK, mono=True)
+    s.box(330, y, 620, 34, r=6, stroke="#8c96a3"); s.text(342, y + 22, v, 13, INK, mono=True)
+    s.button(965, y + 1, "Remove", w=80)
+s.callout(290, 258, 1); s.callout(290, 304, 2)
+s.button(40, 345, "Add new parameter", w=170)
+s.text(40, 410, "The --conf value is one line. Inside it each extra Spark setting starts with its own --conf:", 13, INK, 700)
+code_box(s, 40, 425, 1020, ["spark.sql.extensions=…IcebergSparkSessionExtensions --conf spark.sql.catalog.glue_catalog=…SparkCatalog",
+                            "--conf spark.sql.catalog.glue_catalog.warehouse=s3://tini-dl-lake-123456789012/silver/ --conf …"],
+         size=12)
+s.text(40, 540, "Then choose Save and Run. The Job details fields are the same as Lab 4B (name dl-bronze-to-silver).", 13, MUTED)
+s.save("screenshot/lab7/01-glue-iceberg-job-parameters.svg")
+
+s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  dl-bronze-to-silver  >  Runs")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "dl-bronze-to-silver")
+tabs_x = 40
+for name in ["Script", "Job details", "Runs", "Data quality"]:
+    on = name == "Runs"
+    s.text(tabs_x, 165, name, 14, BLUE if on else INK, 700 if on else 400)
+    if on:
+        s.add(f'<rect x="{tabs_x}" y="173" width="{8 * len(name)}" height="3" fill="{BLUE}"/>')
+    tabs_x += 8 * len(name) + 40
+s.callout(308, 160, 1)
+s.table(40, 190, ["Run status", "Start time", "Duration", "Logs"],
+        [["Succeeded", "Today 10:42", "2 m 51 s", "Output logs ↗"]], [220, 260, 200, 340])
+s.callout(860, 241, 2)
+s.text(40, 280, "Output logs (the job's print lines):", 13, INK, 700)
+code_box(s, 40, 292, 500, ["quarantined patients: 0", "silver_db.patients: 5 rows", "quarantined doctors: 0",
+                           "silver_db.doctors: 5 rows", "quarantined medications: 0",
+                           "silver_db.medications: 5 rows"], size=12, step=20)
+code_box(s, 560, 292, 500, ["quarantined encounters: 0", "silver_db.encounters: 12 rows",
+                            "quarantined prescriptions: 0", "silver_db.prescriptions: 5 rows",
+                            "quarantined encounter_types: 1", "silver_db.encounter_types: 3 rows"], size=12, step=20)
+s.callout(1045, 420, 3)
+s.text(40, 470, "Expected: 5, 5, 5, 12, 5 and 3 rows. Only encounter_types quarantines a row (the code D).", 13, INK, 700)
+s.text(40, 494, "Failed? Open Error logs: a missing --conf part or a Lake Formation grant is the usual cause.", 13, MUTED)
+s.save("screenshot/lab7/02-glue-run-output-logs.svg")
+
+s = Svg("Amazon S3", "Amazon S3  >  Buckets  >  tini-dl-lake-123456789012  >  silver/  >  encounters/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "encounters/")
+s.table(40, 150, ["", "Name", "Type"], [["", "data/", "Folder"], ["", "metadata/", "Folder"]], [40, 330, 120])
+s.callout(560, 201, 1)
+s.text(40, 290, "data/  (one folder per encounter_month)", 13, INK, 700)
+s.table(40, 300, ["Name"], [["encounter_month=2024-01/"], ["encounter_month=2024-02/"], ["encounter_month=2024-03/"],
+                            ["…  2024-11/, 2024-12/, 2025-01/"]], [490], mono_cols=(0,))
+s.callout(560, 335, 2)
+s.text(600, 165, "metadata/", 13, INK, 700)
+code_box(s, 600, 178, 460, ["00000-….metadata.json   schema, partitions", "00001-….metadata.json   next commit",
+                            "snap-….avro             manifest list", "….-m0.avro              manifest"], size=12)
+s.callout(1045, 175, 3)
+s.text(600, 320, "The data files are ordinary Parquet.", 13)
+s.text(600, 344, "Iceberg adds the metadata/ folder: each", 13)
+s.text(600, 368, "write is a snapshot you can query or", 13)
+s.text(600, 392, "time travel to.", 13)
+s.text(40, 520, "silver/_quarantine/encounter_types/ holds the rejected code D. Never edit these files by hand.", 13, MUTED)
+s.save("screenshot/lab7/03-s3-iceberg-folders.svg")
+
+# ---------------------------------------------------------------- Lab 8
+s = Svg("AWS Glue", "AWS Glue  >  Data Catalog  >  Tables     filter: gold_db")
+s.nav(GLUE_NAV, "Tables")
+panel(s)
+title(s, 250, 128, "Tables (6)")
+s.box(250, 145, 380, 32, r=6, stroke="#8c96a3"); s.text(262, 166, "Database = gold_db", 13, INK)
+s.callout(655, 161, 1)
+s.table(250, 195, ["Name", "Database", "Location", "Classification"],
+        [["agg_monthly_encounters", "gold_db", "s3://…/gold/agg_monthly_encounters/", "parquet"],
+         ["dim_doctor", "gold_db", "s3://…/gold/dim_doctor/", "parquet"],
+         ["dim_medication", "gold_db", "s3://…/gold/dim_medication/", "parquet"],
+         ["dim_patient", "gold_db", "s3://…/gold/dim_patient/", "parquet"],
+         ["fact_encounters", "gold_db", "s3://…/gold/fact_encounters/", "parquet"],
+         ["fact_prescriptions", "gold_db", "s3://…/gold/fact_prescriptions/", "parquet"]],
+        [230, 100, 360, 120], mono_cols=(1, 2))
+s.callout(1050, 390, 2)
+s.text(250, 470, "The job wrote these tables and their catalog entries itself (enableUpdateCatalog),", 13)
+s.text(250, 494, "so Gold needs no crawler. Gold is plain Parquet, not Iceberg.", 13)
+s.text(250, 530, "Missing tables? Check the run's Output logs: one line per table, gold_db.<table>: n rows.", 13, MUTED)
+s.save("screenshot/lab8/01-glue-gold-tables.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor")
+panel(s, 20, 90, 1060, 520)
+s.text(40, 122, "Data source  AwsDataCatalog     Database  gold_db     Workgroup  primary", 13, MUTED)
+code_box(s, 40, 138, 1020, ["SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges,",
+                            "       count(*) - count(charge) AS unknown_charges",
+                            "FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;"], size=12)
+s.button(40, 250, "Run", primary=True, w=80); s.callout(150, 266, 1)
+s.text(40, 325, "Query results", 15, INK, 700)
+s.box(170, 308, 110, 26, fill="#f2fbf3", stroke=GREEN, r=13); s.text(225, 326, "✓ Completed", 12, GREEN, 700, "middle")
+s.table(40, 345, ["patient_region", "encounters", "known_charges", "unknown_charges"],
+        [["North", "5", "770", "0"], ["South", "3", "400", "1"], ["West", "4", "530", "0"]],
+        [190, 140, 160, 170], mono_cols=(0, 1, 2, 3))
+s.callout(690, 360, 2)
+s.text(730, 385, "Known charges total 1700.", 13, INK, 700)
+s.text(730, 409, "The wrong join-first total is 1800:", 13)
+s.text(730, 433, "encounter 1 has two prescriptions.", 13)
+s.text(40, 530, "Run the other Verify queries the same way: 8 encounters without prescriptions, medication cost 145.00.",
+       13, MUTED)
+s.save("screenshot/lab8/02-athena-gold-by-region.svg")
+
+# ---------------------------------------------------------------- Bonus lab
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     B.7 Look inside Iceberg")
+panel(s, 20, 90, 1060, 520)
+code_box(s, 40, 110, 1020, ['SELECT committed_at, snapshot_id, parent_id, operation',
+                            'FROM "silver_healthcare_db"."encounters$snapshots" ORDER BY committed_at;'], size=12)
+s.text(40, 205, "Query results", 15, INK, 700)
+s.table(40, 220, ["committed_at", "snapshot_id", "parent_id", "operation"],
+        [["2025-01-15 10:02:11 UTC", "5481372019284711", "", "append"],
+         ["2025-01-15 10:31:47 UTC", "8820147736521094", "5481372019284711", "overwrite"]],
+        [260, 230, 230, 150], mono_cols=(0, 1, 2, 3))
+s.callout(910, 271, 1); s.callout(910, 305, 2)
+s.text(930, 276, "B.4 INSERT", 12, MUTED); s.text(930, 310, "B.6 MERGE", 12, MUTED)
+s.text(40, 375, "Copy the append snapshot_id, then time travel to it:", 13, INK, 700)
+code_box(s, 40, 388, 640, ["SELECT encounter_id, status, charge",
+                           "FROM silver_healthcare_db.encounters",
+                           "FOR VERSION AS OF 5481372019284711 WHERE encounter_id = 4;"], size=12)
+s.callout(700, 420, 3)
+s.table(740, 388, ["", "status", "charge"], [["then", "Open", "NULL"], ["now", "Closed", "175.00"]],
+        [80, 120, 120], mono_cols=(1, 2))
+s.text(40, 530, "Your snapshot ids and times differ. $files shows content = 1 delete files after the MERGE (merge-on-read).",
+       13, MUTED)
+s.save("screenshot/bonus/01-athena-iceberg-snapshots.svg")
+
+# ---------------------------------------------------------------- Lab 11
+s = Svg("AWS DMS", "AWS DMS  >  Database migration tasks")
+s.nav(["#Migrate data", "Database migration tasks", "#Resource management", "Replication instances",
+       "Endpoints"], "Database migration tasks")
+panel(s)
+title(s, 250, 128, "Database migration tasks (1)")
+x = s.button(860, 108, "Actions ▾", w=100); s.callout(910, 94, 2)
+s.table(250, 160, ["", "Identifier", "Status", "Type"],
+        [["☑", "tini-dl-amerimed-to-bronze", "Stopped", "Full load + CDC"]], [40, 240, 110, 130])
+s.callout(505, 211, 1)
+s.box(780, 145, 260, 190, r=6)
+for i, (item, on) in enumerate([("Restart/Resume", False), ("Stop", True), ("Modify", False), ("Delete", True)]):
+    s.text(800, 175 + i * 40, item, 14, BLUE if on else MUTED, 700 if on else 400)
+s.callout(1060, 210, 3)
+s.text(250, 280, "1  Select the task.", 13)
+s.text(250, 304, "2  Actions → Stop. Wait until Status is Stopped.", 13)
+s.text(250, 328, "3  Actions → Delete, and confirm.", 13)
+s.text(250, 390, "Then, in the same console:", 13, INK, 700)
+s.text(250, 414, "Endpoints → delete tini-dl-sqlserver-source and tini-dl-bronze.", 13)
+s.text(250, 438, "Replication instances → delete tini-dl-dms (it bills by the hour).", 13)
+s.text(250, 500, "A running task cannot be deleted, and an instance with tasks cannot be deleted: keep this order.", 13,
+       MUTED)
+s.save("screenshot/lab11/01-dms-stop-delete-task.svg")
+
+s = Svg("Amazon S3", "Amazon S3  >  Buckets  >  Empty bucket")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Empty bucket")
+s.box(40, 150, 1020, 80, fill="#fff7e6", stroke="#f0a000", r=6)
+s.text(60, 180, "⚠ Emptying the bucket deletes all objects, and this can't be undone.", 14, INK, 700)
+s.text(60, 206, "Objects added while the bucket is being emptied may also be deleted.", 13, MUTED)
+s.field(40, 260, "Bucket", "tini-dl-lake-123456789012", w=460, mono=True)
+s.field(40, 335, "To confirm deletion, type permanently delete in the text input field.", "permanently delete",
+        w=460)
+s.callout(525, 377, 1)
+s.button(40, 420, "Cancel", w=90); s.button(145, 420, "Empty", primary=True, w=90); s.callout(255, 436, 2)
+s.text(600, 280, "Then, back on Buckets:", 13, INK, 700)
+s.text(600, 304, "select the bucket → Delete, type the bucket", 13)
+s.text(600, 328, "name and choose Delete bucket.", 13)
+s.text(600, 370, "Do it for both buckets:", 13, INK, 700)
+s.text(600, 394, "tini-dl-lake-<ACCOUNT_ID>", 13, INK, mono=True)
+s.text(600, 418, "tini-dl-athena-<ACCOUNT_ID>", 13, INK, mono=True)
+s.text(40, 530, "A bucket must be empty before it can be deleted.", 13, MUTED)
+s.save("screenshot/lab11/02-s3-empty-bucket.svg")
+
+print("wrote the console figures to images/screenshot/lab1-lab11/, bonus/ and advanced/")
