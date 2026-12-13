@@ -55,6 +55,8 @@ class TutorialRenderer(mistune.HTMLRenderer):
                 f'<pre><code class="language-{language}">{mistune.escape(code)}</code></pre></div>\n')
 
     def link(self, text, url, title=None):
+        # The advanced course's Markdown pages have rendered HTML pages beside them.
+        url = re.sub(r"^(advanced-migration-support/.+)\.md(#|$)", r"\1.html\2", url)
         html = super().link(text, url, title)
         # Course files (lab-files/, the bonus lab's data) download instead of opening.
         if re.match(r"(lab-files|advanced-migration-support)/.+\.(csv|sql|py|json|yaml)$", url):

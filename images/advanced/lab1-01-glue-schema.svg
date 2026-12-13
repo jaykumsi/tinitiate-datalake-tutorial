@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  Data Catalog  &gt;  Tables  &gt;  encounters  (database bronze_db)</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<rect x="8" y="153" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="170" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawlers</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<text x="28" y="260" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">encounters</text>
+<text x="250" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Table overview</text>
+<text x="390" y="165" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Schema</text>
+<rect x="390" y="173" width="48" height="3" fill="#0972d3"/>
+<text x="466" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Versions</text>
+<text x="558" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Partitions</text>
+<line x1="250" y1="177" x2="1060" y2="177" stroke="#d1d5db"/>
+<circle cx="452" cy="130" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="452" y="135" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="250" y="195" width="340" height="306" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="196" width="338" height="33" fill="#f2f3f5"/>
+<text x="262" y="217" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">#</text>
+<text x="302" y="217" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Column name</text>
+<text x="502" y="217" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data type</text>
+<line x1="250" y1="229" x2="590" y2="229" stroke="#d1d5db"/>
+<text x="262" y="251" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">1</text>
+<text x="302" y="251" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">op</text>
+<text x="502" y="251" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">string</text>
+<line x1="250" y1="263" x2="590" y2="263" stroke="#d1d5db"/>
+<text x="262" y="285" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">2</text>
+<text x="302" y="285" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dms_commit_ts</text>
+<text x="502" y="285" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">string</text>
+<line x1="250" y1="297" x2="590" y2="297" stroke="#d1d5db"/>
+<text x="262" y="319" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">3</text>
+<text x="302" y="319" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">encounterid</text>
+<text x="502" y="319" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">int</text>
+<line x1="250" y1="331" x2="590" y2="331" stroke="#d1d5db"/>
+<text x="262" y="353" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">4</text>
+<text x="302" y="353" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">patientid</text>
+<text x="502" y="353" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">int</text>
+<line x1="250" y1="365" x2="590" y2="365" stroke="#d1d5db"/>
+<text x="262" y="387" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">5</text>
+<text x="302" y="387" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">encounterreference</text>
+<text x="502" y="387" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">string</text>
+<line x1="250" y1="399" x2="590" y2="399" stroke="#d1d5db"/>
+<text x="262" y="421" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">6</text>
+<text x="302" y="421" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">encountertype</text>
+<text x="502" y="421" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">string</text>
+<line x1="250" y1="433" x2="590" y2="433" stroke="#d1d5db"/>
+<text x="262" y="455" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">7</text>
+<text x="302" y="455" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">serviceunits</text>
+<text x="502" y="455" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">int</text>
+<line x1="250" y1="467" x2="590" y2="467" stroke="#d1d5db"/>
+<text x="262" y="489" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">…</text>
+<text x="302" y="489" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">…</text>
+<text x="502" y="489" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">…</text>
+<rect x="620" y="195" width="440" height="260" rx="8" fill="#fafafa" stroke="#d1d5db" />
+<text x="640" y="223" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">migration_manifest.json  ›  encounters</text>
+<circle cx="1035" cy="218" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1035" y="223" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="640" y="255" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;encounter_id&quot;:</text>
+<text x="660" y="272" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">CAST(encounterid AS int)</text>
+<text x="1010" y="265" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="640" y="293" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;patient_id&quot;:</text>
+<text x="660" y="310" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">CAST(patientid AS int)</text>
+<text x="1010" y="303" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="640" y="331" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;encounter_reference&quot;:</text>
+<text x="660" y="348" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">trim(encounterreference)</text>
+<text x="1010" y="341" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="640" y="369" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;encounter_type&quot;:</text>
+<text x="660" y="386" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">upper(trim(encountertype))</text>
+<text x="1010" y="379" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="640" y="407" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;service_units&quot;:</text>
+<text x="660" y="424" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">CAST(serviceunits AS int)</text>
+<text x="1010" y="417" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="620" y="490" fill="#037f0c" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓ = the Bronze column used in the expression is in the Schema.</text>
+<text x="620" y="514" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">A missing column fails the job later, after compute starts.</text>
+<text x="250" y="540" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Bronze keeps SQL Server&#x27;s names in lower case; the manifest renames them for Silver.</text>
+</svg>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Data Lake Migration, Governance and Production Support | Tinitiate AI</title>
+<!-- Generated from Advanced_Migration_Support_Tutorial.md by scripts/render_advanced_pages.py: edit the Markdown, then rerun. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an instructor-led lab manual students follow step by step
+   IDEA a Tinitiate AI lab manual: black brand header with the logo, exact panels, dense reference tables
+   PICTURE the full pipeline diagram, On-Prem to Gold with Lake Formation governing, large under the title
+   COLOUR Tinitiate brand: black #0b0b0c bands, signal yellow #ffe500 accent, white ground, warm grey zones; bronze/silver/gold only in the diagram
+   TYPE Space Grotesk 600 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: black brand strip with title and figures, diagram full width beneath, then sticky contents rail beside the manual; phone: title, diagram, collapsible contents, manual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111113,#ececee);--mute:light-dark(#55565c,#a6a7ad);--rule:light-dark(#e2e2de,#2a2a2e);--zone:light-dark(#f6f6f2,#18181b);--black:#0b0b0c;--accent:#ffe500;--link:light-dark(#111113,#ffe500);--code:#141416;--codeink:#ececee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--link);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--black);color:#fff;border-bottom:4px solid var(--accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:#c9cacf}
+.brandbar{max-width:1240px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brandbar img{height:34px;width:auto;display:block}
+.brandbar span{font-size:14px;color:#a6a7ad;letter-spacing:.01em}
+.course-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.course-tabs a{color:#d8d8dc;text-decoration:none;border:1px solid #45454b;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.course-tabs a:hover{border-color:var(--accent);color:var(--accent)}
+.course-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#111}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs div{background:var(--black);padding:12px 14px}
+.figs b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif;white-space:nowrap;color:var(--accent)}
+.figs span{font-size:14px;color:#c9cacf}
+.archband{background:#f3f3ef;color:#16161a;border-bottom:1px solid #e2e2de}
+.archtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}
+.archtop h2{font:600 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4a4b52;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;border-top:2px solid #16161a}
+.legend i.d{border-top-style:dashed}
+.legend b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px}
+.arch{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.05fr);column-gap:40px;row-gap:20px;align-items:stretch}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zone{display:flex;flex-direction:column;gap:10px}
+.zh{display:flex;align-items:center;justify-content:center;gap:8px;background:#16161a;color:#fff;font:600 16px "Space Grotesk",sans-serif;padding:10px 12px;border-radius:3px}
+.zh svg{width:18px;height:18px;color:#ffe500}
+.zbody{flex:1;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sh{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#16161a;background:#ececE6;border-left:3px solid #ffe500;padding:5px 8px}
+.sh svg{width:14px;height:14px}
+.card{position:relative;z-index:3;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;background:#fbfbf8;border:1px solid #dcdcd6;border-radius:4px;padding:10px}
+.card>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#16161a;color:#ffe500}
+.card b{display:block;font:600 14.5px/1.25 "Space Grotesk",sans-serif}
+.card small{display:block;font-size:12.5px;line-height:1.45;color:#4a4b52}
+.card code{font:12px "JetBrains Mono",monospace;background:#efefe9;padding:0 3px;border-radius:2px;overflow-wrap:anywhere}
+.lake .zh{background:#ffe500;color:#16161a}
+.lake .zh svg{color:#16161a}
+.lake .zbody{background:#fffdf2;border-color:#e8d54a}
+.lakesub{font-size:12.5px;color:#4a4b52;text-align:center;margin:0}
+.lakesub code{font:12px "JetBrains Mono",monospace}
+.medal{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);column-gap:6px;align-items:start;padding-top:44px;position:relative}
+.layer{position:relative;z-index:3;text-align:center}
+.layer svg{width:64px;height:72px;display:block;margin:0 auto 6px}
+.layer b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.layer .db{display:block;font:500 12px "JetBrains Mono",monospace;color:#16161a;margin-bottom:4px}
+.layer small{display:block;font-size:12px;line-height:1.45;color:#4a4b52}
+.layer code{font:11.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.dq{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:#8a4b00;background:#fff1d6;border:1px solid #f0c27a;border-radius:10px;padding:2px 8px}
+.hop{text-align:center;font-size:11px;font-weight:600;line-height:1.25;color:#16161a;padding-top:46px}
+.hop .ar{display:block;height:2px;background:#16161a;margin:5px 0 6px;position:relative}
+.hop .ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #16161a;border-right:0}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px;font-weight:700;vertical-align:middle}
+.lane{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;color:#1b6b3a}
+.proc{border:1.5px dashed #b9b9b0;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.proch{display:flex;align-items:center;justify-content:center;gap:6px;background:#16161a;color:#fff;font-size:12.5px;font-weight:600;padding:6px 8px;border-radius:3px;text-align:center}
+.proch svg{width:14px;height:14px;color:#ffe500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{font-size:12px;line-height:1.45;color:#4a4b52}
+.steps b{display:block;font:600 13px "Space Grotesk",sans-serif;color:#16161a}
+.wf{font-size:12px;color:#16161a;text-align:center;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px;line-height:1.3;color:#4a4b52}
+.tiles svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#efefe9;color:#16161a;display:block;margin:0 auto 4px}
+.tiles b{display:block;color:#16161a;font-weight:600}
+.under{font-size:12px;color:#4a4b52;text-align:center;margin:0}
+.gov{margin-top:22px}
+.gov .zh{margin-bottom:10px}
+.govgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcard{background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px}
+.gcard h3{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Space Grotesk",sans-serif;margin:0 0 10px;color:#16161a}
+.gcard h3 svg{width:16px;height:16px}
+.hops{margin-top:26px;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:16px 18px}
+.hops h3{font:600 19px "Space Grotesk",sans-serif;margin:0 0 4px}
+.hops p{margin:0 0 10px;font-size:14px;color:#4a4b52}
+.hops table{font-size:13.5px;color:#16161a}
+.hops th{background:#f3f3ef;border-bottom:2px solid #16161a;color:#16161a}
+.hops td{border-bottom:1px solid #e6e6e0}
+.hops td:first-child{width:34px}
+.hops code{font:12px "JetBrains Mono",monospace;background:#f3f3ef;padding:0 3px;overflow-wrap:anywhere}
+@media(max-width:1080px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}.lake{grid-column:1/-1;order:3}.cons{order:4;grid-column:1/-1}.wires{display:none}.govgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.arch{grid-template-columns:minmax(0,1fr)}.medal{grid-template-columns:minmax(0,1fr);row-gap:6px;padding-top:24px}.hop{padding-top:0}.hop .ar{width:2px;height:18px;margin:4px auto}.hop .ar::after{right:-4px;top:auto;bottom:-2px;border:5px solid transparent;border-top:7px solid #16161a;border-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}.govgrid{grid-template-columns:minmax(0,1fr)}.lane{position:static;margin-bottom:6px}}
+.main .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.rail summary{font:600 15px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;list-style:none}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.rail a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.35}
+.rail a:hover,.rail a.on{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
+article{max-width:860px}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;border-top:4px solid var(--ink);padding-top:18px;margin:56px 0 18px}
+article h2:first-child{margin-top:0}
+article h3{font:600 21px/1.25 "Space Grotesk",sans-serif;margin:34px 0 10px}
+article h4{font:600 17px/1.3 "Space Grotesk",sans-serif;margin:26px 0 8px;color:var(--ink)}
+article hr{border:0;margin:0}
+article p,article li{max-width:72ch}
+article code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0 20px}
+.code pre{background:var(--code);color:var(--codeink);padding:16px 18px;margin:0;overflow-x:auto;border-radius:4px;border-left:4px solid var(--accent)}
+.code pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;background:#26262a;color:#ececee;border:1px solid #3c3c42;border-radius:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{background:var(--accent);color:#111}.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px Inter,sans-serif;text-align:left;background:var(--zone);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote.note{margin:18px 0;padding:12px 18px;background:var(--zone);border-left:4px solid var(--accent)}
+blockquote.note p{margin:6px 0}
+.answers{margin-top:16px;border:1px solid var(--rule);padding:10px 16px}
+.answers summary{font-weight:600;cursor:pointer;min-height:32px}
+article img{cursor:zoom-in;display:block;max-width:100%;height:auto;margin:14px 0 4px;border:1px solid var(--rule);border-radius:8px;background:#f4f4f4}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#ffe500}
+.hljs-string{color:#9be2a8}
+.hljs-comment{color:#8890a8;font-style:italic}
+.hljs-number,.hljs-variable,.hljs-template-variable{color:#ffc58a}
+.hljs-title,.hljs-function,.hljs-attr{color:#f3a4ff}
+footer{background:var(--black);color:#a6a7ad;font-size:14px;border-top:4px solid var(--accent)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+footer img{height:30px;width:auto;display:block}
+footer p{margin:0;max-width:62ch}
+footer b{color:#fff;font-weight:600}
+@media(max-width:900px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static;max-height:none;border:1px solid var(--rule);padding:4px 14px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.strip .wrap{grid-template-columns:minmax(0,1fr)}
+.crumbs{font-size:14px;color:#a6a7ad;margin:0 0 12px}.crumbs a{color:#d8d8dc}
+article em:only-child{display:block;font-size:13.5px;color:var(--mute);margin:0 0 18px}
+article p:has(> img){margin:0}
+article td code{overflow-wrap:normal;white-space:nowrap}
+article details{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:18px 0}
+article details summary{cursor:pointer;font-weight:600}
+pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:16px;text-align:center;overflow:auto}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="brandbar"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="../index.html">Foundation Lab</a><a href="index.html" aria-current="page">Advanced Migration Support</a></nav></div>
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="index.html">Advanced Migration Support</a> / Enterprise Data Lake Migration, Governance and Production Support</p>
+      <p class="kicker">Advanced course · Lab manual</p>
+      <h1>Enterprise Data Lake Migration, Governance and Production Support</h1>
+      
+    </div>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap">
+    <nav class="rail" aria-label="Contents"><details id="toc" open><summary>Contents</summary><ol><li><a href="#0-course-purpose">0. Course purpose</a></li><li><a href="#lab-1-establish-the-operational-contract">Lab 1: Establish the operational contract</a></li><li><a href="#lab-2-create-an-emr-serverless-spark-application">Lab 2: Create an EMR Serverless Spark application</a></li><li><a href="#lab-3-run-incremental-bronze-to-silver-processing">Lab 3: Run incremental Bronze-to-Silver processing</a></li><li><a href="#lab-4-reconcile-source-and-target">Lab 4: Reconcile source and target</a></li><li><a href="#lab-5-validate-lake-formation-fine-grained-access-control-fgac">Lab 5: Validate Lake Formation fine-grained access control (FGAC)</a></li><li><a href="#lab-6-inspect-metadata-and-authorization">Lab 6: Inspect metadata and authorization</a></li><li><a href="#lab-7-spark-troubleshooting-workshop">Lab 7: Spark troubleshooting workshop</a></li><li><a href="#lab-8-tune-with-evidence">Lab 8: Tune with evidence</a></li><li><a href="#lab-9-end-to-end-consumer-validation">Lab 9: End-to-end consumer validation</a></li><li><a href="#lab-10-production-triage-simulation">Lab 10: Production triage simulation</a></li><li><a href="#lab-11-cleanup">Lab 11: Cleanup</a></li><li><a href="#appendix-cli-equivalents-optional">Appendix: CLI equivalents (optional)</a></li><li><a href="#interview-evidence-produced">Interview evidence produced</a></li></ol></details></nav>
+    <article><h2 id="0-course-purpose">0. Course purpose</h2>
+<p>This course begins where the foundation tutorial ends. Bronze already contains the DMS history of the <strong>AmeriMed</strong> SQL Server database (<code>patients</code>, <code>doctors</code>, <code>medications</code>, <code>encounters</code>, <code>prescriptions</code>). <code>silver_db</code> holds the Lab 7 Iceberg tables and is registered with Lake Formation, and students understand the medallion pattern. The goal here is to operate the platform like a migration support engineer:</p>
+<ul>
+<li>run Spark on EMR;</li>
+<li>apply incremental changes;</li>
+<li>prove correctness;</li>
+<li>enforce access;</li>
+<li>diagnose failures;</li>
+<li>communicate an evidence-backed resolution.</li>
+</ul>
+<h3 id="how-the-labs-are-done">How the labs are done</h3>
+<p>Like the foundation course, every lab is done in the <strong>AWS Management Console</strong>:</p>
+<ul>
+<li>S3, IAM, Lake Formation, Athena, CloudTrail;</li>
+<li><strong>EMR Studio</strong> for EMR Serverless.</li>
+</ul>
+<p>You need no terminal. Use the same region as the foundation course (the examples use us-east-1) and the same names. <code>&lt;LAKE_BUCKET&gt;</code>, <code>&lt;ATHENA_BUCKET&gt;</code> and <code>&lt;ACCOUNT_ID&gt;</code> are the values from foundation Lab 1.1. The CLI versions of the steps are in the optional appendix at the end.</p>
+<blockquote class="note">
+<p><strong>Before you start:</strong> the foundation course must be complete through Lab 10, and its cleanup (Lab 11) <strong>not</strong> run yet. This course reads <code>bronze_db</code> and <code>silver_db</code>, and the Gold tables, the workgroup <code>dl-analysts</code> and the data filter <code>south_only</code> (foundation Lab 9.4).</p>
+<p>Lab 5 uses the console's <strong>Switch role</strong>. That needs you to be signed in as an IAM user or role with administrator rights, not as the account's root user.</p>
+</blockquote>
+<blockquote class="note">
+<p>The pictures are <strong>illustrations</strong> of the consoles, drawn to show where to click. Labels and positions on your screen can differ slightly. The yellow numbers match the numbered steps.</p>
+</blockquote>
+<h3 id="files-you-download">Files you download</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>Used in</th>
+  <th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a download href="config/migration_manifest.json">config/migration_manifest.json</a></td>
+  <td>Labs 1, 3</td>
+  <td>The migration contract: one entry per table</td>
+</tr>
+<tr>
+  <td><a download href="emr/bronze_to_silver.py">emr/bronze_to_silver.py</a></td>
+  <td>Lab 3</td>
+  <td>The EMR Serverless Spark job</td>
+</tr>
+<tr>
+  <td><a download href="iam/tini-dl-emr-runtime-policy.json">iam/tini-dl-emr-runtime-policy.json</a></td>
+  <td>Lab 2</td>
+  <td>The EMR runtime role's IAM policy</td>
+</tr>
+<tr>
+  <td><a download href="validation/reconcile.sql">validation/reconcile.sql</a></td>
+  <td>Lab 4</td>
+  <td>All reconciliation checks as one Athena query</td>
+</tr>
+<tr>
+  <td><a download href="../lab-files/iam/athena-analyst.json">../lab-files/iam/athena-analyst.json</a></td>
+  <td>Lab 5</td>
+  <td>The foundation analyst policy, reused for the test roles</td>
+</tr>
+<tr>
+  <td><a href="incidents/scenarios.html">incidents/scenarios.md</a>, <a href="incidents/rca-template.html">incidents/rca-template.md</a></td>
+  <td>Labs 7, 10</td>
+  <td>Fault scenarios and the RCA form</td>
+</tr>
+</tbody>
+</table></div>
+<p>To download one, open the link and use the download button (on GitHub, <strong>Download raw file</strong>), or right-click the link → <strong>Save link as</strong>.</p>
+<h3 id="target-flow">Target flow</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">SQL Server Docker (amerimed) → DMS → Bronze history
+                              │
+                              ▼
+                    EMR Serverless Spark
+                    validate → deduplicate
+                    quarantine → Iceberg MERGE
+                              │
+                              ▼
+                     Silver Iceberg tables
+                              │
+             ┌────────────────┼────────────────┐
+             ▼                ▼                ▼
+       Gold consumers   Reconciliation    Metadata
+       Athena / EMR     checks (Athena)   Glue/LF/EMR status
+</code></pre></div>
+<h2 id="lab-1-establish-the-operational-contract">Lab 1: Establish the operational contract</h2>
+<p>Define every migration as configuration rather than writing a new Spark job per table. Download and open <a download href="config/migration_manifest.json">config/migration_manifest.json</a> in any text editor.</p>
+<p>The contract has one entry for each of the five AmeriMed tables. Each entry gives:</p>
+<ul>
+<li>the source and target table;</li>
+<li>the primary key;</li>
+<li>the CDC ordering column;</li>
+<li>the partition strategy;</li>
+<li>the quality rules;</li>
+<li>a <code>columns</code> map.</li>
+</ul>
+<p>Each <code>columns</code> entry is a Spark SQL expression over the Bronze columns. So renaming (<code>encounterreference</code> → <code>encounter_reference</code>), casting, trimming and UTC conversion are configuration too. <code>emr/bronze_to_silver.py</code> has no table-specific code, and a production change to a table begins with a reviewed manifest change.</p>
+<p>The table order is the load order: patients, doctors and medications before the encounters and prescriptions that reference them.</p>
+<p><strong>Check the contract against the catalog in the console:</strong></p>
+<ol>
+<li>Open <strong>AWS Glue → Data Catalog → Tables</strong>. Confirm that every <code>source</code> (<code>bronze_db.…</code>) and every <code>target</code> (<code>silver_db.…</code>) in the manifest is listed.</li>
+<li>Open <code>bronze_db</code> → <code>encounters</code> and look at the <strong>Schema</strong> tab ①. Every Bronze column used in an <code>encounters</code> expression ② (<code>encounterid</code>, <code>encounterreference</code>, <code>serviceunits</code>, …) must be there.</li>
+<li>Open <code>silver_db</code> → <code>encounters</code>. Its schema must list exactly the manifest's <code>columns</code> keys, in the same names and types.</li>
+<li>Repeat steps 2–3 for one master table (for example <code>patients</code>).</li>
+</ol>
+<p><img src="../images/advanced/lab1-01-glue-schema.svg" alt="Glue table bronze_db.encounters, Schema tab, next to the manifest&#x27;s encounters expressions, each Bronze column found" loading="lazy">
+<em>Figure A1.1: Glue → Tables → encounters → Schema, checked against the manifest. Illustration.</em></p>
+<p><strong>Checkpoint:</strong></p>
+<ul>
+<li>every configured table exists in the Glue Data Catalog;</li>
+<li>every Bronze column used in an expression exists in the source schema;</li>
+<li>every primary key is one of the table's <code>columns</code>;</li>
+<li>the <code>columns</code> produce the same schema as the foundation Lab 7 Silver table;</li>
+<li>no two targets collide.</li>
+</ul>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> configuration is metadata. Validate it before starting expensive distributed compute.</p>
+</blockquote>
+<h2 id="lab-2-create-an-emr-serverless-spark-application">Lab 2: Create an EMR Serverless Spark application</h2>
+<p>EMR Serverless runs Spark without a cluster to manage. A job runs <strong>as a runtime role</strong>, just as a Glue job runs as its Glue role.</p>
+<h3 id="2-1-the-runtime-role-iam-console">2.1 The runtime role (IAM console)</h3>
+<p>The role needs:</p>
+<ul>
+<li>Glue Data Catalog access;</li>
+<li><code>lakeformation:GetDataAccess</code>;</li>
+<li>read access to the job's script and manifest;</li>
+<li>write access to the quarantine folder.</li>
+</ul>
+<p>It needs no direct S3 access to Bronze or Silver: Lake Formation hands out the data access.</p>
+<ol>
+<li><p><strong>IAM → Policies → Create policy → JSON.</strong> Paste the policy below and replace <code>&lt;LAKE_BUCKET&gt;</code> in all three places. Name it <code>tini-dl-emr-runtime-policy</code> and choose <strong>Create policy</strong>.</p>
+<p><strong>Download:</strong> <a download href="iam/tini-dl-emr-runtime-policy.json">tini-dl-emr-runtime-policy.json</a></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {&quot;Sid&quot;: &quot;UseTheDataCatalog&quot;, &quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;glue:GetDatabase&quot;, &quot;glue:GetDatabases&quot;, &quot;glue:GetTable&quot;, &quot;glue:GetTables&quot;,
+                &quot;glue:GetPartition&quot;, &quot;glue:GetPartitions&quot;, &quot;glue:BatchGetPartition&quot;,
+                &quot;glue:CreateTable&quot;, &quot;glue:UpdateTable&quot;],
+     &quot;Resource&quot;: &quot;*&quot;},
+    {&quot;Sid&quot;: &quot;LakeFormationCredentials&quot;, &quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;lakeformation:GetDataAccess&quot;], &quot;Resource&quot;: &quot;*&quot;},
+    {&quot;Sid&quot;: &quot;ReadScriptAndManifest&quot;, &quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;s3:GetObject&quot;], &quot;Resource&quot;: &quot;arn:aws:s3:::&lt;LAKE_BUCKET&gt;/scripts/advanced/*&quot;},
+    {&quot;Sid&quot;: &quot;WriteQuarantine&quot;, &quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;s3:PutObject&quot;, &quot;s3:GetObject&quot;, &quot;s3:DeleteObject&quot;],
+     &quot;Resource&quot;: &quot;arn:aws:s3:::&lt;LAKE_BUCKET&gt;/silver/_quarantine/*&quot;},
+    {&quot;Sid&quot;: &quot;ListLakeBucket&quot;, &quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;s3:ListBucket&quot;, &quot;s3:GetBucketLocation&quot;], &quot;Resource&quot;: &quot;arn:aws:s3:::&lt;LAKE_BUCKET&gt;&quot;}
+  ]
+}
+</code></pre></div>
+</li>
+<li><p><strong>IAM → Roles → Create role.</strong> Trusted entity <strong>AWS service</strong> ①. For <strong>Service or use case</strong>, choose <strong>EMR Serverless</strong> ②. Choose <strong>Next</strong> ③.</p>
+<p><img src="../images/advanced/lab2-01-iam-emr-trust.svg" alt="IAM Create role, Select trusted entity: AWS service, the use case EMR Serverless, and the trust policy for emr-serverless.amazonaws.com" loading="lazy">
+<em>Figure A2.1: IAM → Roles → Create role, trusted by EMR Serverless. Illustration.</em></p>
+</li>
+<li><p>Tick <code>tini-dl-emr-runtime-policy</code>, choose <strong>Next</strong>, name the role <code>tini-dl-emr-runtime-role</code> and choose <strong>Create role</strong>.</p>
+</li>
+</ol>
+<h3 id="2-2-lake-formation-grants-for-the-runtime-role">2.2 Lake Formation grants for the runtime role</h3>
+<p>In <strong>Lake Formation → Permissions → Data lake permissions → Grant</strong>, give <code>tini-dl-emr-runtime-role</code> the same pattern the Glue role got in foundation Lab 2.4. Use <strong>Named Data Catalog resources</strong> for each grant.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Grant</th>
+  <th>Resource</th>
+  <th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>database <code>bronze_db</code></td>
+  <td>Database: <strong>Describe</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>database <code>bronze_db</code>, tables <strong>All tables</strong></td>
+  <td>Table: <strong>Select</strong>, <strong>Describe</strong></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>database <code>silver_db</code></td>
+  <td>Database: <strong>Create table</strong>, <strong>Describe</strong></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>database <code>silver_db</code>, tables <strong>All tables</strong></td>
+  <td>Table: <strong>Super</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then grant the location: <strong>Permissions → Data locations → Grant</strong>, IAM role <code>tini-dl-emr-runtime-role</code>, storage location <code>s3://&lt;LAKE_BUCKET&gt;/silver</code>, <strong>Grant</strong>.</p>
+<p>The role can read Bronze but not change it, and it fully manages Silver. It has nothing on Gold.</p>
+<h3 id="2-3-create-the-application-emr-studio">2.3 Create the application (EMR Studio)</h3>
+<ol>
+<li>Open the <strong>Amazon EMR</strong> console. In the left menu, under <strong>EMR Serverless</strong>, choose <strong>Get started</strong> (the first time) or <strong>Applications</strong>. If asked, choose <strong>Create and launch EMR Studio</strong>; the studio opens in a new tab.</li>
+<li>In EMR Studio choose <strong>Applications → Create application</strong>. <strong>Name:</strong> <code>tini-dl-migration</code> ①.</li>
+<li><strong>Type:</strong> Spark. <strong>Release version:</strong> <code>emr-7.14.0</code>, or the newest <code>emr-7</code> release in the list ②.</li>
+<li><strong>Application setup options:</strong> choose <strong>Use custom settings</strong> ③.</li>
+<li>Under <strong>Additional configurations</strong>, tick <strong>Use Lake Formation for fine-grained access control</strong> ④. Leave capacity, limits and network at their defaults. Choose <strong>Create and start application</strong> ⑤.</li>
+</ol>
+<p><img src="../images/advanced/lab2-02-emr-create-application.svg" alt="EMR Studio Create application: the name tini-dl-migration, type Spark, release emr-7.14.0, custom settings, and Lake Formation fine-grained access control ticked" loading="lazy">
+<em>Figure A2.2: EMR Studio → Applications → Create application. Illustration.</em></p>
+<blockquote class="note">
+<p>If your console has no Lake Formation box, look for <strong>Application configuration</strong> in the custom settings. Add a <code>spark-defaults</code> classification with the property <code>spark.emr-serverless.lakeformation.enabled</code> = <code>true</code>.</p>
+</blockquote>
+<p>Lake Formation-enabled Spark runs each job in two parts: a user profile for your code, and a system profile that reads the governed data. The application's resource limits must leave capacity for both.</p>
+<p><strong>Checkpoint:</strong> in <strong>Applications</strong>, <code>tini-dl-migration</code> shows <strong>Status: Created</strong> or <strong>Started</strong>. Write down its <strong>Application ID</strong> (for the optional appendix and the metadata API).</p>
+<h2 id="lab-3-run-incremental-bronze-to-silver-processing">Lab 3: Run incremental Bronze-to-Silver processing</h2>
+<p>The EMR job replaces the foundation's rebuild-everything Glue job with an incremental <code>MERGE INTO</code> for the five AmeriMed tables in <code>silver_db</code>. It does four things:</p>
+<ul>
+<li>reads only DMS events newer than the watermark;</li>
+<li>keeps the newest event per key;</li>
+<li>quarantines rows that break a manifest rule;</li>
+<li>applies inserts, updates and deletes in one Iceberg commit per table.</li>
+</ul>
+<p>The <code>encounter_types</code> file feed has no CDC and stays with the foundation Glue job.</p>
+<p>Two other AmeriMed implementations exist for comparison:</p>
+<ul>
+<li><a href="domains/healthcare-amerimed/index.html">domains/healthcare-amerimed/</a>: the same logic as a Glue 5.0 job writing to a separate <code>silver_healthcare_db</code>.</li>
+<li><a href="domains/healthcare-amerimed/s3-to-iceberg/index.html">domains/healthcare-amerimed/s3-to-iceberg/</a>: the foundation's Bonus lab, with explicit Athena DDL and <code>MERGE</code> from CSV files.</li>
+</ul>
+<h3 id="3-1-upload-the-job-and-the-manifest">3.1 Upload the job and the manifest</h3>
+<ol>
+<li>Download <a download href="emr/bronze_to_silver.py">emr/bronze_to_silver.py</a> and <a download href="config/migration_manifest.json">config/migration_manifest.json</a>. The manifest needs no edits: the job takes the bucket name as an argument.</li>
+<li>In the <strong>S3</strong> console open <code>&lt;LAKE_BUCKET&gt;</code> → <code>scripts/</code>. Choose <strong>Create folder</strong>, name it <code>advanced</code>, and open it.</li>
+<li>Choose <strong>Upload</strong> ① <strong>→ Add files</strong>, pick both files and choose <strong>Upload</strong>. The folder lists both ②.</li>
+</ol>
+<p><img src="../images/advanced/lab3-01-s3-upload.svg" alt="S3 folder scripts/advanced/ with bronze_to_silver.py and migration_manifest.json, and their S3 URIs" loading="lazy">
+<em>Figure A3.1: S3 → <code>&lt;LAKE_BUCKET&gt;</code> → <code>scripts/</code> → <code>advanced/</code>. Illustration.</em></p>
+<h3 id="3-2-submit-the-job-run">3.2 Submit the job run</h3>
+<ol>
+<li>In EMR Studio open <strong>Applications → <code>tini-dl-migration</code></strong> and choose <strong>Submit job run</strong>.</li>
+<li>Fill in the form:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Name</strong> ①</td>
+  <td><code>bronze-to-silver-001</code></td>
+</tr>
+<tr>
+  <td><strong>Runtime role</strong> ②</td>
+  <td><code>tini-dl-emr-runtime-role</code></td>
+</tr>
+<tr>
+  <td><strong>Script location</strong> ③</td>
+  <td><code>s3://&lt;LAKE_BUCKET&gt;/scripts/advanced/bronze_to_silver.py</code></td>
+</tr>
+<tr>
+  <td><strong>Script arguments</strong> ④</td>
+  <td>the JSON list below</td>
+</tr>
+<tr>
+  <td><strong>Spark properties</strong> ⑤</td>
+  <td>choose <strong>Edit in text</strong> and paste the <code>--conf</code> lines below</td>
+</tr>
+</tbody>
+</table></div>
+<p>Script arguments (replace <code>&lt;LAKE_BUCKET&gt;</code> in both places):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">[&quot;--manifest&quot;, &quot;s3://&lt;LAKE_BUCKET&gt;/scripts/advanced/migration_manifest.json&quot;, &quot;--run-id&quot;, &quot;manual-001&quot;, &quot;--lake-bucket&quot;, &quot;&lt;LAKE_BUCKET&gt;&quot;, &quot;--since-timestamp&quot;, &quot;2026-01-01T00:00:00Z&quot;]
+</code></pre></div>
+<p>Spark properties:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">--conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog
+--conf spark.sql.catalog.glue_catalog.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog
+--conf spark.sql.catalog.glue_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO
+--conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
+</code></pre></div>
+<ol start="3"><li>Choose <strong>Submit job run</strong> ⑥.</li></ol>
+
+<p><img src="../images/advanced/lab3-02-emr-submit-job-run.svg" alt="EMR Studio Submit job run: name, runtime role, script location, script arguments, Spark properties in text, and the Submit job run button" loading="lazy">
+<em>Figure A3.2: Applications → tini-dl-migration → Submit job run. Illustration.</em></p>
+<p>The run's status goes <strong>Pending → Scheduled → Running → Success</strong> in a few minutes. Open the run and choose <strong>View logs</strong> ① <strong>→ Driver → stdout</strong> ②. There is one JSON line per table with <code>inserts_or_updates</code>, <code>deletes</code> and <code>rejected</code>.</p>
+<p><img src="../images/advanced/lab3-03-emr-job-run.svg" alt="EMR Studio job run bronze-to-silver-001 with status Success, the View logs, Spark UI and Clone job run buttons, and five JSON lines in driver stdout" loading="lazy">
+<em>Figure A3.3: the job run page and its driver stdout. Illustration.</em></p>
+<p><strong>About the arguments:</strong></p>
+<ul>
+<li><strong><code>--since-timestamp</code></strong> is the last successfully committed watermark. Record the new maximum <code>dms_commit_ts</code> only after reconciliation (Lab 4) passes.</li>
+<li><strong>Rerunning the same window is safe</strong>, because the Iceberg merge is idempotent.</li>
+<li><strong><code>--run-id</code></strong> labels the quarantine rows and the logs. Use a new one for every run (<code>manual-002</code>, …).</li>
+</ul>
+<p>The job must:</p>
+<ul>
+<li>distinguish inserts, updates and deletes;</li>
+<li>reject bad records;</li>
+<li>commit Silver atomically.</li>
+</ul>
+<p><strong>Checkpoint:</strong> the job run shows <strong>Success</strong>, and stdout lists counts for all five tables. Then check in <strong>Athena</strong> (as the administrator):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT 'patients' t, count(*) n FROM silver_db.patients
+UNION ALL SELECT 'doctors', count(*) FROM silver_db.doctors
+UNION ALL SELECT 'medications', count(*) FROM silver_db.medications
+UNION ALL SELECT 'encounters', count(*) FROM silver_db.encounters
+UNION ALL SELECT 'prescriptions', count(*) FROM silver_db.prescriptions;
+
+SELECT status, charge FROM silver_db.encounters WHERE encounter_id = 4;
+SELECT sum(charge) AS known_charges FROM silver_db.encounters;
+SELECT committed_at, operation FROM &quot;silver_db&quot;.&quot;encounters$snapshots&quot; ORDER BY committed_at DESC;
+</code></pre></div>
+<p>After the foundation Lab 10 changes:</p>
+<ul>
+<li>the counts are patients 5, doctors 6, medications 5, encounters 13 and prescriptions 5;</li>
+<li>encounter 4 is <code>Closed</code> with charge 175;</li>
+<li>the known charges total 1965;</li>
+<li><code>encounters$snapshots</code> shows a new snapshot from this run.</li>
+</ul>
+<h2 id="lab-4-reconcile-source-and-target">Lab 4: Reconcile source and target</h2>
+<p>A migration is not complete merely because Spark returned <code>SUCCESS</code>. Reconciliation proves that Silver equals what Bronze says the current state should be. It covers:</p>
+<ul>
+<li>every key is unique and not null;</li>
+<li>Silver row counts equal the Bronze latest state;</li>
+<li>every foreign key is valid: encounter → patient and doctor, prescription → encounter and medication;</li>
+<li>the encounter and prescription rules hold;</li>
+<li>Silver's known encounter charges equal Bronze's.</li>
+</ul>
+<ol>
+<li>Download <a download href="validation/reconcile.sql">validation/reconcile.sql</a> and open it in a text editor.</li>
+<li>In <strong>Athena → Query editor</strong>, as the administrator, paste the whole file into a new query tab and choose <strong>Run</strong>. It needs no edits.</li>
+<li>Read the result: one row per check with <code>check_name</code>, <code>kind</code> and <code>result</code>. The last row is <code>release_decision</code> ②.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th><code>kind</code></th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>mandatory</code></td>
+  <td>must be <code>true</code>; any <code>false</code> makes the decision <code>FAIL</code></td>
+</tr>
+<tr>
+  <td><code>informational</code></td>
+  <td>recorded for the run (Silver encounter count, known charges, encounters without prescriptions)</td>
+</tr>
+<tr>
+  <td><code>decision</code></td>
+  <td><code>PASS</code> or <code>FAIL</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Keep the evidence. Athena already saved the result as CSV in <code>s3://&lt;ATHENA_BUCKET&gt;/…</code>. Copy the <strong>Query ID</strong> ① from the query's details into your run log, next to the EMR job run ID, or choose <strong>Download results</strong>.</li>
+</ol>
+<p><img src="../images/advanced/lab4-01-athena-reconcile.svg" alt="Athena query results for reconcile.sql: mandatory checks true, informational values 13, 1965.00 and 9, and release_decision PASS" loading="lazy">
+<em>Figure A4.1: the reconciliation result in the Athena query editor. Illustration.</em></p>
+<p><strong>Checkpoint:</strong> every mandatory check is <code>true</code> and <code>release_decision</code> is <code>PASS</code>.</p>
+<p>Then prove that the checks catch errors:</p>
+<ol>
+<li>Change one Silver amount in Athena: <code>UPDATE silver_db.encounters SET charge = charge + 1 WHERE encounter_id = 1</code>.</li>
+<li>Run <code>reconcile.sql</code> again: <code>encounter_charges_match_bronze</code> is <code>false</code> and the decision is <code>FAIL</code>.</li>
+<li>Undo it with <code>UPDATE silver_db.encounters SET charge = charge - 1 WHERE encounter_id = 1</code>, and confirm <code>PASS</code>.</li>
+</ol>
+<blockquote class="note">
+<p><code>reconcile.sql</code> is generated from <code>validation/reconcile.py</code>, which runs the same checks from a script and exits non-zero on <code>FAIL</code>. That suits a scheduled pipeline. After changing a check in the Python file, regenerate the SQL with <code>python validation/reconcile.py --print-sql &gt; validation/reconcile.sql</code>.</p>
+</blockquote>
+<h2 id="lab-5-validate-lake-formation-fine-grained-access-control-fgac">Lab 5: Validate Lake Formation fine-grained access control (FGAC)</h2>
+<p>A console grant is configuration, not proof. Here you create four consumer roles, grant each one exactly its access, then <strong>switch to each role</strong> and test what it can and cannot query.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Role</th>
+  <th>Expected access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>migration-engineer-role</code></td>
+  <td>Bronze read; Silver read and write</td>
+</tr>
+<tr>
+  <td><code>south-analyst-role</code></td>
+  <td>Gold <code>fact_encounters</code>, only rows where <code>patient_region = 'South'</code>; no PII</td>
+</tr>
+<tr>
+  <td><code>pii-auditor-role</code></td>
+  <td>Gold <code>dim_patient</code> including the PII columns (<code>patient_name</code>, <code>patient_number</code>), with an audit trail</td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td>Gold <code>agg_monthly_encounters</code>, and <code>dim_patient</code> without the PII columns</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-1-create-the-four-roles-iam-console">5.1 Create the four roles (IAM console)</h3>
+<ol>
+<li><p><strong>IAM → Policies → Create policy → JSON.</strong> Paste the foundation analyst policy, <a download href="../lab-files/iam/athena-analyst.json">athena-analyst.json</a> (the same JSON as foundation Lab 1.5), and replace <code>&lt;ATHENA_BUCKET&gt;</code>. Name it <code>tini-dl-athena-query-policy</code>.</p>
+</li>
+<li><p><strong>IAM → Roles → Create role.</strong> Trusted entity type <strong>AWS account</strong> ①, then <strong>This account (<code>&lt;ACCOUNT_ID&gt;</code>)</strong> ②. Choose <strong>Next</strong> ③.</p>
+<p><img src="../images/advanced/lab5-01-iam-role-this-account.svg" alt="IAM Create role, Select trusted entity: AWS account, This account, and the trust policy for the account root" loading="lazy">
+<em>Figure A5.1: IAM → Roles → Create role, trusted by this account. Illustration.</em></p>
+</li>
+<li><p>Tick <code>tini-dl-athena-query-policy</code>, choose <strong>Next</strong>, name the role <code>migration-engineer-role</code> and choose <strong>Create role</strong>.</p>
+</li>
+<li><p>Repeat steps 2–3 for <code>south-analyst-role</code>, <code>pii-auditor-role</code> and <code>consumer-application-role</code>.</p>
+</li>
+</ol>
+<p>The trust policy &quot;This account&quot; lets IAM principals in your account that are allowed <code>sts:AssumeRole</code> take the role; your administrator identity is one of them. The IAM policy only lets the role use Athena; <strong>what data it sees is decided by Lake Formation</strong>.</p>
+<h3 id="5-2-grant-each-role-its-data-lake-formation-console">5.2 Grant each role its data (Lake Formation console)</h3>
+<p>Use <strong>Permissions → Data lake permissions → Grant</strong>, <strong>IAM users and roles</strong>, <strong>Named Data Catalog resources</strong>, as in foundation Labs 6 and 9:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Role</th>
+  <th>Database grant (<strong>Describe</strong>)</th>
+  <th>Table grant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>migration-engineer-role</code></td>
+  <td><code>bronze_db</code>, <code>silver_db</code></td>
+  <td><code>bronze_db</code> All tables: <strong>Select</strong>, <strong>Describe</strong>. <code>silver_db</code> All tables: <strong>Select</strong>, <strong>Insert</strong>, <strong>Delete</strong>, <strong>Describe</strong></td>
+</tr>
+<tr>
+  <td><code>south-analyst-role</code></td>
+  <td><code>gold_db</code></td>
+  <td>table <code>fact_encounters</code> → under <strong>Data filters</strong> choose <code>south_only</code> → <strong>Data filter permissions: Select</strong></td>
+</tr>
+<tr>
+  <td><code>pii-auditor-role</code></td>
+  <td><code>gold_db</code></td>
+  <td>table <code>dim_patient</code>: <strong>Select</strong>, <strong>Describe</strong> (all columns)</td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td><code>gold_db</code></td>
+  <td>table <code>agg_monthly_encounters</code>: <strong>Select</strong>, <strong>Describe</strong>. Table <code>dim_patient</code>: <strong>Select</strong>, with <strong>Column-based access → Exclude columns</strong> <code>patient_name</code>, <code>patient_number</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you skipped foundation Lab 9.4, create the <code>south_only</code> filter first as described there.</p>
+<h3 id="5-3-test-as-each-role-switch-role">5.3 Test as each role (Switch role)</h3>
+<ol>
+<li>At the top right of the console open the account menu and choose <strong>Switch role</strong>. If the console shows an introduction page, choose <strong>Switch role</strong> again.</li>
+<li><strong>Account ID:</strong> <code>&lt;ACCOUNT_ID&gt;</code> ①. <strong>IAM role name:</strong> <code>south-analyst-role</code> ②. <strong>Display name:</strong> <code>south-analyst</code> ③. Choose <strong>Switch Role</strong> ④.</li>
+</ol>
+<p><img src="../images/advanced/lab5-02-switch-role.svg" alt="Switch Role: the account ID, the IAM role name south-analyst-role, a display name, and the Switch Role button; after switching the top bar shows the display name" loading="lazy">
+<em>Figure A5.2: account menu → Switch role. Illustration.</em></p>
+<ol start="3">
+<li>Open <strong>Athena</strong>, choose the workgroup <strong><code>dl-analysts</code></strong> at the top of the query editor, and run that role's queries from the matrix below.</li>
+<li>Choose <strong>Switch back</strong> in the account menu, then switch to the next role. The console remembers recent roles in the account menu.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>As</th>
+  <th>Query</th>
+  <th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>migration-engineer-role</code></td>
+  <td><code>SELECT count(*) FROM silver_db.encounters</code></td>
+  <td>works: 13</td>
+</tr>
+<tr>
+  <td><code>migration-engineer-role</code></td>
+  <td><code>SELECT count(*) FROM bronze_db.encounters</code></td>
+  <td>works</td>
+</tr>
+<tr>
+  <td><code>migration-engineer-role</code></td>
+  <td><code>SELECT * FROM gold_db.fact_encounters LIMIT 5</code></td>
+  <td><strong>denied</strong>: <code>gold_db</code> is not visible</td>
+</tr>
+<tr>
+  <td><code>south-analyst-role</code></td>
+  <td><code>SELECT patient_region, count(*) FROM gold_db.fact_encounters GROUP BY patient_region</code></td>
+  <td>only <code>South</code> (5 after foundation Lab 10)</td>
+</tr>
+<tr>
+  <td><code>south-analyst-role</code></td>
+  <td><code>SELECT * FROM gold_db.dim_patient LIMIT 5</code></td>
+  <td><strong>denied</strong></td>
+</tr>
+<tr>
+  <td><code>pii-auditor-role</code></td>
+  <td><code>SELECT patient_name, patient_number FROM gold_db.dim_patient</code></td>
+  <td>works: names and numbers</td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td><code>SELECT * FROM gold_db.agg_monthly_encounters</code></td>
+  <td>works</td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td><code>SELECT * FROM gold_db.dim_patient</code></td>
+  <td>works, without <code>patient_name</code> and <code>patient_number</code></td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td><code>SELECT patient_name FROM gold_db.dim_patient</code></td>
+  <td><strong>fails</strong>: the column cannot be resolved</td>
+</tr>
+<tr>
+  <td><code>consumer-application-role</code></td>
+  <td><code>SELECT * FROM gold_db.fact_encounters LIMIT 5</code></td>
+  <td><strong>denied</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Write down the <strong>exact error text</strong> of each denial. A denial is a passing test only if it fails for the expected reason. A Lake Formation denial is &quot;Insufficient Lake Formation permission(s)&quot; or a missing table or column. An IAM denial, such as &quot;not authorized to perform athena:…&quot;, means the IAM policy is wrong instead.</p>
+<p><img src="../images/advanced/lab5-03-athena-allowed-denied.svg" alt="Athena as consumer-application: SELECT * from dim_patient returns patient_id and region only; SELECT patient_name fails with COLUMN_NOT_FOUND" loading="lazy">
+<em>Figure A5.3: one allowed and one denied query as <code>consumer-application-role</code>. Illustration.</em></p>
+<p><strong>Audit trail for the PII auditor.</strong> As the administrator, open <strong>CloudTrail → Event history</strong>. Filter on <strong>Event name</strong> = <code>GetDataAccess</code> ① and open the latest events ②: each shows the role (<code>pii-auditor-role</code>) and the table it read through Lake Formation. Athena's own <strong>Recent queries</strong> tab, viewed as that role, shows the query text.</p>
+<p><img src="../images/advanced/lab5-04-cloudtrail-getdataaccess.svg" alt="CloudTrail Event history filtered on GetDataAccess, and an event record naming the assumed role pii-auditor-role and the table gold_db.dim_patient" loading="lazy">
+<em>Figure A5.4: CloudTrail → Event history, the Lake Formation audit trail. Illustration.</em></p>
+<p><strong>Checkpoint:</strong> every allowed query succeeds, and every denied query fails for the expected Lake Formation reason.</p>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> authorization is complete only after assuming the real consumer role and testing the real engine. To test an EMR consumer the same way, submit a job run with a runtime role that has only the consumer's grants. That role also needs a trust policy for EMR Serverless (Lab 2.1). Incident INC-01 in Lab 7 shows what a missing grant looks like in an EMR job.</p>
+</blockquote>
+<h2 id="lab-6-inspect-metadata-and-authorization">Lab 6: Inspect metadata and authorization</h2>
+<p>When a job or a user fails, the first question is &quot;what does the platform actually say?&quot; Every answer is in a console. Find each one for the Lab 3 run and for <code>south-analyst-role</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Where in the console</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Which tables exist, where are they stored, what is their format?</td>
+  <td><strong>Glue → Data Catalog → Tables</strong> → a table → <strong>Table details</strong> (location, <code>table_type</code> ICEBERG or Parquet)</td>
+</tr>
+<tr>
+  <td>What is the schema, and has it changed?</td>
+  <td>the table's <strong>Schema</strong> tab, and <strong>Versions</strong> (compare two versions)</td>
+</tr>
+<tr>
+  <td>Who may read this table, and how?</td>
+  <td><strong>Lake Formation → Data lake permissions</strong>, filter by <strong>Table</strong> or by <strong>Principal</strong></td>
+</tr>
+<tr>
+  <td>Which LF-Tags apply?</td>
+  <td><strong>Lake Formation → Tables</strong> → a table → <strong>LF-Tags</strong></td>
+</tr>
+<tr>
+  <td>Did a job run succeed, and why not?</td>
+  <td><strong>EMR Studio → Applications → tini-dl-migration → Job runs</strong> → a run: <strong>State details</strong>, <strong>View logs</strong> (driver stderr and stdout), <strong>Spark UI</strong></td>
+</tr>
+<tr>
+  <td>Who asked Lake Formation for data, and when?</td>
+  <td><strong>CloudTrail → Event history</strong>, event name <code>GetDataAccess</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Checkpoint:</strong> for one table and one role, write down the location, current schema version, every grant, and the last job run's state, without asking anyone.</p>
+<h3 id="optional-the-metadata-api-for-students-who-code">Optional: the metadata API (for students who code)</h3>
+<p><a download href="metadata-api/app.py">metadata-api/app.py</a> collects the same facts with Boto3 behind a small FastAPI service. This is the one lab where you run code. Use <strong>AWS CloudShell</strong> (the terminal icon in the console's top bar):</p>
+<ol>
+<li><p>In CloudShell choose <strong>Actions → Upload file</strong> and upload <a download href="metadata-api/app.py"><code>app.py</code></a> and <a download href="metadata-api/requirements.txt"><code>requirements.txt</code></a>.</p>
+</li>
+<li><p>Run:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --host 127.0.0.1 --port 8000 &amp;
+curl http://127.0.0.1:8000/catalog/databases
+curl http://127.0.0.1:8000/catalog/silver_db/tables
+curl http://127.0.0.1:8000/jobs/&lt;APPLICATION_ID&gt;/&lt;JOB_RUN_ID&gt;
+</code></pre></div>
+</li>
+</ol>
+<p>The application ID is on the application page in EMR Studio; the job run ID is on the run's page. Compare each answer with the console.</p>
+<p>The API is diagnostic: it never bypasses Lake Formation or grants permissions.</p>
+<h2 id="lab-7-spark-troubleshooting-workshop">Lab 7: Spark troubleshooting workshop</h2>
+<p>Use the scenarios in <a href="incidents/scenarios.html">incidents/scenarios.md</a>. Its <strong>How to introduce it</strong> column says where in the console to make each change. Work on one scenario at a time:</p>
+<ol>
+<li>Introduce one fault.</li>
+<li>Rerun the job by <strong>cloning the last job run</strong>: open the run → <strong>Clone job run</strong>, change the name and <code>--run-id</code>, and submit.</li>
+<li>Capture the failed job run ID and the logs.</li>
+<li>Form a hypothesis and test it.</li>
+<li>Apply the smallest fix in the console and rerun the validation (Lab 4).</li>
+</ol>
+<p>The required scenarios:</p>
+<ul>
+<li>missing Lake Formation permissions;</li>
+<li>schema drift;</li>
+<li>duplicate keys;</li>
+<li>executor memory pressure;</li>
+<li>shuffle skew;</li>
+<li>small files;</li>
+<li>a bad catalog identifier;</li>
+<li>Iceberg commit conflict;</li>
+<li>EMR runtime-role failure.</li>
+</ul>
+<p><strong>Checkpoint:</strong> complete <a href="incidents/rca-template.html">incidents/rca-template.md</a> for at least three incidents.</p>
+<h2 id="lab-8-tune-with-evidence">Lab 8: Tune with evidence</h2>
+<p>Capture a baseline before changing configuration. For each run, open it in EMR Studio:</p>
+<ul>
+<li><strong>Spark UI</strong> → <strong>Stages</strong>: duration ①, input bytes and shuffle read/write ②. The <strong>SQL / DataFrame</strong> tab ③ shows the plan: broadcast or sort-merge join, and the AQE changes.</li>
+<li><strong>Job run details</strong>: total vCPU-hours, memory GB-hours and storage, which drive the cost.</li>
+</ul>
+<p><img src="../images/advanced/lab8-01-spark-ui-stages.svg" alt="Spark UI Stages tab: duration, tasks, input and shuffle read and write per stage, with the SQL / DataFrame tab" loading="lazy">
+<em>Figure A8.1: Spark UI → Stages (example values). Illustration.</em></p>
+<p>Change one setting per run, using <strong>Clone job run</strong> and adding a <code>--conf</code> line in <strong>Spark properties</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Spark property to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Adaptive Query Execution</td>
+  <td><code>spark.sql.adaptive.enabled=false</code>, then <code>true</code></td>
+</tr>
+<tr>
+  <td>Shuffle partition count</td>
+  <td><code>spark.sql.shuffle.partitions=4</code> / <code>200</code></td>
+</tr>
+<tr>
+  <td>Broadcast versus shuffle joins</td>
+  <td><code>spark.sql.autoBroadcastJoinThreshold=-1</code> (off) / default</td>
+</tr>
+<tr>
+  <td>Dynamic allocation</td>
+  <td><code>spark.dynamicAllocation.maxExecutors=2</code> / <code>20</code></td>
+</tr>
+<tr>
+  <td>Executor memory and cores</td>
+  <td><code>spark.executor.memory=4g</code>, <code>spark.executor.cores=2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For <strong>Iceberg partition pruning and file compaction</strong>, compare the Athena <strong>Query stats</strong> (data scanned, run time) of a query filtered on <code>encounter_month</code> before and after <code>OPTIMIZE silver_db.encounters REWRITE DATA USING BIN_PACK</code>.</p>
+<p><strong>Checkpoint:</strong> the report shows, for each run:</p>
+<ul>
+<li>before and after runtime;</li>
+<li>input bytes;</li>
+<li>shuffle bytes;</li>
+<li>executor count;</li>
+<li>the cost implication.</li>
+</ul>
+<h2 id="lab-9-end-to-end-consumer-validation">Lab 9: End-to-end consumer validation</h2>
+<p>Run the Lab 5 matrix again after the latest job run. Use <strong>Switch role</strong> for every role, and include the expected denials. Add two rows:</p>
+<ul>
+<li><strong>the producer and engine</strong>: the latest EMR run is <strong>Success</strong> and reconciliation is <code>PASS</code>;</li>
+<li><strong>the platform administrator</strong>: Gold totals match reconciliation. In Athena, <code>SELECT sum(charge) FROM gold_db.fact_encounters</code> equals the <code>known_encounter_charges</code> value in the reconciliation result.</li>
+</ul>
+<p>Record the release decision with the run ID, the reconciliation query ID and the matrix results.</p>
+<h2 id="lab-10-production-triage-simulation">Lab 10: Production triage simulation</h2>
+<p>Triage three simultaneous issues:</p>
+<ol>
+<li>A critical migration job fails after a schema change.</li>
+<li>A regional analyst receives <code>AccessDeniedException</code>.</li>
+<li>A consumer reports that monthly encounter charges are too high (for example, a report joined encounters to prescriptions and repeated each charge).</li>
+</ol>
+<p>For each issue:</p>
+<ul>
+<li>assign severity, owner, next update time and evidence;</li>
+<li>use the Lab 6 table to find the evidence in the consoles;</li>
+<li>separate mitigation from permanent correction.</li>
+</ul>
+<p>Close an issue only after a targeted technical test and end-to-end consumer validation (Lab 9).</p>
+<h2 id="lab-11-cleanup">Lab 11: Cleanup</h2>
+<p>Delete what this course created. Leave the foundation resources for the foundation's own Lab 11.</p>
+<ol>
+<li><p><strong>EMR Studio → Applications:</strong> select <code>tini-dl-migration</code> → <strong>Actions → Stop</strong>, wait for <strong>Stopped</strong>, then <strong>Actions → Delete</strong>.</p>
+</li>
+<li><p><strong>Lake Formation → Data lake permissions:</strong> filter by each principal below and <strong>Revoke</strong> its grants:</p>
+<ul>
+<li><code>tini-dl-emr-runtime-role</code>;</li>
+<li><code>migration-engineer-role</code>, <code>south-analyst-role</code>, <code>pii-auditor-role</code>, <code>consumer-application-role</code>.</li>
+</ul>
+<p>In <strong>Data locations</strong>, revoke the runtime role's <code>silver</code> grant.</p>
+</li>
+<li><p><strong>IAM:</strong></p>
+<ul>
+<li><strong>Roles:</strong> delete <code>tini-dl-emr-runtime-role</code> and the four test roles.</li>
+<li><strong>Policies:</strong> delete <code>tini-dl-emr-runtime-policy</code> and <code>tini-dl-athena-query-policy</code>.</li>
+</ul>
+</li>
+<li><p><strong>S3:</strong> in <code>&lt;LAKE_BUCKET&gt;</code>:</p>
+<ul>
+<li>delete the folder <code>scripts/advanced/</code>;</li>
+<li>delete <code>silver/_quarantine/</code> if the job created it.</li>
+</ul>
+</li>
+<li><p>Keep the Silver Iceberg tables: they belong to the foundation course and are deleted by its cleanup.</p>
+</li>
+</ol>
+<h2 id="appendix-cli-equivalents-optional">Appendix: CLI equivalents (optional)</h2>
+<p>The same steps as AWS CLI commands for <strong>AWS CloudShell</strong>, for instructors or repeat runs. Set the variables first:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">export AWS_REGION=us-east-1
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export LAKE_BUCKET=tini-dl-lake-${ACCOUNT_ID}
+export ATHENA_BUCKET=tini-dl-athena-${ACCOUNT_ID}
+export EMR_APP_NAME=tini-dl-migration
+export EMR_RELEASE=emr-7.14.0
+export EMR_RUNTIME_ROLE_ARN=arn:aws:iam::${ACCOUNT_ID}:role/tini-dl-emr-runtime-role
+</code></pre></div>
+<h3 id="a2-runtime-role-and-application">A2 Runtime role and application</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sed &quot;s/&lt;LAKE_BUCKET&gt;/${LAKE_BUCKET}/g&quot; iam/tini-dl-emr-runtime-policy.json &gt; runtime-policy.json
+aws iam create-policy --policy-name tini-dl-emr-runtime-policy --policy-document file://runtime-policy.json
+aws iam create-role --role-name tini-dl-emr-runtime-role --assume-role-policy-document \
+  '{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Principal&quot;:{&quot;Service&quot;:&quot;emr-serverless.amazonaws.com&quot;},&quot;Action&quot;:&quot;sts:AssumeRole&quot;}]}'
+aws iam attach-role-policy --role-name tini-dl-emr-runtime-role \
+  --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-emr-runtime-policy
+
+for p in &quot;Database={Name=bronze_db}:DESCRIBE&quot; &quot;Table={DatabaseName=bronze_db,TableWildcard={}}:SELECT DESCRIBE&quot; \
+         &quot;Database={Name=silver_db}:CREATE_TABLE DESCRIBE&quot; &quot;Table={DatabaseName=silver_db,TableWildcard={}}:ALL&quot;; do
+  aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$EMR_RUNTIME_ROLE_ARN \
+    --resource &quot;${p%%:*}&quot; --permissions ${p#*:}
+done
+aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=$EMR_RUNTIME_ROLE_ARN \
+  --permissions DATA_LOCATION_ACCESS \
+  --resource &quot;{\&quot;DataLocation\&quot;:{\&quot;ResourceArn\&quot;:\&quot;arn:aws:s3:::${LAKE_BUCKET}/silver\&quot;}}&quot;
+
+aws emr-serverless create-application \
+  --name $EMR_APP_NAME --type SPARK --release-label $EMR_RELEASE \
+  --runtime-configuration '[{&quot;classification&quot;:&quot;spark-defaults&quot;,&quot;properties&quot;:{&quot;spark.emr-serverless.lakeformation.enabled&quot;:&quot;true&quot;,&quot;spark.dynamicAllocation.enabled&quot;:&quot;true&quot;,&quot;spark.dynamicAllocation.maxExecutors&quot;:&quot;20&quot;,&quot;spark.dynamicAllocation.maxExecutorsRatio&quot;:&quot;0.8&quot;}}]'
+export EMR_APP_ID=$(aws emr-serverless list-applications \
+  --query &quot;applications[?name=='${EMR_APP_NAME}'].id | [0]&quot; --output text)
+aws emr-serverless get-application --application-id $EMR_APP_ID --query application.state
+</code></pre></div>
+<h3 id="a3-upload-and-submit">A3 Upload and submit</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws s3 cp emr/bronze_to_silver.py s3://$LAKE_BUCKET/scripts/advanced/
+aws s3 cp config/migration_manifest.json s3://$LAKE_BUCKET/scripts/advanced/
+
+aws emr-serverless start-job-run \
+  --application-id $EMR_APP_ID \
+  --execution-role-arn $EMR_RUNTIME_ROLE_ARN \
+  --job-driver '{&quot;sparkSubmit&quot;:{&quot;entryPoint&quot;:&quot;s3://'&quot;$LAKE_BUCKET&quot;'/scripts/advanced/bronze_to_silver.py&quot;,&quot;entryPointArguments&quot;:[&quot;--manifest&quot;,&quot;s3://'&quot;$LAKE_BUCKET&quot;'/scripts/advanced/migration_manifest.json&quot;,&quot;--run-id&quot;,&quot;manual-001&quot;,&quot;--lake-bucket&quot;,&quot;'&quot;$LAKE_BUCKET&quot;'&quot;,&quot;--since-timestamp&quot;,&quot;2026-01-01T00:00:00Z&quot;],&quot;sparkSubmitParameters&quot;:&quot;--conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.glue_catalog.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog --conf spark.sql.catalog.glue_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO --conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions&quot;}}'
+</code></pre></div>
+<h3 id="a4-reconciliation-from-a-script">A4 Reconciliation from a script</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pip install boto3
+python validation/reconcile.py --athena-output s3://$ATHENA_BUCKET/results/   # exit code 2 on FAIL
+</code></pre></div>
+<h3 id="a5-test-roles">A5 Test roles</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sed &quot;s/&lt;ATHENA_BUCKET&gt;/${ATHENA_BUCKET}/g&quot; ../lab-files/iam/athena-analyst.json &gt; athena-query.json
+aws iam create-policy --policy-name tini-dl-athena-query-policy --policy-document file://athena-query.json
+for r in migration-engineer-role south-analyst-role pii-auditor-role consumer-application-role; do
+  aws iam create-role --role-name $r --assume-role-policy-document \
+    '{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Principal&quot;:{&quot;AWS&quot;:&quot;arn:aws:iam::'&quot;$ACCOUNT_ID&quot;':root&quot;},&quot;Action&quot;:&quot;sts:AssumeRole&quot;}]}'
+  aws iam attach-role-policy --role-name $r --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-athena-query-policy
+done
+# Lake Formation grants: as in Lab 5.2 (or with aws lakeformation grant-permissions, as in A2).
+</code></pre></div>
+<h3 id="a11-cleanup">A11 Cleanup</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">aws emr-serverless stop-application --application-id $EMR_APP_ID
+aws emr-serverless delete-application --application-id $EMR_APP_ID
+aws s3 rm s3://$LAKE_BUCKET/scripts/advanced/ --recursive
+aws s3 rm s3://$LAKE_BUCKET/silver/_quarantine/ --recursive
+for r in tini-dl-emr-runtime-role migration-engineer-role south-analyst-role pii-auditor-role consumer-application-role; do
+  for p in $(aws iam list-attached-role-policies --role-name $r --query 'AttachedPolicies[].PolicyArn' --output text); do
+    aws iam detach-role-policy --role-name $r --policy-arn $p
+  done
+  aws iam delete-role --role-name $r
+done
+aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-emr-runtime-policy
+aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-athena-query-policy
+# Revoke the Lake Formation grants in the console (Lab 11, step 2).
+</code></pre></div>
+<h2 id="interview-evidence-produced">Interview evidence produced</h2>
+<p>By completing this flow, you can explain a concrete incident using:</p>
+<ul>
+<li>context and symptom;</li>
+<li>evidence;</li>
+<li>the Spark or authorization root cause;</li>
+<li>the code or configuration fix;</li>
+<li>validation;</li>
+<li>prevention;</li>
+<li>stakeholder communication.</li>
+</ul></article>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><p><b>Learn. Build. Lead the future.</b><br>Tinitiate AI Academy · Data Engineering Track. Run the labs in a sandbox AWS account and finish with the cleanup lab to stop charges.</p><p>© 2026 Tinitiate AI</p></div></footer>
+
+<script>document.querySelectorAll('article img').forEach(i=>{i.title='Open full size';i.addEventListener('click',()=>window.open(i.src,'_blank'))});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  try { hljs.highlightAll(); } catch (e) {}
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+  const toc = document.getElementById('toc');
+  if (toc) {
+    const narrow = matchMedia('(max-width:900px)');
+    const setToc = () => { toc.open = !narrow.matches; };
+    setToc(); narrow.addEventListener('change', setToc);
+    const links = [...document.querySelectorAll('.rail a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(a => a.classList.remove('on'));
+          const a = byId.get(en.target.id); if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('article h2[id]').forEach(h => spy.observe(h));
+  }
+}
+</script>
+
+</body>
+</html>

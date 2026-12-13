@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor  &gt;  02_silver_iceberg_ddl.sql</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="122" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Query 1  ×      Query 2  ×      +</text>
+<rect x="40" y="136" width="1020" height="40" rx="6" fill="#fafafa" stroke="#d1d5db" />
+<text x="52" y="161" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Find</text>
+<rect x="90" y="143" width="220" height="26" rx="4" fill="#fff" stroke="#8c96a3" />
+<text x="100" y="161" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">${LAKE_BUCKET}</text>
+<text x="330" y="161" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Replace</text>
+<rect x="390" y="143" width="300" height="26" rx="4" fill="#fff" stroke="#8c96a3" />
+<text x="400" y="161" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-123456789012</text>
+<rect x="705" y="140" width="110" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="760.0" y="161" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Replace all</text>
+<circle cx="835" cy="156" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="835" y="161" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="860" y="161" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Ctrl+H opens this bar</text>
+<rect x="40" y="190" width="1020" height="190" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="196" width="1018" height="118" fill="#dbeafe"/>
+<text x="70" y="215" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">CREATE TABLE silver_healthcare_db.patients (</text>
+<text x="48" y="215" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">1</text>
+<text x="70" y="239" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  patient_id int, patient_number string, first_name string, last_name string, ...</text>
+<text x="48" y="239" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">2</text>
+<text x="70" y="263" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">)</text>
+<text x="48" y="263" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">3</text>
+<text x="70" y="287" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">LOCATION &#x27;s3://tini-dl-lake-123456789012/silver/healthcare-amerimed/patients/&#x27;</text>
+<text x="48" y="287" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">4</text>
+<text x="70" y="311" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">TBLPROPERTIES (&#x27;table_type&#x27; = &#x27;ICEBERG&#x27;, &#x27;format&#x27; = &#x27;parquet&#x27;);</text>
+<text x="48" y="311" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<text x="70" y="335" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"></text>
+<text x="48" y="335" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">6</text>
+<text x="70" y="359" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">CREATE TABLE silver_healthcare_db.doctors ( ...</text>
+<text x="48" y="359" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">7</text>
+<circle cx="1040" cy="255" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1040" y="260" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="40" y="395" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="80.0" y="416" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+<circle cx="150" cy="411" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="150" y="416" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="175" y="416" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">runs only the highlighted statement</text>
+<text x="40" y="470" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">1  Replace every ${LAKE_BUCKET} with your lake bucket name.</text>
+<text x="40" y="494" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">2  Highlight one statement, from its first word to its semicolon.</text>
+<text x="40" y="518" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">3  Choose Run, wait for Completed, then highlight the next statement.</text>
+<text x="40" y="560" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Run the files in order: 01, 02, 03, 04. Later: 05 (CDC), 04 again, 06.</text>
+</svg>

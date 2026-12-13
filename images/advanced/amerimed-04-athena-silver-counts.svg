@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="122" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data source  AwsDataCatalog     Database  silver_healthcare_db     Workgroup  primary</text>
+<rect x="40" y="138" width="1020" height="134" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="164" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT &#x27;patients&#x27; table_name, count(*) row_count FROM silver_healthcare_db.patients</text>
+<text x="54" y="186" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">UNION ALL SELECT &#x27;doctors&#x27;, count(*) FROM silver_healthcare_db.doctors</text>
+<text x="54" y="208" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">UNION ALL SELECT &#x27;medications&#x27;, count(*) FROM silver_healthcare_db.medications</text>
+<text x="54" y="230" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">UNION ALL SELECT &#x27;encounters&#x27;, count(*) FROM silver_healthcare_db.encounters</text>
+<text x="54" y="252" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">UNION ALL SELECT &#x27;prescriptions&#x27;, count(*) FROM silver_healthcare_db.prescriptions;</text>
+<rect x="40" y="288" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="80.0" y="309" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+<circle cx="150" cy="304" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="150" y="309" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="360" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Query results</text>
+<rect x="170" y="343" width="110" height="26" rx="13" fill="#f2fbf3" stroke="#037f0c" />
+<text x="225" y="361" fill="#037f0c" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">✓ Completed</text>
+<rect x="40" y="380" width="400" height="204" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="381" width="398" height="33" fill="#f2f3f5"/>
+<text x="52" y="402" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">table_name</text>
+<text x="312" y="402" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">row_count</text>
+<line x1="40" y1="414" x2="440" y2="414" stroke="#d1d5db"/>
+<text x="52" y="436" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">patients</text>
+<text x="312" y="436" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<line x1="40" y1="448" x2="440" y2="448" stroke="#d1d5db"/>
+<text x="52" y="470" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">doctors</text>
+<text x="312" y="470" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<line x1="40" y1="482" x2="440" y2="482" stroke="#d1d5db"/>
+<text x="52" y="504" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">medications</text>
+<text x="312" y="504" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<line x1="40" y1="516" x2="440" y2="516" stroke="#d1d5db"/>
+<text x="52" y="538" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">encounters</text>
+<text x="312" y="538" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">12</text>
+<line x1="40" y1="550" x2="440" y2="550" stroke="#d1d5db"/>
+<text x="52" y="572" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">prescriptions</text>
+<text x="312" y="572" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<circle cx="460" cy="395" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="460" y="400" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="500" y="420" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Before the CDC changes: 5, 5, 5, 12, 5.</text>
+<text x="500" y="444" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">After them (Demonstrate CDC): doctors 6, encounters 13,</text>
+<text x="500" y="468" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">known charges 1965, and a new row in encounters$snapshots.</text>
+</svg>

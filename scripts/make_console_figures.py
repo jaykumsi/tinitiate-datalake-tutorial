@@ -514,7 +514,7 @@ s.text(274, 472, "Spark jobs then read and write only what Lake Formation grants
 s.callout(670, 445, 4)
 s.text(250, 510, "Leave capacity, limits and network at their defaults.", 13, MUTED)
 s.button(830, 560, "Create and start application", primary=True, w=225); s.callout(1055, 545, 5)
-s.save("advanced/01-emr-create-application.svg")
+s.save("advanced/lab2-02-emr-create-application.svg")
 
 s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  Submit job run")
 s.nav(EMR_NAV, "Applications")
@@ -539,7 +539,7 @@ for i, line in enumerate(["--conf spark.sql.catalog.glue_catalog=org.apache.iceb
     s.text(262, 428 + i * 26, line, 12, INK, mono=True)
 s.callout(975, 460, 5)
 s.button(905, 560, "Submit job run", primary=True, w=150); s.callout(1055, 545, 6)
-s.save("advanced/02-emr-submit-job-run.svg")
+s.save("advanced/lab3-02-emr-submit-job-run.svg")
 
 s = Svg("AWS Management Console", "Account menu (top right)  >  Switch role")
 panel(s, 20, 90, 1060, 520)
@@ -562,6 +562,244 @@ s.text(660, 324, "Open Athena, choose workgroup dl-analysts,", 13)
 s.text(660, 348, "and run the role's test queries.", 13)
 s.text(660, 372, "Account menu → Switch back returns to you.", 12, MUTED)
 s.text(640, 430, "Not available when signed in as the root user.", 13, "#d91515", 700)
-s.save("advanced/03-switch-role.svg")
+s.save("advanced/lab5-02-switch-role.svg")
+
+
+def tabs(s, x, y, names, active):
+    """A row of console tabs with the active one underlined."""
+    for name in names:
+        on = name == active
+        s.text(x, y, name, 14, BLUE if on else INK, 700 if on else 400)
+        w = 8 * len(name) + 10
+        if on:
+            s.add(f'<rect x="{x}" y="{y + 8}" width="{w - 10}" height="3" fill="{BLUE}"/>')
+        x += w + 18
+    s.add(f'<line x1="250" y1="{y + 12}" x2="1060" y2="{y + 12}" stroke="{LINE}"/>')
+
+
+def code_box(s, x, y, w, lines, size=12, fill="#1b1f24", color="#e6edf3", step=22):
+    s.box(x, y, w, 24 + step * len(lines), fill=fill, stroke=fill, r=6)
+    for i, line in enumerate(lines):
+        s.text(x + 14, y + 26 + i * step, line, size, color, mono=True)
+
+
+# Lab 1: the Bronze schema next to the manifest
+s = Svg("AWS Glue", "AWS Glue  >  Data Catalog  >  Tables  >  encounters  (database bronze_db)")
+s.nav(GLUE_NAV, "Tables")
+panel(s)
+title(s, 250, 128, "encounters")
+tabs(s, 250, 165, ["Table overview", "Schema", "Versions", "Partitions"], "Schema")
+s.callout(452, 130, 1)
+s.table(250, 195, ["#", "Column name", "Data type"],
+        [["1", "op", "string"], ["2", "dms_commit_ts", "string"], ["3", "encounterid", "int"],
+         ["4", "patientid", "int"], ["5", "encounterreference", "string"], ["6", "encountertype", "string"],
+         ["7", "serviceunits", "int"], ["…", "…", "…"]], [40, 200, 100], mono_cols=(1, 2))
+s.box(620, 195, 440, 260, fill="#fafafa")
+s.text(640, 223, "migration_manifest.json  ›  encounters", 13, INK, 700)
+s.callout(1035, 218, 2)
+for i, (target, expr) in enumerate([("encounter_id", "CAST(encounterid AS int)"),
+                                    ("patient_id", "CAST(patientid AS int)"),
+                                    ("encounter_reference", "trim(encounterreference)"),
+                                    ("encounter_type", "upper(trim(encountertype))"),
+                                    ("service_units", "CAST(serviceunits AS int)")]):
+    y = 255 + i * 38
+    s.text(640, y, f'"{target}":', 12, MUTED, mono=True)
+    s.text(660, y + 17, expr, 12, INK, mono=True)
+    s.text(1010, y + 10, "✓", 15, GREEN, 700)
+s.text(620, 490, "✓ = the Bronze column used in the expression is in the Schema.", 13, GREEN, 700)
+s.text(620, 514, "A missing column fails the job later, after compute starts.", 13, MUTED)
+s.text(250, 540, "Bronze keeps SQL Server's names in lower case; the manifest renames them for Silver.", 13, MUTED)
+s.save("advanced/lab1-01-glue-schema.svg")
+
+# Lab 2: runtime role trusted by EMR Serverless
+s = Svg("IAM", "IAM  >  Roles  >  Create role  >  Select trusted entity")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Select trusted entity")
+section(s, 40, 165, "Trusted entity type")
+for i, (name, note, on) in enumerate([("AWS service", "EC2, Lambda, EMR Serverless and others", True),
+                                      ("AWS account", "Principals in this or another account", False),
+                                      ("Web identity", "Users federated by a web provider", False)]):
+    x = 40 + i * 340
+    s.box(x, 180, 320, 70, fill="#f2f8fd" if on else "#fff", stroke=BLUE if on else LINE)
+    s.radio(x + 16, 210, name, on)
+    s.text(x + 38, 232, note, 12, MUTED)
+s.callout(372, 195, 1)
+section(s, 40, 295, "Use case")
+s.field(40, 325, "Service or use case", "EMR Serverless", w=420, dropdown=True)
+s.callout(485, 352, 2)
+s.radio(40, 410, "EMR Serverless", True)
+s.text(62, 431, "Allows EMR Serverless to run jobs with this role's permissions.", 12, MUTED)
+s.text(620, 330, "Trust policy the console writes:", 13, INK, 700)
+code_box(s, 620, 345, 440, ['"Principal": {', '  "Service": "emr-serverless.amazonaws.com"', '},',
+                            '"Action": "sts:AssumeRole"'])
+s.button(960, 560, "Next", primary=True, w=90); s.callout(1050, 545, 3)
+s.save("advanced/lab2-01-iam-emr-trust.svg")
+
+# Lab 3: the job and manifest in S3
+s = Svg("Amazon S3", "Amazon S3  >  Buckets  >  tini-dl-lake-123456789012  >  scripts/  >  advanced/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "advanced/")
+s.text(40, 165, "Objects (2)", 15, INK, 700)
+x = s.button(640, 145, "Create folder", w=130) + 10
+s.button(x, 145, "Upload", primary=True, w=90); s.callout(x + 45, 120, 1)
+s.table(40, 200, ["", "Name", "Type", "Size", "Last modified"],
+        [["", "bronze_to_silver.py", "py", "5.4 KB", "Today"],
+         ["", "migration_manifest.json", "json", "4.1 KB", "Today"]], [50, 400, 150, 150, 270])
+s.callout(65, 268, 2)
+s.text(40, 330, "S3 URIs you paste into Submit job run (Lab 3.2):", 13, INK, 700)
+code_box(s, 40, 345, 1020, ["s3://tini-dl-lake-123456789012/scripts/advanced/bronze_to_silver.py",
+                            "s3://tini-dl-lake-123456789012/scripts/advanced/migration_manifest.json"], size=13)
+s.text(40, 450, "Select a file and choose Copy S3 URI to copy it exactly.", 13, MUTED)
+s.text(40, 474, "The runtime role may read this folder (ReadScriptAndManifest in its policy), and nothing else in scripts/.",
+       13, MUTED)
+s.save("advanced/lab3-01-s3-upload.svg")
+
+# Lab 3: job run result and driver stdout
+s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  bronze-to-silver-001")
+s.nav(EMR_NAV, "Applications")
+panel(s)
+title(s, 250, 128, "bronze-to-silver-001")
+s.box(470, 108, 100, 28, fill="#f2fbf3", stroke=GREEN, r=14); s.text(520, 127, "✓ Success", 13, GREEN, 700, "middle")
+x = 610
+for label in ["View logs ▾", "Spark UI", "Clone job run"]:
+    x = s.button(x, 106, label, w=24 + 8 * len(label)) + 10
+s.callout(665, 92, 1)
+for i, (k, v) in enumerate([("Job run ID", "00fkq3…9b01"), ("Runtime role", "tini-dl-emr-runtime-role"),
+                            ("Run time", "4 min 12 s"), ("Total vCPU hours", "0.31")]):
+    s.text(250 + i * 205, 170, k, 12, MUTED); s.text(250 + i * 205, 192, v, 13, INK, 700)
+s.text(250, 235, "Driver  ›  stdout", 15, INK, 700); s.callout(400, 230, 2)
+code_box(s, 250, 250, 810, [
+    '{"run_id": "manual-001", "source": "bronze_db.patients", ... "inserts_or_updates": 5, "deletes": 0, "rejected": 0}',
+    '{"run_id": "manual-001", "source": "bronze_db.doctors", ... "inserts_or_updates": 6, "deletes": 0, "rejected": 0}',
+    '{"run_id": "manual-001", "source": "bronze_db.medications", ... "inserts_or_updates": 5, "deletes": 1, "rejected": 0}',
+    '{"run_id": "manual-001", "source": "bronze_db.encounters", ... "inserts_or_updates": 13, "deletes": 0, "rejected": 0}',
+    '{"run_id": "manual-001", "source": "bronze_db.prescriptions", ... "inserts_or_updates": 5, "deletes": 1, "rejected": 0}'],
+    size=11, step=26)
+s.text(250, 435, "One line per table, in manifest order. Counts are after keeping the newest event per key.", 13, MUTED)
+s.text(250, 459, "deletes = keys whose newest event is a delete (medication 5, prescription 5).", 13, MUTED)
+s.text(250, 495, "Failed run? View logs → Driver → stderr has the exception; State details has the reason.", 13, INK, 700)
+s.save("advanced/lab3-03-emr-job-run.svg")
+
+# Lab 4: reconciliation result in Athena
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor  >  reconcile.sql")
+panel(s, 20, 90, 1060, 520)
+s.text(40, 122, "Query results", 15, INK, 700)
+s.box(170, 105, 110, 26, fill="#f2fbf3", stroke=GREEN, r=13); s.text(225, 123, "✓ Completed", 12, GREEN, 700, "middle")
+s.text(300, 123, "Query ID  3f6c2a9e-…-41d8", 12, MUTED, mono=True); s.callout(530, 118, 1)
+s.button(890, 104, "Download results", w=160)
+rows = [["patients_unique_key", "mandatory", "true"], ["patients_count_matches_bronze", "mandatory", "true"],
+        ["encounters_patient_id_has_parent", "mandatory", "true"], ["…  18 more mandatory checks  …", "", ""],
+        ["encounter_charges_match_bronze", "mandatory", "true"], ["silver_encounters_count", "informational", "13"],
+        ["known_encounter_charges", "informational", "1965.00"],
+        ["encounters_without_prescriptions", "informational", "9"], ["release_decision", "decision", "PASS"]]
+s.table(40, 145, ["check_name", "kind", "result"], rows, [430, 220, 160], mono_cols=(0, 1, 2))
+s.add('<rect x="41" y="452" width="808" height="33" fill="#f2fbf3"/>')
+s.text(52, 474, "release_decision", 13, INK, 700, mono=True); s.text(482, 474, "decision", 13, INK, mono=True)
+s.text(702, 474, "PASS", 13, GREEN, 700, mono=True)
+s.callout(870, 468, 2)
+s.text(40, 530, "Any mandatory result false → release_decision FAIL. Record the Query ID next to the EMR job run ID.",
+       13, MUTED)
+s.save("advanced/lab4-01-athena-reconcile.svg")
+
+# Lab 5: test roles trusted by this account
+s = Svg("IAM", "IAM  >  Roles  >  Create role  >  Select trusted entity")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Select trusted entity")
+section(s, 40, 165, "Trusted entity type")
+for i, (name, note, on) in enumerate([("AWS service", "EC2, Lambda, EMR Serverless and others", False),
+                                      ("AWS account", "Principals in this or another account", True),
+                                      ("Web identity", "Users federated by a web provider", False)]):
+    x = 40 + i * 340
+    s.box(x, 180, 320, 70, fill="#f2f8fd" if on else "#fff", stroke=BLUE if on else LINE)
+    s.radio(x + 16, 210, name, on)
+    s.text(x + 38, 232, note, 12, MUTED)
+s.callout(690, 163, 1)
+section(s, 40, 295, "An AWS account")
+s.radio(40, 325, "This account (123456789012)", True); s.callout(290, 320, 2)
+s.radio(40, 355, "Another AWS account")
+s.text(40, 400, "Options", 13, INK, 700)
+s.check(40, 425, "Require external ID", False); s.check(40, 452, "Require MFA", False)
+s.text(620, 330, "Trust policy the console writes:", 13, INK, 700)
+code_box(s, 620, 345, 440, ['"Principal": {', '  "AWS": "arn:aws:iam::123456789012:root"', '},',
+                            '"Action": "sts:AssumeRole"'])
+s.text(620, 470, "Lets IAM users and roles of this account that are", 12, MUTED)
+s.text(620, 490, "allowed sts:AssumeRole (you, the admin) take the role.", 12, MUTED)
+s.button(960, 560, "Next", primary=True, w=90); s.callout(1050, 545, 3)
+s.save("advanced/lab5-01-iam-role-this-account.svg")
+
+# Lab 5: an allowed and a denied query as the consumer role
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor   (switched role: consumer-application · workgroup dl-analysts)")
+for x, query, ok in [(20, "SELECT * FROM gold_db.dim_patient", True),
+                     (560, "SELECT patient_name FROM gold_db.dim_patient", False)]:
+    panel(s, x, 90, 520, 520)
+    s.box(x + 20, 105, 480, 34, fill="#1d8102", stroke="#1d8102", r=6)
+    s.text(x + 36, 127, "consumer-application @ 1234-5678-9012", 13, "#fff", 700)
+    code_box(s, x + 20, 155, 480, [query], size=13)
+    s.callout(x + 495, 172, 1 if ok else 2)
+s.text(40, 235, "✓ Completed · 5 rows", 13, GREEN, 700)
+s.table(40, 250, ["patient_id", "region"], [["1", "North"], ["2", "South"], ["3", "South"], ["4", "West"],
+                                            ["5", "East"]], [200, 280], mono_cols=(0, 1))
+s.text(40, 480, "patient_name and patient_number are not", 13, INK, 700)
+s.text(40, 502, "returned: Lake Formation excluded them.", 13, INK, 700)
+s.box(580, 225, 480, 130, fill="#fff5f5", stroke=RED)
+s.text(600, 255, "⊗  Failed", 14, RED, 700)
+s.text(600, 283, "COLUMN_NOT_FOUND: line 1:8: Column", 13, INK, mono=True)
+s.text(600, 305, "'patient_name' cannot be resolved", 13, INK, mono=True)
+s.text(600, 335, "The column is hidden from this role, not just empty.", 12, MUTED)
+s.text(580, 400, "A passing denial fails for the expected reason:", 13, INK, 700)
+s.text(580, 426, "Lake Formation → missing table or column, or", 13)
+s.text(600, 448, "\"Insufficient Lake Formation permission(s)\".", 13)
+s.text(580, 474, "IAM → \"not authorized to perform athena:…\":", 13)
+s.text(600, 496, "the role's IAM policy is wrong, not the grant.", 13)
+s.save("advanced/lab5-03-athena-allowed-denied.svg")
+
+# Lab 5: CloudTrail audit trail
+s = Svg("AWS CloudTrail", "CloudTrail  >  Event history")
+s.nav(["#CloudTrail", "Dashboard", "Event history", "Insights", "Lake", "Trails"], "Event history")
+panel(s)
+title(s, 250, 128, "Event history")
+s.field(250, 160, "Lookup attributes", "Event name", w=220, dropdown=True)
+s.box(485, 170, 300, 34, r=6, stroke="#8c96a3"); s.text(497, 192, "GetDataAccess", 14, INK, mono=True)
+s.callout(810, 187, 1)
+s.table(250, 225, ["Event name", "Event time", "User name", "Event source"],
+        [["GetDataAccess", "Today, 10:42:07", "your-sign-in-name", "lakeformation.amazonaws.com"],
+         ["GetDataAccess", "Today, 10:38:51", "your-sign-in-name", "lakeformation.amazonaws.com"]],
+        [170, 170, 190, 280], mono_cols=(2, 3))
+s.callout(1060, 276, 2)
+s.text(250, 360, "Event record (expanded)", 14, INK, 700)
+code_box(s, 250, 372, 810, [
+    '"eventName": "GetDataAccess",',
+    '"userIdentity": { "type": "AssumedRole",',
+    '  "arn": "arn:aws:sts::123456789012:assumed-role/pii-auditor-role/your-sign-in-name" },',
+    '"requestParameters": { "tableArn": "arn:aws:glue:us-east-1:123456789012:table/gold_db/dim_patient", … }'],
+    size=12)
+s.text(250, 520, "The assumed-role ARN names the role; tableArn names what it read through Lake Formation.", 13, MUTED)
+s.save("advanced/lab5-04-cloudtrail-getdataaccess.svg")
+
+# Lab 8: Spark UI stages
+s = Svg("Spark UI  (opened from EMR Studio)", "Spark UI  >  Stages     example values from one run")
+panel(s, 20, 90, 1060, 520)
+tabs_x = 40
+for name in ["Jobs", "Stages", "Storage", "Environment", "Executors", "SQL / DataFrame"]:
+    on = name == "Stages"
+    s.text(tabs_x, 125, name, 14, BLUE if on else INK, 700 if on else 400)
+    if on:
+        s.add(f'<rect x="{tabs_x}" y="133" width="{8 * len(name)}" height="3" fill="{BLUE}"/>')
+    tabs_x += 8 * len(name) + 40
+s.callout(tabs_x - 22, 120, 3)
+s.text(40, 170, "Completed Stages (6)", 15, INK, 700)
+s.table(40, 185, ["Stage", "Description", "Duration", "Tasks", "Input", "Shuffle read", "Shuffle write"],
+        [["14", "MERGE INTO silver_db.encounters", "38 s", "200/200", "", "2.1 MB", ""],
+         ["13", "row_number() over encounterid", "12 s", "200/200", "", "1.9 MB", "2.1 MB"],
+         ["12", "scan bronze_db.encounters", "6 s", "4/4", "3.4 MB", "", "1.9 MB"],
+         ["9", "MERGE INTO silver_db.prescriptions", "21 s", "200/200", "", "0.4 MB", ""]],
+        [70, 330, 100, 100, 110, 150, 150], mono_cols=(2, 3, 4, 5, 6))
+s.callout(490, 168, 1); s.callout(840, 168, 2)
+s.text(40, 395, "200 tasks for 2 MB of shuffle: most tasks do almost nothing. Try spark.sql.shuffle.partitions=4,", 13)
+s.text(40, 419, "then compare Duration and the task count. Change one setting per run.", 13)
+s.text(40, 465, "Record per run: total time, Input, Shuffle read/write, executors (Executors tab), and vCPU-hours", 13,
+       INK, 700)
+s.text(40, 489, "from the job run page, which set the cost.", 13, INK, 700)
+s.save("advanced/lab8-01-spark-ui-stages.svg")
 
 print("wrote the console figures to images/lab1-lab10/ and images/advanced/")

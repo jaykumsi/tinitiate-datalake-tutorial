@@ -75,9 +75,7 @@ key of `MERGE`, and the duplicate and orphan checks in `04_verify.sql`.
 
 ## Step 0: upload the raw files to S3
 
-1. Download the five files in [`data/landing/`](data/landing/): `patients.csv`,
-   `doctors.csv`, `medications.csv`, `encounters.csv`, `prescriptions.csv`
-   (open each and use **Download raw file**, or right-click → **Save link as**).
+1. Download the five files: [`patients.csv`](data/landing/patients.csv), [`doctors.csv`](data/landing/doctors.csv), [`medications.csv`](data/landing/medications.csv), [`encounters.csv`](data/landing/encounters.csv), [`prescriptions.csv`](data/landing/prescriptions.csv).
 2. In the **S3** console open `<LAKE_BUCKET>` → `landing/`. Choose **Create
    folder** `healthcare-amerimed`, open it, and inside it create one folder per
    table: `patients`, `doctors`, `medications`, `encounters`, `prescriptions`.
@@ -85,19 +83,24 @@ key of `MERGE`, and the duplicate and orphan checks in `04_verify.sql`.
    and choose **Upload**. For example `encounters.csv` goes to
    `landing/healthcare-amerimed/encounters/`.
 
+![S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions](../../../../images/advanced/s3iceberg-01-s3-landing-folders.svg)
+*Figure 1: S3 → `<LAKE_BUCKET>` → `landing/` → `healthcare-amerimed/`, one folder per table. Illustration.*
+
 Each table gets its own **folder**, because an Athena table's `LOCATION` is a
 folder and every file in it belongs to the table.
 
 ## Steps 1–4: files to Iceberg
 
-Open each SQL file in [`sql/`](sql/) in order (`01_…`, `02_…`, `03_…`,
-`04_…`) and run it in the **Athena query editor**, as the administrator in the
+Download the SQL files and open them in order: [`01_landing_external_tables.sql`](sql/01_landing_external_tables.sql), [`02_silver_iceberg_ddl.sql`](sql/02_silver_iceberg_ddl.sql), [`03_load_landing_to_iceberg.sql`](sql/03_load_landing_to_iceberg.sql), [`04_verify.sql`](sql/04_verify.sql). Run each in the **Athena query editor**, as the administrator in the
 workgroup **primary**:
 
 1. Paste the file into a new query tab.
 2. Replace every `${LAKE_BUCKET}` with your lake bucket name. The editor's
    find-and-replace (Ctrl+H) does it in one go.
 3. Run one statement at a time: highlight it and choose **Run**.
+
+![Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button](../../../../images/advanced/s3iceberg-02-athena-replace-run.svg)
+*Figure 2: replace the bucket placeholder, highlight one statement, choose Run. Illustration.*
 
 What to point out:
 
@@ -142,13 +145,12 @@ Upload the change files, which follow the DMS layout (`Op`, change timestamp,
 full row). They hold **the same changes that Lab 10.1 of the foundation
 tutorial makes in SQL Server**, one file per table:
 
-1. Download the five files in [`data/cdc/`](data/cdc/) (for example
-   `encounters_cdc_20250115.csv`).
+1. Download the five change files: [`patients`](data/cdc/patients_cdc_20250115.csv), [`doctors`](data/cdc/doctors_cdc_20250115.csv), [`medications`](data/cdc/medications_cdc_20250115.csv), [`encounters`](data/cdc/encounters_cdc_20250115.csv), [`prescriptions`](data/cdc/prescriptions_cdc_20250115.csv) (each named `<table>_cdc_20250115.csv`).
 2. In the **S3** console open `landing/healthcare-amerimed/`, create the folder
    `cdc`, and inside it one folder per table (`patients`, `doctors`, …).
 3. Upload each change file into its table's folder, for example
    `landing/healthcare-amerimed/cdc/encounters/encounters_cdc_20250115.csv`.
-4. In Athena, run `sql/05_cdc_merge.sql` the same way as steps 1–4, then run
+4. In Athena, run [`sql/05_cdc_merge.sql`](sql/05_cdc_merge.sql) the same way as steps 1–4, then run
    `sql/04_verify.sql` again.
 
 | Change in the file | Result in Iceberg |
@@ -174,7 +176,7 @@ exists.
 
 ## Step 6: look inside Iceberg
 
-Run `sql/06_iceberg_metadata_time_travel.sql` in Athena.
+Run [`sql/06_iceberg_metadata_time_travel.sql`](sql/06_iceberg_metadata_time_travel.sql) in Athena.
 
 - `encounters$snapshots` shows one snapshot per commit: `append` for the step 3
   INSERT and `overwrite` for the MERGE.
@@ -189,7 +191,7 @@ Run `sql/06_iceberg_metadata_time_travel.sql` in Athena.
   WHERE encounter_id = 4;      -- Open, NULL  (current version: Closed, 175)
   ```
 
-Optional: `sql/07_maintenance.sql` compacts the files and
+Optional: [`sql/07_maintenance.sql`](sql/07_maintenance.sql) compacts the files and
 removes the delete files (`OPTIMIZE`) and expires old snapshots (`VACUUM`).
 
 ## The same DDL in Spark (Glue / EMR)
@@ -226,7 +228,7 @@ an Iceberg table registered in the same Glue Data Catalog.
 
 ## Cleanup
 
-1. In Athena, run `sql/99_cleanup.sql`.
+1. In Athena, run [`sql/99_cleanup.sql`](sql/99_cleanup.sql).
 2. In the **S3** console, select `landing/healthcare-amerimed/` in
    `<LAKE_BUCKET>` and choose **Delete** (type *permanently delete*).
 

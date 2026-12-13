@@ -48,6 +48,7 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    for the FGAC tests, Athena for reconciliation. Its manual is plain Markdown (no sync script); CLI lives in its
    `## Appendix`. `validation/reconcile.sql` is generated: `python validation/reconcile.py --print-sql > validation/reconcile.sql`
    (run inside `advanced-migration-support/`) after changing a check. The only code lab is the optional metadata API in CloudShell.
+   Its Markdown pages (manual, README, AmeriMed domain pages, incidents) have generated HTML pages beside them: after editing any of them run `python scripts/render_advanced_pages.py`, and never hand-edit those HTML files. The AmeriMed page illustrations come from `scripts/make_amerimed_figures.py` (`images/advanced/amerimed-*`, `s3iceberg-*`).
 
 ## 3. Change the architecture board
 

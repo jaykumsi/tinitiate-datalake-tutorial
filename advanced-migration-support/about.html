@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advanced Data Lake Migration Support | Tinitiate AI</title>
+<!-- Generated from README.md by scripts/render_advanced_pages.py: edit the Markdown, then rerun. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an instructor-led lab manual students follow step by step
+   IDEA a Tinitiate AI lab manual: black brand header with the logo, exact panels, dense reference tables
+   PICTURE the full pipeline diagram, On-Prem to Gold with Lake Formation governing, large under the title
+   COLOUR Tinitiate brand: black #0b0b0c bands, signal yellow #ffe500 accent, white ground, warm grey zones; bronze/silver/gold only in the diagram
+   TYPE Space Grotesk 600 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: black brand strip with title and figures, diagram full width beneath, then sticky contents rail beside the manual; phone: title, diagram, collapsible contents, manual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111113,#ececee);--mute:light-dark(#55565c,#a6a7ad);--rule:light-dark(#e2e2de,#2a2a2e);--zone:light-dark(#f6f6f2,#18181b);--black:#0b0b0c;--accent:#ffe500;--link:light-dark(#111113,#ffe500);--code:#141416;--codeink:#ececee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--link);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--black);color:#fff;border-bottom:4px solid var(--accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:#c9cacf}
+.brandbar{max-width:1240px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brandbar img{height:34px;width:auto;display:block}
+.brandbar span{font-size:14px;color:#a6a7ad;letter-spacing:.01em}
+.course-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.course-tabs a{color:#d8d8dc;text-decoration:none;border:1px solid #45454b;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.course-tabs a:hover{border-color:var(--accent);color:var(--accent)}
+.course-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#111}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs div{background:var(--black);padding:12px 14px}
+.figs b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif;white-space:nowrap;color:var(--accent)}
+.figs span{font-size:14px;color:#c9cacf}
+.archband{background:#f3f3ef;color:#16161a;border-bottom:1px solid #e2e2de}
+.archtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}
+.archtop h2{font:600 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4a4b52;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;border-top:2px solid #16161a}
+.legend i.d{border-top-style:dashed}
+.legend b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px}
+.arch{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.05fr);column-gap:40px;row-gap:20px;align-items:stretch}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zone{display:flex;flex-direction:column;gap:10px}
+.zh{display:flex;align-items:center;justify-content:center;gap:8px;background:#16161a;color:#fff;font:600 16px "Space Grotesk",sans-serif;padding:10px 12px;border-radius:3px}
+.zh svg{width:18px;height:18px;color:#ffe500}
+.zbody{flex:1;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sh{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#16161a;background:#ececE6;border-left:3px solid #ffe500;padding:5px 8px}
+.sh svg{width:14px;height:14px}
+.card{position:relative;z-index:3;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;background:#fbfbf8;border:1px solid #dcdcd6;border-radius:4px;padding:10px}
+.card>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#16161a;color:#ffe500}
+.card b{display:block;font:600 14.5px/1.25 "Space Grotesk",sans-serif}
+.card small{display:block;font-size:12.5px;line-height:1.45;color:#4a4b52}
+.card code{font:12px "JetBrains Mono",monospace;background:#efefe9;padding:0 3px;border-radius:2px;overflow-wrap:anywhere}
+.lake .zh{background:#ffe500;color:#16161a}
+.lake .zh svg{color:#16161a}
+.lake .zbody{background:#fffdf2;border-color:#e8d54a}
+.lakesub{font-size:12.5px;color:#4a4b52;text-align:center;margin:0}
+.lakesub code{font:12px "JetBrains Mono",monospace}
+.medal{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);column-gap:6px;align-items:start;padding-top:44px;position:relative}
+.layer{position:relative;z-index:3;text-align:center}
+.layer svg{width:64px;height:72px;display:block;margin:0 auto 6px}
+.layer b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.layer .db{display:block;font:500 12px "JetBrains Mono",monospace;color:#16161a;margin-bottom:4px}
+.layer small{display:block;font-size:12px;line-height:1.45;color:#4a4b52}
+.layer code{font:11.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.dq{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:#8a4b00;background:#fff1d6;border:1px solid #f0c27a;border-radius:10px;padding:2px 8px}
+.hop{text-align:center;font-size:11px;font-weight:600;line-height:1.25;color:#16161a;padding-top:46px}
+.hop .ar{display:block;height:2px;background:#16161a;margin:5px 0 6px;position:relative}
+.hop .ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #16161a;border-right:0}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px;font-weight:700;vertical-align:middle}
+.lane{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;color:#1b6b3a}
+.proc{border:1.5px dashed #b9b9b0;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.proch{display:flex;align-items:center;justify-content:center;gap:6px;background:#16161a;color:#fff;font-size:12.5px;font-weight:600;padding:6px 8px;border-radius:3px;text-align:center}
+.proch svg{width:14px;height:14px;color:#ffe500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{font-size:12px;line-height:1.45;color:#4a4b52}
+.steps b{display:block;font:600 13px "Space Grotesk",sans-serif;color:#16161a}
+.wf{font-size:12px;color:#16161a;text-align:center;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px;line-height:1.3;color:#4a4b52}
+.tiles svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#efefe9;color:#16161a;display:block;margin:0 auto 4px}
+.tiles b{display:block;color:#16161a;font-weight:600}
+.under{font-size:12px;color:#4a4b52;text-align:center;margin:0}
+.gov{margin-top:22px}
+.gov .zh{margin-bottom:10px}
+.govgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcard{background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px}
+.gcard h3{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Space Grotesk",sans-serif;margin:0 0 10px;color:#16161a}
+.gcard h3 svg{width:16px;height:16px}
+.hops{margin-top:26px;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:16px 18px}
+.hops h3{font:600 19px "Space Grotesk",sans-serif;margin:0 0 4px}
+.hops p{margin:0 0 10px;font-size:14px;color:#4a4b52}
+.hops table{font-size:13.5px;color:#16161a}
+.hops th{background:#f3f3ef;border-bottom:2px solid #16161a;color:#16161a}
+.hops td{border-bottom:1px solid #e6e6e0}
+.hops td:first-child{width:34px}
+.hops code{font:12px "JetBrains Mono",monospace;background:#f3f3ef;padding:0 3px;overflow-wrap:anywhere}
+@media(max-width:1080px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}.lake{grid-column:1/-1;order:3}.cons{order:4;grid-column:1/-1}.wires{display:none}.govgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.arch{grid-template-columns:minmax(0,1fr)}.medal{grid-template-columns:minmax(0,1fr);row-gap:6px;padding-top:24px}.hop{padding-top:0}.hop .ar{width:2px;height:18px;margin:4px auto}.hop .ar::after{right:-4px;top:auto;bottom:-2px;border:5px solid transparent;border-top:7px solid #16161a;border-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}.govgrid{grid-template-columns:minmax(0,1fr)}.lane{position:static;margin-bottom:6px}}
+.main .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.rail summary{font:600 15px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;list-style:none}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.rail a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.35}
+.rail a:hover,.rail a.on{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
+article{max-width:860px}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;border-top:4px solid var(--ink);padding-top:18px;margin:56px 0 18px}
+article h2:first-child{margin-top:0}
+article h3{font:600 21px/1.25 "Space Grotesk",sans-serif;margin:34px 0 10px}
+article h4{font:600 17px/1.3 "Space Grotesk",sans-serif;margin:26px 0 8px;color:var(--ink)}
+article hr{border:0;margin:0}
+article p,article li{max-width:72ch}
+article code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0 20px}
+.code pre{background:var(--code);color:var(--codeink);padding:16px 18px;margin:0;overflow-x:auto;border-radius:4px;border-left:4px solid var(--accent)}
+.code pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;background:#26262a;color:#ececee;border:1px solid #3c3c42;border-radius:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{background:var(--accent);color:#111}.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px Inter,sans-serif;text-align:left;background:var(--zone);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote.note{margin:18px 0;padding:12px 18px;background:var(--zone);border-left:4px solid var(--accent)}
+blockquote.note p{margin:6px 0}
+.answers{margin-top:16px;border:1px solid var(--rule);padding:10px 16px}
+.answers summary{font-weight:600;cursor:pointer;min-height:32px}
+article img{cursor:zoom-in;display:block;max-width:100%;height:auto;margin:14px 0 4px;border:1px solid var(--rule);border-radius:8px;background:#f4f4f4}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#ffe500}
+.hljs-string{color:#9be2a8}
+.hljs-comment{color:#8890a8;font-style:italic}
+.hljs-number,.hljs-variable,.hljs-template-variable{color:#ffc58a}
+.hljs-title,.hljs-function,.hljs-attr{color:#f3a4ff}
+footer{background:var(--black);color:#a6a7ad;font-size:14px;border-top:4px solid var(--accent)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+footer img{height:30px;width:auto;display:block}
+footer p{margin:0;max-width:62ch}
+footer b{color:#fff;font-weight:600}
+@media(max-width:900px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static;max-height:none;border:1px solid var(--rule);padding:4px 14px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.strip .wrap{grid-template-columns:minmax(0,1fr)}
+.crumbs{font-size:14px;color:#a6a7ad;margin:0 0 12px}.crumbs a{color:#d8d8dc}
+article em:only-child{display:block;font-size:13.5px;color:var(--mute);margin:0 0 18px}
+article p:has(> img){margin:0}
+article td code{overflow-wrap:normal;white-space:nowrap}
+article details{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:18px 0}
+article details summary{cursor:pointer;font-weight:600}
+pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:16px;text-align:center;overflow:auto}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="brandbar"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="../index.html">Foundation Lab</a><a href="index.html" aria-current="page">Advanced Migration Support</a></nav></div>
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="index.html">Advanced Migration Support</a> / Advanced Data Lake Migration Support</p>
+      <p class="kicker">Advanced course · Scope and safety</p>
+      <h1>Advanced Data Lake Migration Support</h1>
+      <p class="lede">An interview-focused, instructor-led extension to the foundation data lake lab.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap">
+    <nav class="rail" aria-label="Contents"><details id="toc" open><summary>Contents</summary><ol><li><a href="#how-the-labs-are-done">How the labs are done</a></li><li><a href="#what-this-course-demonstrates">What this course demonstrates</a></li><li><a href="#safety-and-cost">Safety and cost</a></li></ol></details></nav>
+    <article><p>Start with the repository's foundation tutorial and complete Bronze ingestion before using this course. The advanced flow reuses <code>bronze_db</code> and <code>silver_db</code>, the registered S3 lake locations, and the AmeriMed SQL Server/DMS data (patients, doctors, medications, encounters and prescriptions).</p>
+<h2 id="how-the-labs-are-done">How the labs are done</h2>
+<p>Every lab is done in the AWS Management Console (S3, IAM, Lake Formation, Athena, CloudTrail and EMR Studio for EMR Serverless), like the foundation course. The only optional code lab is the metadata API, run in AWS CloudShell. CLI equivalents are in the manual's appendix.</p>
+<h2 id="what-this-course-demonstrates">What this course demonstrates</h2>
+<ul>
+<li>EMR Serverless Spark jobs using a dedicated runtime role.</li>
+<li>Incremental CDC application into Silver Iceberg tables.</li>
+<li>Lake Formation resource, tag, column, row and cell-level controls.</li>
+<li>Source-to-target reconciliation and operational audit records.</li>
+<li>Metadata and authorization inspection in the consoles, plus an optional Python/Boto3 API.</li>
+<li>Spark failure diagnosis, fault injection, root-cause analysis and recovery.</li>
+<li>Consumer-role validation in Athena, using the console's Switch role.</li>
+</ul>
+<p>Open <code>index.html</code> for the course page. The detailed lab manual is in <code>Advanced_Migration_Support_Tutorial.md</code>.</p>
+<p>The runnable AmeriMed healthcare implementation is in <code>domains/healthcare-amerimed/</code>.</p>
+<h2 id="safety-and-cost">Safety and cost</h2>
+<p>Use a sandbox AWS account. EMR Serverless, DMS, Glue, EC2 and CloudWatch can incur charges. The cleanup lab is mandatory.</p></article>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><p><b>Learn. Build. Lead the future.</b><br>Tinitiate AI Academy · Data Engineering Track. Run the labs in a sandbox AWS account and finish with the cleanup lab to stop charges.</p><p>© 2026 Tinitiate AI</p></div></footer>
+
+<script>document.querySelectorAll('article img').forEach(i=>{i.title='Open full size';i.addEventListener('click',()=>window.open(i.src,'_blank'))});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  try { hljs.highlightAll(); } catch (e) {}
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+  const toc = document.getElementById('toc');
+  if (toc) {
+    const narrow = matchMedia('(max-width:900px)');
+    const setToc = () => { toc.open = !narrow.matches; };
+    setToc(); narrow.addEventListener('change', setToc);
+    const links = [...document.querySelectorAll('.rail a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(a => a.classList.remove('on'));
+          const a = byId.get(en.target.id); if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('article h2[id]').forEach(h => spy.observe(h));
+  }
+}
+</script>
+
+</body>
+</html>

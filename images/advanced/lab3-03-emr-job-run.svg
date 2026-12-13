@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon EMR Studio</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">EMR Studio  &gt;  Applications  &gt;  tini-dl-migration  &gt;  bronze-to-silver-001</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Serverless</text>
+<rect x="8" y="123" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="140" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Applications</text>
+<text x="20" y="170" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Studio</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workspaces</text>
+<text x="28" y="230" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Clusters</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">bronze-to-silver-001</text>
+<rect x="470" y="108" width="100" height="28" rx="14" fill="#f2fbf3" stroke="#037f0c" />
+<text x="520" y="127" fill="#037f0c" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">✓ Success</text>
+<rect x="610" y="106" width="112" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="666.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">View logs ▾</text>
+<rect x="732" y="106" width="88" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="776.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Spark UI</text>
+<rect x="830" y="106" width="128" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="894.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Clone job run</text>
+<circle cx="665" cy="92" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="665" y="97" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="170" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Job run ID</text>
+<text x="250" y="192" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">00fkq3…9b01</text>
+<text x="455" y="170" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Runtime role</text>
+<text x="455" y="192" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">tini-dl-emr-runtime-role</text>
+<text x="660" y="170" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Run time</text>
+<text x="660" y="192" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">4 min 12 s</text>
+<text x="865" y="170" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Total vCPU hours</text>
+<text x="865" y="192" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">0.31</text>
+<text x="250" y="235" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Driver  ›  stdout</text>
+<circle cx="400" cy="230" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="400" y="235" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="250" y="250" width="810" height="154" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="264" y="276" fill="#e6edf3" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">{&quot;run_id&quot;: &quot;manual-001&quot;, &quot;source&quot;: &quot;bronze_db.patients&quot;, ... &quot;inserts_or_updates&quot;: 5, &quot;deletes&quot;: 0, &quot;rejected&quot;: 0}</text>
+<text x="264" y="302" fill="#e6edf3" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">{&quot;run_id&quot;: &quot;manual-001&quot;, &quot;source&quot;: &quot;bronze_db.doctors&quot;, ... &quot;inserts_or_updates&quot;: 6, &quot;deletes&quot;: 0, &quot;rejected&quot;: 0}</text>
+<text x="264" y="328" fill="#e6edf3" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">{&quot;run_id&quot;: &quot;manual-001&quot;, &quot;source&quot;: &quot;bronze_db.medications&quot;, ... &quot;inserts_or_updates&quot;: 5, &quot;deletes&quot;: 1, &quot;rejected&quot;: 0}</text>
+<text x="264" y="354" fill="#e6edf3" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">{&quot;run_id&quot;: &quot;manual-001&quot;, &quot;source&quot;: &quot;bronze_db.encounters&quot;, ... &quot;inserts_or_updates&quot;: 13, &quot;deletes&quot;: 0, &quot;rejected&quot;: 0}</text>
+<text x="264" y="380" fill="#e6edf3" font-size="11" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">{&quot;run_id&quot;: &quot;manual-001&quot;, &quot;source&quot;: &quot;bronze_db.prescriptions&quot;, ... &quot;inserts_or_updates&quot;: 5, &quot;deletes&quot;: 1, &quot;rejected&quot;: 0}</text>
+<text x="250" y="435" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">One line per table, in manifest order. Counts are after keeping the newest event per key.</text>
+<text x="250" y="459" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">deletes = keys whose newest event is a delete (medication 5, prescription 5).</text>
+<text x="250" y="495" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Failed run? View logs → Driver → stderr has the exception; State details has the reason.</text>
+</svg>

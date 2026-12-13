@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  dl-amerimed-bronze-to-silver  &gt;  Job details  &gt;  Advanced properties</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawlers</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Job parameters</text>
+<text x="250" y="152" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Keys start with two dashes. Choose Add new parameter for each row.</text>
+<text x="250" y="185" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Key</text>
+<text x="530" y="185" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Value - optional</text>
+<rect x="250" y="195" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="217" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--LAKE_BUCKET</text>
+<rect x="530" y="195" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="217" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-123456789012</text>
+<rect x="985" y="196" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="217" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="250" y="241" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="263" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--BRONZE_DB</text>
+<rect x="530" y="241" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="263" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">bronze_db</text>
+<rect x="985" y="242" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="263" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="250" y="287" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="309" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--SILVER_DB</text>
+<rect x="530" y="287" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="309" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">silver_healthcare_db</text>
+<rect x="985" y="288" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="309" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="250" y="333" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="355" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--datalake-formats</text>
+<rect x="530" y="333" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="355" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">iceberg</text>
+<rect x="985" y="334" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="355" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="250" y="379" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="401" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--enable-glue-datacatalog</text>
+<rect x="530" y="379" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="401" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">true</text>
+<rect x="985" y="380" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="401" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<rect x="250" y="425" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf</text>
+<rect x="530" y="425" width="440" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="542" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">spark.sql.extensions=org.apache.iceberg.spark…</text>
+<rect x="985" y="426" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1025.0" y="447" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Remove</text>
+<circle cx="300" cy="180" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="300" y="185" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="480" cy="442" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="480" y="447" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="250" y="480" width="170" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="335.0" y="501" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Add new parameter</text>
+<text x="250" y="545" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">--conf is one line: the whole text from the page, with &lt;LAKE_BUCKET&gt; replaced.</text>
+<text x="250" y="569" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Then choose Save at the top of the job.</text>
+</svg>

@@ -27,14 +27,18 @@ This migration job uses full-table access because it performs Iceberg DDL and DM
 
 ## Create the Silver database (Lake Formation console)
 
-1. In **Lake Formation → Data Catalog → Databases** choose **Create database**. **Name:** `silver_healthcare_db`, **Location:** `s3://<LAKE_BUCKET>/silver/healthcare-amerimed/`, description *AmeriMed governed Silver Iceberg tables*. Untick **Use only IAM access control for new tables in this database** and choose **Create database**.
+1. In **Lake Formation → Data Catalog → Databases** choose **Create database**. **Name:** `silver_healthcare_db` ①, **Location:** `s3://<LAKE_BUCKET>/silver/healthcare-amerimed/` ②, description *AmeriMed governed Silver Iceberg tables*. Untick **Use only IAM access control for new tables in this database** ③ and choose **Create database** ④.
+
+   ![Lake Formation Create database: name silver_healthcare_db, the Silver location, and the IAM-only checkbox left unticked](../../../images/advanced/amerimed-01-lf-create-database.svg)
+   *Figure 1: Lake Formation → Databases → Create database. Illustration.*
+
 2. **Permissions → Data lake permissions → Grant**: principal `tini-dl-glue-role`, database `silver_healthcare_db`, **Database permissions: Super**. Grant again with **All tables** and **Table permissions: Super**, the same pattern as foundation Lab 2.4.
 
 ## Upload and create the job (S3 and Glue consoles)
 
 1. Download [bronze_to_silver_iceberg.py](bronze_to_silver_iceberg.py).
 2. In the **Glue** console choose **ETL jobs → Script editor**, keep **Spark**, choose **Upload script**, pick the file and choose **Create script**.
-3. On the **Job details** tab set:
+3. On the **Job details** tab ① set the fields below (② the IAM role, ③ the job bookmark):
 
 | Field | Value |
 |---|---|
@@ -44,7 +48,10 @@ This migration job uses full-table access because it performs Iceberg DDL and DM
 | Worker type / number | G 1X / 2 |
 | Job bookmark | Disable |
 
-Under **Advanced properties → Job parameters**, add:
+![Glue job dl-amerimed-bronze-to-silver, Job details tab: IAM role tini-dl-glue-role, Glue 5.0, G 1X with 2 workers, job bookmark Disable, and the Save and Run buttons](../../../images/advanced/amerimed-02-glue-job-details.svg)
+*Figure 2: Glue → ETL jobs → the job's Job details tab. Illustration.*
+
+Under **Advanced properties → Job parameters**, add one row per key ①. `--conf` ② takes the text below:
 
 | Key | Value |
 |---|---|
@@ -59,7 +66,10 @@ Under **Advanced properties → Job parameters**, add:
 spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.glue_catalog.warehouse=s3://<LAKE_BUCKET>/silver/healthcare-amerimed/ --conf spark.sql.catalog.glue_catalog.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog --conf spark.sql.catalog.glue_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO
 ```
 
-<ol start="4"><li>Choose <strong>Save</strong>, then <strong>Run</strong>. Watch the <strong>Runs</strong> tab until the run is <em>Succeeded</em>.</li></ol>
+![Glue Advanced properties, Job parameters: the six keys --LAKE_BUCKET, --BRONZE_DB, --SILVER_DB, --datalake-formats, --enable-glue-datacatalog and --conf with their values](../../../images/advanced/amerimed-03-glue-job-parameters.svg)
+*Figure 3: the job parameters under Advanced properties. Illustration.*
+
+<ol start="4"><li>Choose <strong>Save</strong> ④, then <strong>Run</strong> ⑤. Watch the <strong>Runs</strong> tab until the run is <em>Succeeded</em>.</li></ol>
 
 <details>
 <summary>Optional: the same with the AWS CLI (CloudShell)</summary>
@@ -119,6 +129,9 @@ ORDER BY committed_at DESC;
 ```
 
 For the foundation sample data, expected counts are patients 5, doctors 5, medications 5, encounters 12 and prescriptions 5. Known encounter charges total 1700.
+
+![Athena query editor: the row-count query on silver_healthcare_db and its result, patients 5, doctors 5, medications 5, encounters 12, prescriptions 5](../../../images/advanced/amerimed-04-athena-silver-counts.svg)
+*Figure 4: the Silver row counts in the Athena query editor. Illustration.*
 
 ## Demonstrate CDC
 

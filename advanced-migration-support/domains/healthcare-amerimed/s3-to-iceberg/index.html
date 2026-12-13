@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AmeriMed: from S3 files to Apache Iceberg tables | Tinitiate AI</title>
+<!-- Generated from README.md by scripts/render_advanced_pages.py: edit the Markdown, then rerun. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an instructor-led lab manual students follow step by step
+   IDEA a Tinitiate AI lab manual: black brand header with the logo, exact panels, dense reference tables
+   PICTURE the full pipeline diagram, On-Prem to Gold with Lake Formation governing, large under the title
+   COLOUR Tinitiate brand: black #0b0b0c bands, signal yellow #ffe500 accent, white ground, warm grey zones; bronze/silver/gold only in the diagram
+   TYPE Space Grotesk 600 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: black brand strip with title and figures, diagram full width beneath, then sticky contents rail beside the manual; phone: title, diagram, collapsible contents, manual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111113,#ececee);--mute:light-dark(#55565c,#a6a7ad);--rule:light-dark(#e2e2de,#2a2a2e);--zone:light-dark(#f6f6f2,#18181b);--black:#0b0b0c;--accent:#ffe500;--link:light-dark(#111113,#ffe500);--code:#141416;--codeink:#ececee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--link);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--black);color:#fff;border-bottom:4px solid var(--accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:#c9cacf}
+.brandbar{max-width:1240px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brandbar img{height:34px;width:auto;display:block}
+.brandbar span{font-size:14px;color:#a6a7ad;letter-spacing:.01em}
+.course-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.course-tabs a{color:#d8d8dc;text-decoration:none;border:1px solid #45454b;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.course-tabs a:hover{border-color:var(--accent);color:var(--accent)}
+.course-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#111}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs div{background:var(--black);padding:12px 14px}
+.figs b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif;white-space:nowrap;color:var(--accent)}
+.figs span{font-size:14px;color:#c9cacf}
+.archband{background:#f3f3ef;color:#16161a;border-bottom:1px solid #e2e2de}
+.archtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}
+.archtop h2{font:600 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4a4b52;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;border-top:2px solid #16161a}
+.legend i.d{border-top-style:dashed}
+.legend b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px}
+.arch{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.05fr);column-gap:40px;row-gap:20px;align-items:stretch}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zone{display:flex;flex-direction:column;gap:10px}
+.zh{display:flex;align-items:center;justify-content:center;gap:8px;background:#16161a;color:#fff;font:600 16px "Space Grotesk",sans-serif;padding:10px 12px;border-radius:3px}
+.zh svg{width:18px;height:18px;color:#ffe500}
+.zbody{flex:1;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sh{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#16161a;background:#ececE6;border-left:3px solid #ffe500;padding:5px 8px}
+.sh svg{width:14px;height:14px}
+.card{position:relative;z-index:3;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;background:#fbfbf8;border:1px solid #dcdcd6;border-radius:4px;padding:10px}
+.card>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#16161a;color:#ffe500}
+.card b{display:block;font:600 14.5px/1.25 "Space Grotesk",sans-serif}
+.card small{display:block;font-size:12.5px;line-height:1.45;color:#4a4b52}
+.card code{font:12px "JetBrains Mono",monospace;background:#efefe9;padding:0 3px;border-radius:2px;overflow-wrap:anywhere}
+.lake .zh{background:#ffe500;color:#16161a}
+.lake .zh svg{color:#16161a}
+.lake .zbody{background:#fffdf2;border-color:#e8d54a}
+.lakesub{font-size:12.5px;color:#4a4b52;text-align:center;margin:0}
+.lakesub code{font:12px "JetBrains Mono",monospace}
+.medal{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);column-gap:6px;align-items:start;padding-top:44px;position:relative}
+.layer{position:relative;z-index:3;text-align:center}
+.layer svg{width:64px;height:72px;display:block;margin:0 auto 6px}
+.layer b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.layer .db{display:block;font:500 12px "JetBrains Mono",monospace;color:#16161a;margin-bottom:4px}
+.layer small{display:block;font-size:12px;line-height:1.45;color:#4a4b52}
+.layer code{font:11.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.dq{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:#8a4b00;background:#fff1d6;border:1px solid #f0c27a;border-radius:10px;padding:2px 8px}
+.hop{text-align:center;font-size:11px;font-weight:600;line-height:1.25;color:#16161a;padding-top:46px}
+.hop .ar{display:block;height:2px;background:#16161a;margin:5px 0 6px;position:relative}
+.hop .ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #16161a;border-right:0}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px;font-weight:700;vertical-align:middle}
+.lane{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;color:#1b6b3a}
+.proc{border:1.5px dashed #b9b9b0;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.proch{display:flex;align-items:center;justify-content:center;gap:6px;background:#16161a;color:#fff;font-size:12.5px;font-weight:600;padding:6px 8px;border-radius:3px;text-align:center}
+.proch svg{width:14px;height:14px;color:#ffe500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{font-size:12px;line-height:1.45;color:#4a4b52}
+.steps b{display:block;font:600 13px "Space Grotesk",sans-serif;color:#16161a}
+.wf{font-size:12px;color:#16161a;text-align:center;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px;line-height:1.3;color:#4a4b52}
+.tiles svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#efefe9;color:#16161a;display:block;margin:0 auto 4px}
+.tiles b{display:block;color:#16161a;font-weight:600}
+.under{font-size:12px;color:#4a4b52;text-align:center;margin:0}
+.gov{margin-top:22px}
+.gov .zh{margin-bottom:10px}
+.govgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcard{background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px}
+.gcard h3{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Space Grotesk",sans-serif;margin:0 0 10px;color:#16161a}
+.gcard h3 svg{width:16px;height:16px}
+.hops{margin-top:26px;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:16px 18px}
+.hops h3{font:600 19px "Space Grotesk",sans-serif;margin:0 0 4px}
+.hops p{margin:0 0 10px;font-size:14px;color:#4a4b52}
+.hops table{font-size:13.5px;color:#16161a}
+.hops th{background:#f3f3ef;border-bottom:2px solid #16161a;color:#16161a}
+.hops td{border-bottom:1px solid #e6e6e0}
+.hops td:first-child{width:34px}
+.hops code{font:12px "JetBrains Mono",monospace;background:#f3f3ef;padding:0 3px;overflow-wrap:anywhere}
+@media(max-width:1080px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}.lake{grid-column:1/-1;order:3}.cons{order:4;grid-column:1/-1}.wires{display:none}.govgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.arch{grid-template-columns:minmax(0,1fr)}.medal{grid-template-columns:minmax(0,1fr);row-gap:6px;padding-top:24px}.hop{padding-top:0}.hop .ar{width:2px;height:18px;margin:4px auto}.hop .ar::after{right:-4px;top:auto;bottom:-2px;border:5px solid transparent;border-top:7px solid #16161a;border-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}.govgrid{grid-template-columns:minmax(0,1fr)}.lane{position:static;margin-bottom:6px}}
+.main .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.rail summary{font:600 15px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;list-style:none}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.rail a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.35}
+.rail a:hover,.rail a.on{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
+article{max-width:860px}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;border-top:4px solid var(--ink);padding-top:18px;margin:56px 0 18px}
+article h2:first-child{margin-top:0}
+article h3{font:600 21px/1.25 "Space Grotesk",sans-serif;margin:34px 0 10px}
+article h4{font:600 17px/1.3 "Space Grotesk",sans-serif;margin:26px 0 8px;color:var(--ink)}
+article hr{border:0;margin:0}
+article p,article li{max-width:72ch}
+article code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0 20px}
+.code pre{background:var(--code);color:var(--codeink);padding:16px 18px;margin:0;overflow-x:auto;border-radius:4px;border-left:4px solid var(--accent)}
+.code pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;background:#26262a;color:#ececee;border:1px solid #3c3c42;border-radius:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{background:var(--accent);color:#111}.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px Inter,sans-serif;text-align:left;background:var(--zone);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote.note{margin:18px 0;padding:12px 18px;background:var(--zone);border-left:4px solid var(--accent)}
+blockquote.note p{margin:6px 0}
+.answers{margin-top:16px;border:1px solid var(--rule);padding:10px 16px}
+.answers summary{font-weight:600;cursor:pointer;min-height:32px}
+article img{cursor:zoom-in;display:block;max-width:100%;height:auto;margin:14px 0 4px;border:1px solid var(--rule);border-radius:8px;background:#f4f4f4}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#ffe500}
+.hljs-string{color:#9be2a8}
+.hljs-comment{color:#8890a8;font-style:italic}
+.hljs-number,.hljs-variable,.hljs-template-variable{color:#ffc58a}
+.hljs-title,.hljs-function,.hljs-attr{color:#f3a4ff}
+footer{background:var(--black);color:#a6a7ad;font-size:14px;border-top:4px solid var(--accent)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+footer img{height:30px;width:auto;display:block}
+footer p{margin:0;max-width:62ch}
+footer b{color:#fff;font-weight:600}
+@media(max-width:900px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static;max-height:none;border:1px solid var(--rule);padding:4px 14px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.strip .wrap{grid-template-columns:minmax(0,1fr)}
+.crumbs{font-size:14px;color:#a6a7ad;margin:0 0 12px}.crumbs a{color:#d8d8dc}
+article em:only-child{display:block;font-size:13.5px;color:var(--mute);margin:0 0 18px}
+article p:has(> img){margin:0}
+article td code{overflow-wrap:normal;white-space:nowrap}
+article details{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:18px 0}
+article details summary{cursor:pointer;font-weight:600}
+pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:16px;text-align:center;overflow:auto}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="brandbar"><img src="../../../../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="../../../../index.html">Foundation Lab</a><a href="../../../index.html" aria-current="page">Advanced Migration Support</a></nav></div>
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="../../../index.html">Advanced Migration Support</a> / AmeriMed: from S3 files to Apache Iceberg tables</p>
+      <p class="kicker">Advanced course · AmeriMed domain</p>
+      <h1>AmeriMed: from S3 files to Apache Iceberg tables</h1>
+      <p class="lede">This lab follows the five AmeriMed tables of the foundation tutorial from raw CSV files in S3 to typed Silver <strong>Apache Iceberg</strong> tables. Every step uses explicit SQL DDL/DML in Athena, so you can see what each layer is and when data is copied. Everything is done in the <strong>S3</strong> and <strong>Athena</strong> consoles. The foundation tutorial's <em>Bonus lab</em> is the same walk-through with every statement printed on the page.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap">
+    <nav class="rail" aria-label="Contents"><details id="toc" open><summary>Contents</summary><ol><li><a href="#the-five-tables">The five tables</a></li><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#step-0-upload-the-raw-files-to-s3">Step 0: upload the raw files to S3</a></li><li><a href="#steps-1-4-files-to-iceberg">Steps 1–4: files to Iceberg</a></li><li><a href="#step-5-change-data-cdc-with-merge">Step 5: change data (CDC) with MERGE</a></li><li><a href="#step-6-look-inside-iceberg">Step 6: look inside Iceberg</a></li><li><a href="#the-same-ddl-in-spark-glue-emr">The same DDL in Spark (Glue / EMR)</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#cleanup">Cleanup</a></li><li><a href="#optional-run-it-from-cloudshell">Optional: run it from CloudShell</a></li></ol></details></nav>
+    <article><div class="scroll"><table>
+<thead>
+<tr>
+  <th>Step</th>
+  <th>What happens</th>
+  <th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>Upload the raw CSV files to <code>landing/</code> in S3</td>
+  <td><code>data/landing/*.csv</code></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>DDL: Athena <strong>external tables</strong> over the CSV (schema only, no copy)</td>
+  <td><code>sql/01_landing_external_tables.sql</code></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>DDL: empty, typed <strong>Iceberg</strong> tables in <code>silver/</code></td>
+  <td><code>sql/02_silver_iceberg_ddl.sql</code></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Load: cast, clean and validate the rows, then <code>INSERT</code> them into Iceberg</td>
+  <td><code>sql/03_load_landing_to_iceberg.sql</code></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Verify counts, business totals, keys and foreign keys</td>
+  <td><code>sql/04_verify.sql</code></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>CDC: new change files in S3, then <code>MERGE INTO</code> Iceberg</td>
+  <td><code>sql/05_cdc_merge.sql</code></td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Inspect Iceberg snapshots, files, partitions and time travel</td>
+  <td><code>sql/06_iceberg_metadata_time_travel.sql</code></td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>Optional: <code>OPTIMIZE</code> and <code>VACUUM</code></td>
+  <td><code>sql/07_maintenance.sql</code></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>Cleanup</td>
+  <td><code>sql/99_cleanup.sql</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart LR
+    SQL[(SQL Server&lt;br/&gt;AmeriMed)] --&gt;|export / DMS| CSV[&quot;S3 landing/&lt;br/&gt;healthcare-amerimed/&amp;lt;table&amp;gt;/*.csv&quot;]
+    CSV --&gt; EXT[&quot;landing_healthcare_db.&amp;lt;table&amp;gt;&lt;br/&gt;EXTERNAL table, all STRING&quot;]
+    EXT --&gt;|&quot;INSERT ... SELECT&lt;br/&gt;cast · trim · rules&quot;| ICE[&quot;silver_healthcare_db.&amp;lt;table&amp;gt;&lt;br/&gt;ICEBERG table, typed&quot;]
+    CDC[&quot;S3 landing/.../cdc/&amp;lt;table&amp;gt;/*.csv&lt;br/&gt;Op = I / U / D&quot;] --&gt; EXTC[&quot;&amp;lt;table&amp;gt;_cdc&lt;br/&gt;EXTERNAL table&quot;]
+    EXTC --&gt;|MERGE INTO| ICE
+    ICE --&gt; S3I[&quot;S3 silver/healthcare-amerimed/&amp;lt;table&amp;gt;/&lt;br/&gt;data/*.parquet + metadata/*&quot;]
+</pre>
+<h2 id="the-five-tables">The five tables</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Source table (SQL Server)</th>
+  <th>Raw file in S3</th>
+  <th>Iceberg table</th>
+  <th>Key</th>
+  <th>Cleaning on the way in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>Patients</code></td>
+  <td><code>landing/healthcare-amerimed/patients/patients.csv</code></td>
+  <td><code>silver_healthcare_db.patients</code></td>
+  <td><code>patient_id</code></td>
+  <td>trim, upper <code>patient_number</code></td>
+</tr>
+<tr>
+  <td><code>Doctors</code></td>
+  <td><code>.../doctors/doctors.csv</code></td>
+  <td><code>silver_healthcare_db.doctors</code></td>
+  <td><code>doctor_id</code></td>
+  <td>trim, upper <code>license_number</code></td>
+</tr>
+<tr>
+  <td><code>Medications</code></td>
+  <td><code>.../medications/medications.csv</code></td>
+  <td><code>silver_healthcare_db.medications</code></td>
+  <td><code>medication_id</code></td>
+  <td>upper code, <code>decimal(12,2)</code> cost, cost ≥ 0</td>
+</tr>
+<tr>
+  <td><code>Encounters</code></td>
+  <td><code>.../encounters/encounters.csv</code></td>
+  <td><code>silver_healthcare_db.encounters</code> (partitioned by <code>encounter_month</code>)</td>
+  <td><code>encounter_id</code></td>
+  <td>trim references, <code>yyyyMMdd</code> text to <code>date</code>, offset text to UTC <code>timestamp</code>, the source CHECK rules</td>
+</tr>
+<tr>
+  <td><code>Prescriptions</code></td>
+  <td><code>.../prescriptions/prescriptions.csv</code></td>
+  <td><code>silver_healthcare_db.prescriptions</code></td>
+  <td><code>prescription_id</code></td>
+  <td>upper reference, quantity &gt; 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The CSV files hold the domain page's sample rows exactly, including the messy
+encounter references (<code>'  Alpha-One  '</code>, <code>'Gamma-Three '</code>, <code>' Delta-Four'</code>).
+Empty fields are <code>NULL</code>.</p>
+<h3 id="type-mapping">Type mapping</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>SQL Server</th>
+  <th>Raw CSV / external table</th>
+  <th>Iceberg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>int</code></td>
+  <td><code>string</code></td>
+  <td><code>int</code></td>
+</tr>
+<tr>
+  <td><code>nvarchar(n)</code>, <code>varchar(n)</code></td>
+  <td><code>string</code></td>
+  <td><code>string</code></td>
+</tr>
+<tr>
+  <td><code>decimal(12,2)</code></td>
+  <td><code>string</code></td>
+  <td><code>decimal(12,2)</code></td>
+</tr>
+<tr>
+  <td><code>date</code></td>
+  <td><code>string</code> (<code>20240101</code>)</td>
+  <td><code>date</code></td>
+</tr>
+<tr>
+  <td><code>datetime2(3)</code></td>
+  <td><code>string</code> (<code>2024-01-01T12:30:45.123</code>)</td>
+  <td><code>timestamp</code></td>
+</tr>
+<tr>
+  <td><code>datetimeoffset(3)</code></td>
+  <td><code>string</code> (<code>...+00:00</code>)</td>
+  <td><code>timestamp</code> (UTC)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Iceberg does <strong>not</strong> enforce <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code> or <code>CHECK</code>.
+In this lab the source constraints become <code>WHERE</code> filters in the load, the <code>ON</code>
+key of <code>MERGE</code>, and the duplicate and orphan checks in <code>04_verify.sql</code>.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>The foundation lab is complete: the buckets <code>&lt;LAKE_BUCKET&gt;</code> and
+<code>&lt;ATHENA_BUCKET&gt;</code> exist (foundation Lab 1.1) and <code>silver/</code> is registered with
+Lake Formation.</li>
+<li>You work as the Lake Formation administrator, with data location access on
+<code>s3://&lt;LAKE_BUCKET&gt;/silver</code> (Athena creates the Iceberg tables there). In
+<strong>Lake Formation → Permissions → Data locations → Grant</strong>, choose yourself,
+enter <code>s3://&lt;LAKE_BUCKET&gt;/silver</code> and choose <strong>Grant</strong>.</li>
+<li>Athena engine version 3 (the default). <code>MERGE</code>, <code>OPTIMIZE</code> and <code>VACUUM</code> on
+Iceberg require it.</li>
+<li>Use <strong>either</strong> this lab <strong>or</strong> the Glue job (<code>../bronze_to_silver_iceberg.py</code>)
+to build <code>silver_healthcare_db</code>. Both write the same table names. Run
+<code>99_cleanup.sql</code> before you switch.</li>
+</ul>
+<h2 id="step-0-upload-the-raw-files-to-s3">Step 0: upload the raw files to S3</h2>
+<ol>
+<li>Download the five files: <a download href="data/landing/patients.csv"><code>patients.csv</code></a>, <a download href="data/landing/doctors.csv"><code>doctors.csv</code></a>, <a download href="data/landing/medications.csv"><code>medications.csv</code></a>, <a download href="data/landing/encounters.csv"><code>encounters.csv</code></a>, <a download href="data/landing/prescriptions.csv"><code>prescriptions.csv</code></a>.</li>
+<li>In the <strong>S3</strong> console open <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code>. Choose <strong>Create
+folder</strong> <code>healthcare-amerimed</code>, open it, and inside it create one folder per
+table: <code>patients</code>, <code>doctors</code>, <code>medications</code>, <code>encounters</code>, <code>prescriptions</code>.</li>
+<li>Open each table folder, choose <strong>Upload → Add files</strong>, pick that table's CSV
+and choose <strong>Upload</strong>. For example <code>encounters.csv</code> goes to
+<code>landing/healthcare-amerimed/encounters/</code>.</li>
+</ol>
+<p><img src="../../../../images/advanced/s3iceberg-01-s3-landing-folders.svg" alt="S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions" loading="lazy">
+<em>Figure 1: S3 → <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code> → <code>healthcare-amerimed/</code>, one folder per table. Illustration.</em></p>
+<p>Each table gets its own <strong>folder</strong>, because an Athena table's <code>LOCATION</code> is a
+folder and every file in it belongs to the table.</p>
+<h2 id="steps-1-4-files-to-iceberg">Steps 1–4: files to Iceberg</h2>
+<p>Download the SQL files and open them in order: <a download href="sql/01_landing_external_tables.sql"><code>01_landing_external_tables.sql</code></a>, <a download href="sql/02_silver_iceberg_ddl.sql"><code>02_silver_iceberg_ddl.sql</code></a>, <a download href="sql/03_load_landing_to_iceberg.sql"><code>03_load_landing_to_iceberg.sql</code></a>, <a download href="sql/04_verify.sql"><code>04_verify.sql</code></a>. Run each in the <strong>Athena query editor</strong>, as the administrator in the
+workgroup <strong>primary</strong>:</p>
+<ol>
+<li>Paste the file into a new query tab.</li>
+<li>Replace every <code>${LAKE_BUCKET}</code> with your lake bucket name. The editor's
+find-and-replace (Ctrl+H) does it in one go.</li>
+<li>Run one statement at a time: highlight it and choose <strong>Run</strong>.</li>
+</ol>
+<p><img src="../../../../images/advanced/s3iceberg-02-athena-replace-run.svg" alt="Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button" loading="lazy">
+<em>Figure 2: replace the bucket placeholder, highlight one statement, choose Run. Illustration.</em></p>
+<p>What to point out:</p>
+<ul>
+<li><p><strong>After step 1</strong> the reference column still shows <code>[  Alpha-One  ]</code>. The
+external table is just a lens over the CSV; nothing was copied.</p>
+</li>
+<li><p><strong>After step 2</strong> the Iceberg folder holds only metadata. In the <strong>S3</strong>
+console open <code>&lt;LAKE_BUCKET&gt;</code> → <code>silver/healthcare-amerimed/encounters/</code>:
+there is only <code>metadata/00000-&lt;uuid&gt;.metadata.json</code> (the schema and
+partition spec, no snapshots).</p>
+</li>
+<li><p><strong>After step 3</strong> the same folder shows Parquet data files, one folder per
+<code>encounter_month</code>, plus a new metadata file, a manifest list
+(<code>snap-*.avro</code>) and manifests (<code>*-m0.avro</code>):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">silver/healthcare-amerimed/encounters/
+  data/.../encounter_month=2024-01/....parquet
+  data/.../encounter_month=2024-02/....parquet
+  ...
+  metadata/00000-....metadata.json   (step 2: CREATE TABLE)
+  metadata/00001-....metadata.json   (step 3: INSERT = snapshot 1)
+  metadata/snap-....avro
+  metadata/....-m0.avro
+</code></pre></div>
+<p>Athena may add a hash folder under <code>data/</code>. Do not delete or edit files here
+by hand: always change an Iceberg table with SQL.</p>
+</li>
+</ul>
+<h3 id="expected-results-after-step-4">Expected results after step 4</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Check</th>
+  <th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Row counts (landing = silver)</td>
+  <td>patients 5, doctors 5, medications 5, encounters 12, prescriptions 5</td>
+</tr>
+<tr>
+  <td>Known encounter charges</td>
+  <td>1700 (encounter 4 has an unknown charge)</td>
+</tr>
+<tr>
+  <td>Encounters without prescriptions</td>
+  <td>8 (ids 4, 5, 7, 8, 9, 10, 11, 12)</td>
+</tr>
+<tr>
+  <td>Duplicate keys / orphan foreign keys</td>
+  <td>none / all 0</td>
+</tr>
+<tr>
+  <td><code>encounters$partitions</code> (step 6)</td>
+  <td>6 months: 2024-01, 02, 03, 11, 12 and 2025-01</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-5-change-data-cdc-with-merge">Step 5: change data (CDC) with MERGE</h2>
+<p>Upload the change files, which follow the DMS layout (<code>Op</code>, change timestamp,
+full row). They hold <strong>the same changes that Lab 10.1 of the foundation
+tutorial makes in SQL Server</strong>, one file per table:</p>
+<ol>
+<li>Download the five change files: <a download href="data/cdc/patients_cdc_20250115.csv"><code>patients</code></a>, <a download href="data/cdc/doctors_cdc_20250115.csv"><code>doctors</code></a>, <a download href="data/cdc/medications_cdc_20250115.csv"><code>medications</code></a>, <a download href="data/cdc/encounters_cdc_20250115.csv"><code>encounters</code></a>, <a download href="data/cdc/prescriptions_cdc_20250115.csv"><code>prescriptions</code></a> (each named <code>&lt;table&gt;_cdc_20250115.csv</code>).</li>
+<li>In the <strong>S3</strong> console open <code>landing/healthcare-amerimed/</code>, create the folder
+<code>cdc</code>, and inside it one folder per table (<code>patients</code>, <code>doctors</code>, …).</li>
+<li>Upload each change file into its table's folder, for example
+<code>landing/healthcare-amerimed/cdc/encounters/encounters_cdc_20250115.csv</code>.</li>
+<li>In Athena, run <a download href="sql/05_cdc_merge.sql"><code>sql/05_cdc_merge.sql</code></a> the same way as steps 1–4, then run
+<code>sql/04_verify.sql</code> again.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Change in the file</th>
+  <th>Result in Iceberg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>U</code> patient 3 (<code>South</code>)</td>
+  <td>Region South</td>
+</tr>
+<tr>
+  <td><code>I</code> doctor 6 (Pediatrics), <code>U</code> doctor 3 (Family Medicine)</td>
+  <td>Doctor 6 exists; doctor 3 is Family Medicine</td>
+</tr>
+<tr>
+  <td><code>I</code> medication 6 (30.00), <code>U</code> medication 2 (12.50), <code>D</code> medication 5</td>
+  <td>MED-6 added; MED-2 at 12.50; MED-5 gone</td>
+</tr>
+<tr>
+  <td><code>U</code> encounter 4 at 08:00 (Pending, 160) and at 09:00 (<code>closed</code>, 175)</td>
+  <td>Only the latest change applies: <strong>Closed</strong>, <strong>175</strong></td>
+</tr>
+<tr>
+  <td><code>I</code> encounter 13 for patient 5 and doctor 6 (<code>'  Mu-Thirteen'</code>, type <code>b</code>)</td>
+  <td>New row: <code>Mu-Thirteen</code>, type <code>B</code></td>
+</tr>
+<tr>
+  <td><code>D</code> prescription 5 (<code>RX-5</code>)</td>
+  <td>Row deleted</td>
+</tr>
+<tr>
+  <td><code>I</code> prescription 6 (<code>rx-6</code>) for encounter 13 and medication 6</td>
+  <td>New row: <code>RX-6</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>After step 5: patients 5, doctors <strong>6</strong>, medications 5 (one added, one
+deleted), encounters <strong>13</strong>, prescriptions 5, known charges <strong>1965</strong>,
+encounters without prescriptions <strong>9</strong> (ids 4 to 12) and no orphan foreign
+keys.</p>
+<p>The <code>MERGE</code> source query keeps only the newest change per key
+(<code>row_number() ... = 1</code>). Without that, two changes to encounter 4 would match
+the same target row and <code>MERGE</code> would fail. The master tables are merged
+first, then encounters, then prescriptions, so every new row's parent already
+exists.</p>
+<h2 id="step-6-look-inside-iceberg">Step 6: look inside Iceberg</h2>
+<p>Run <a download href="sql/06_iceberg_metadata_time_travel.sql"><code>sql/06_iceberg_metadata_time_travel.sql</code></a> in Athena.</p>
+<ul>
+<li><p><code>encounters$snapshots</code> shows one snapshot per commit: <code>append</code> for the step 3
+INSERT and <code>overwrite</code> for the MERGE.</p>
+</li>
+<li><p><code>encounters$files</code> shows <code>content = 1</code> position-delete files after the MERGE.
+This is merge-on-read: Iceberg v2 records which rows were removed instead of
+rewriting the data files.</p>
+</li>
+<li><p>Time travel: copy the step 3 <code>snapshot_id</code>, then in the Athena console run</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT encounter_id, status, charge
+FROM silver_healthcare_db.encounters FOR VERSION AS OF &lt;snapshot_id&gt;
+WHERE encounter_id = 4;      -- Open, NULL  (current version: Closed, 175)
+</code></pre></div>
+</li>
+</ul>
+<p>Optional: <a download href="sql/07_maintenance.sql"><code>sql/07_maintenance.sql</code></a> compacts the files and
+removes the delete files (<code>OPTIMIZE</code>) and expires old snapshots (<code>VACUUM</code>).</p>
+<h2 id="the-same-ddl-in-spark-glue-emr">The same DDL in Spark (Glue / EMR)</h2>
+<p>The Glue job <code>../bronze_to_silver_iceberg.py</code> creates these tables implicitly
+with <code>writeTo(...).create()</code>. To create the same table explicitly in Spark SQL
+with the <code>glue_catalog</code> configuration from <code>../README.md</code>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">CREATE TABLE IF NOT EXISTS glue_catalog.silver_healthcare_db.encounters (
+  encounter_id int, patient_id int, encounter_reference string,
+  encounter_type string, status string, charge decimal(12,2),
+  service_units int, encounter_date date, started_at timestamp,
+  recorded_at timestamp, note string, backup_note string,
+  parent_encounter_id int, doctor_id int, encounter_month string)
+USING iceberg
+PARTITIONED BY (encounter_month)
+LOCATION 's3://&lt;LAKE_BUCKET&gt;/silver/healthcare-amerimed/encounters/'
+TBLPROPERTIES ('format-version'='2', 'write.parquet.compression-codec'='zstd');
+</code></pre></div>
+<p>Athena uses <code>'table_type'='ICEBERG'</code>; Spark uses <code>USING iceberg</code>. Both produce
+an Iceberg table registered in the same Glue Data Catalog.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Error</th>
+  <th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>Insufficient Lake Formation permission(s)</code></td>
+  <td>Grant your principal <code>DATA_LOCATION_ACCESS</code> on the <code>landing/</code> or <code>silver/</code> location and <code>CREATE_TABLE</code> on the database</td>
+</tr>
+<tr>
+  <td><code>HIVE_BAD_DATA</code> or casts return NULL on the last column</td>
+  <td>The CSV has Windows line endings. <code>.gitattributes</code> keeps <code>*.csv</code> as LF; re-upload the file</td>
+</tr>
+<tr>
+  <td>Row counts doubled</td>
+  <td><code>INSERT</code> ran twice without the <code>DELETE</code>. Iceberg has no primary key; run <code>03_load_landing_to_iceberg.sql</code> again</td>
+</tr>
+<tr>
+  <td><code>MERGE</code> fails: one target row matched by several source rows</td>
+  <td>The source has two changes for the same key; keep the <code>row_number()</code> filter</td>
+</tr>
+<tr>
+  <td>Silver count lower than landing</td>
+  <td>A row failed a quality rule. Run the inner <code>SELECT</code> of the <code>INSERT</code> without its <code>WHERE</code> to find it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cleanup">Cleanup</h2>
+<ol>
+<li>In Athena, run <a download href="sql/99_cleanup.sql"><code>sql/99_cleanup.sql</code></a>.</li>
+<li>In the <strong>S3</strong> console, select <code>landing/healthcare-amerimed/</code> in
+<code>&lt;LAKE_BUCKET&gt;</code> and choose <strong>Delete</strong> (type <em>permanently delete</em>).</li>
+</ol>
+<p><code>DROP TABLE</code> on an Athena Iceberg table also deletes its files in <code>silver/</code>.
+On an external table it deletes only the catalog entry, which is why the
+<code>landing/</code> folder must be deleted in S3.</p>
+<h2 id="optional-run-it-from-cloudshell">Optional: run it from CloudShell</h2>
+<p><code>run_athena.py</code> replaces <code>${LAKE_BUCKET}</code>, runs one statement at a time, stops
+on the first failure and prints each query result. From a clone of the
+repository in AWS CloudShell:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export LAKE_BUCKET=tini-dl-lake-${ACCOUNT_ID}
+export ATHENA_BUCKET=tini-dl-athena-${ACCOUNT_ID}
+export ATHENA_WORKGROUP=primary
+cd advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg
+
+for t in patients doctors medications encounters prescriptions; do
+  aws s3 cp data/landing/$t.csv s3://$LAKE_BUCKET/landing/healthcare-amerimed/$t/$t.csv
+done
+for f in sql/01_*.sql sql/02_*.sql sql/03_*.sql sql/04_*.sql; do python3 run_athena.py $f; done
+
+# step 5: change data
+for t in patients doctors medications encounters prescriptions; do
+  aws s3 cp data/cdc/${t}_cdc_20250115.csv s3://$LAKE_BUCKET/landing/healthcare-amerimed/cdc/$t/${t}_cdc_20250115.csv
+done
+for f in sql/05_*.sql sql/04_*.sql sql/06_*.sql; do python3 run_athena.py $f; done
+
+# cleanup
+python3 run_athena.py sql/99_cleanup.sql
+aws s3 rm --recursive s3://$LAKE_BUCKET/landing/healthcare-amerimed/
+</code></pre></div></article>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap"><img src="../../../../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><p><b>Learn. Build. Lead the future.</b><br>Tinitiate AI Academy · Data Engineering Track. Run the labs in a sandbox AWS account and finish with the cleanup lab to stop charges.</p><p>© 2026 Tinitiate AI</p></div></footer>
+
+<script>document.querySelectorAll('article img').forEach(i=>{i.title='Open full size';i.addEventListener('click',()=>window.open(i.src,'_blank'))});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  try { hljs.highlightAll(); } catch (e) {}
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+  const toc = document.getElementById('toc');
+  if (toc) {
+    const narrow = matchMedia('(max-width:900px)');
+    const setToc = () => { toc.open = !narrow.matches; };
+    setToc(); narrow.addEventListener('change', setToc);
+    const links = [...document.querySelectorAll('.rail a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(a => a.classList.remove('on'));
+          const a = byId.get(en.target.id); if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('article h2[id]').forEach(h => spy.observe(h));
+  }
+}
+</script>
+<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,theme:"neutral"});</script>
+</body>
+</html>

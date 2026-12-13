@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  dl-amerimed-bronze-to-silver</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawlers</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">dl-amerimed-bronze-to-silver</text>
+<rect x="830" y="106" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="870.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Save</text>
+<circle cx="870" cy="92" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="870" y="97" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="920" y="106" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="960.0" y="127" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+<circle cx="960" cy="92" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="960" y="97" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">5</text>
+<text x="250" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Script</text>
+<text x="326" y="170" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Job details</text>
+<rect x="326" y="178" width="88" height="3" fill="#0972d3"/>
+<text x="442" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Runs</text>
+<text x="502" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Data quality</text>
+<text x="626" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Schedules</text>
+<line x1="250" y1="182" x2="1060" y2="182" stroke="#d1d5db"/>
+<circle cx="395" cy="200" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="395" y="205" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="210" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Basic properties</text>
+<text x="250" y="235" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<rect x="250" y="245" width="380" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="267" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-amerimed-bronze-to-silver</text>
+<text x="660" y="235" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">IAM Role</text>
+<rect x="660" y="245" width="380" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="672" y="267" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-glue-role</text>
+<text x="1018" y="267" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="1060" cy="262" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1060" y="267" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="250" y="310" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<rect x="250" y="320" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="342" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Spark</text>
+<text x="408" y="342" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="450" y="310" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Glue version</text>
+<rect x="450" y="320" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="462" y="342" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Glue 5.0</text>
+<text x="608" y="342" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="660" y="310" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Language</text>
+<rect x="660" y="320" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="672" y="342" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Python 3</text>
+<text x="818" y="342" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="250" y="385" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Worker type</text>
+<rect x="250" y="395" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="417" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">G 1X</text>
+<text x="408" y="417" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="450" y="385" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Requested number of workers</text>
+<rect x="450" y="395" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="462" y="417" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">2</text>
+<text x="660" y="385" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Job bookmark</text>
+<rect x="660" y="395" width="180" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="672" y="417" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Disable</text>
+<text x="818" y="417" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="865" cy="412" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="865" y="417" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="250" y="475" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Advanced properties ▸</text>
+<text x="250" y="500" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Open it to add the job parameters (next figure).</text>
+<text x="250" y="560" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Runs tab: wait for Run status Succeeded (about 2–4 minutes).</text>
+</svg>
