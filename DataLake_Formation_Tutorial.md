@@ -17,6 +17,8 @@ A working **medallion data lake** on Amazon S3 that:
 6. Protects all of it with **AWS Lake Formation**: registered locations, database and table grants, hidden patient-identifying columns, LF-Tags and row filters.
 7. Runs end to end as a **Glue Workflow**.
 
+> **Next course:** after this one, the [Advanced Migration Support course](advanced-migration-support/index.html) continues on the same lake. It covers EMR Serverless, incremental Iceberg `MERGE`, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Don't run this course's cleanup (Lab 11) until you have finished both.
+
 ### Architecture
 
 ```mermaid
@@ -2819,6 +2821,8 @@ Then, in the **S3** console, open `landing/`, tick the `healthcare-amerimed/` fo
 
 ## Lab 11: Cleanup
 
+> **Taking the [advanced course](advanced-migration-support/index.html) next?** Stop here: it uses this lake (Bronze, Silver, Gold, the roles and the grants). Do this cleanup after the advanced course's own Lab 11.
+
 Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.
 
 1. **DMS** → Database migration tasks: select `tini-dl-amerimed-to-bronze` → **Actions → Stop**, wait until *Stopped*, then **Actions → Delete**. Then delete both endpoints (`tini-dl-sqlserver-source`, `tini-dl-bronze`) and the replication instance `tini-dl-dms`.
@@ -3257,7 +3261,8 @@ aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-lak
 
 ## Going further
 
-- **Incremental Iceberg MERGE**: combine Glue job bookmarks with `MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …` so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the `MERGE` in Athena; the advanced course's `domains/healthcare-amerimed/bronze_to_silver_iceberg.py` shows it in Spark.
+- **The advanced course**: the [Advanced Migration Support course](advanced-migration-support/index.html) ([manual](advanced-migration-support/Advanced_Migration_Support_Tutorial.md)) runs the Silver load incrementally on EMR Serverless, proves it with reconciliation checks, tests every Lake Formation grant as the real consumer roles, and practises incident triage on this lake.
+- **Incremental Iceberg MERGE**: combine Glue job bookmarks with `MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …` so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the `MERGE` in Athena; the advanced course's [`bronze_to_silver_iceberg.py`](advanced-migration-support/domains/healthcare-amerimed/bronze_to_silver_iceberg.py) shows it in Spark.
 - **Type 2 dimensions**: keep the history of master data (patient 3's old region, medication 2's old price) with `valid_from` / `valid_to` columns, so past encounters keep the values they had at the time.
 - **Glue job bookmarks**: process only Bronze files that arrived since the last run.
 - **Data quality**: add **Glue Data Quality** rulesets (`IsComplete "patient_id"`, `ColumnValues "quantity" > 0`, `ColumnValues "encounter_type" in ["A","B","C"]`) to fail the workflow on bad data.

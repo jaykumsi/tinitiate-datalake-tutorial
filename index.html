@@ -330,6 +330,9 @@ footer b{color:#fff;font-weight:600}
 <li>Protects all of it with <strong>AWS Lake Formation</strong>: registered locations, database and table grants, hidden patient-identifying columns, LF-Tags and row filters.</li>
 <li>Runs end to end as a <strong>Glue Workflow</strong>.</li>
 </ol>
+<blockquote class="note">
+<p><strong>Next course:</strong> after this one, the <a href="advanced-migration-support/index.html">Advanced Migration Support course</a> continues on the same lake. It covers EMR Serverless, incremental Iceberg <code>MERGE</code>, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Don't run this course's cleanup (Lab 11) until you have finished both.</p>
+</blockquote>
 <p>The architecture diagram at the top of this page shows the full pipeline.</p>
 <h3 id="learning-objectives">Learning objectives</h3>
 <p>By the end, students can:</p>
@@ -3701,6 +3704,9 @@ DROP DATABASE IF EXISTS landing_healthcare_db;
 </table></div>
 <hr />
 <h2 id="lab-11-cleanup">Lab 11: Cleanup</h2>
+<blockquote class="note">
+<p><strong>Taking the <a href="advanced-migration-support/index.html">advanced course</a> next?</strong> Stop here: it uses this lake (Bronze, Silver, Gold, the roles and the grants). Do this cleanup after the advanced course's own Lab 11.</p>
+</blockquote>
 <p>Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.</p>
 <ol>
 <li><strong>DMS</strong> → Database migration tasks: select <code>tini-dl-amerimed-to-bronze</code> → <strong>Actions → Stop</strong>, wait until <em>Stopped</em>, then <strong>Actions → Delete</strong>. Then delete both endpoints (<code>tini-dl-sqlserver-source</code>, <code>tini-dl-bronze</code>) and the replication instance <code>tini-dl-dms</code>.</li>
@@ -4078,7 +4084,8 @@ aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-lak
 <hr />
 <h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Incremental Iceberg MERGE</strong>: combine Glue job bookmarks with <code>MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …</code> so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the <code>MERGE</code> in Athena; the advanced course's <code>domains/healthcare-amerimed/bronze_to_silver_iceberg.py</code> shows it in Spark.</li>
+<li><strong>The advanced course</strong>: the <a href="advanced-migration-support/index.html">Advanced Migration Support course</a> (<a href="advanced-migration-support/Advanced_Migration_Support_Tutorial.md">manual</a>) runs the Silver load incrementally on EMR Serverless, proves it with reconciliation checks, tests every Lake Formation grant as the real consumer roles, and practises incident triage on this lake.</li>
+<li><strong>Incremental Iceberg MERGE</strong>: combine Glue job bookmarks with <code>MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …</code> so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the <code>MERGE</code> in Athena; the advanced course's <a download href="advanced-migration-support/domains/healthcare-amerimed/bronze_to_silver_iceberg.py"><code>bronze_to_silver_iceberg.py</code></a> shows it in Spark.</li>
 <li><strong>Type 2 dimensions</strong>: keep the history of master data (patient 3's old region, medication 2's old price) with <code>valid_from</code> / <code>valid_to</code> columns, so past encounters keep the values they had at the time.</li>
 <li><strong>Glue job bookmarks</strong>: process only Bronze files that arrived since the last run.</li>
 <li><strong>Data quality</strong>: add <strong>Glue Data Quality</strong> rulesets (<code>IsComplete &quot;patient_id&quot;</code>, <code>ColumnValues &quot;quantity&quot; &gt; 0</code>, <code>ColumnValues &quot;encounter_type&quot; in [&quot;A&quot;,&quot;B&quot;,&quot;C&quot;]</code>) to fail the workflow on bad data.</li>
