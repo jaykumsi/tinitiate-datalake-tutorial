@@ -977,4 +977,107 @@ s.text(600, 418, "tini-dl-athena-<ACCOUNT_ID>", 13, INK, mono=True)
 s.text(40, 530, "A bucket must be empty before it can be deleted.", 13, MUTED)
 s.save("screenshot/lab11/02-s3-empty-bucket.svg")
 
+# ---------------------------------------------------------------- Lab 3.3: seed in the terminal
+s = Svg("EC2 Instance Connect", "EC2  >  Instances  >  tini-dl-sqlserver  >  Connect  >  EC2 Instance Connect   (browser terminal)")
+TERM = "#0f1419"
+s.box(20, 90, 1060, 530, fill=TERM, stroke=TERM, r=6)
+term = [
+    ("$ cat > seed.sql", "#7ee787"),
+    ("   (paste the script, press Enter, then Ctrl+D)", "#8b949e"),
+    ("$ docker cp seed.sql tini-dl-sqlserver:/tmp/seed.sql", "#7ee787"),
+    ("Successfully copied 12.3kB to tini-dl-sqlserver:/tmp/seed.sql", "#e6edf3"),
+    ("$ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \\", "#7ee787"),
+    ("    -S localhost -U sa -P '<Strong-SA-password>' -C -b -i /tmp/seed.sql", "#7ee787"),
+    ("Changed database context to 'amerimed'.", "#e6edf3"),
+    ("(5 rows affected)   … one line per INSERT batch …", "#8b949e"),
+    ("table_name    row_count", "#e6edf3"),
+    ("------------- -----------", "#e6edf3"),
+    ("Patients                5", "#e6edf3"),
+    ("Doctors                 5", "#e6edf3"),
+    ("Medications             5", "#e6edf3"),
+    ("Encounters             12", "#e6edf3"),
+    ("Prescriptions           5", "#e6edf3"),
+    ("known_encounter_charges", "#e6edf3"),
+    ("---------------------------------------", "#e6edf3"),
+    ("                                1700.00", "#e6edf3"),
+    ("$ ", "#7ee787"),
+]
+for i, (line, color) in enumerate(term):
+    s.text(40, 122 + i * 25, line, 13, color, mono=True)
+s.callout(330, 117, 1)
+s.callout(720, 167, 2)
+s.callout(720, 217, 3)
+s.add('<rect x="31" y="350" width="230" height="132" rx="10" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>')
+s.callout(290, 416, 4)
+s.add('<rect x="31" y="525" width="310" height="34" rx="10" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>')
+s.callout(370, 542, 5)
+s.box(640, 330, 420, 200, fill="#1b2330", stroke="#30363d", r=6)
+s.text(660, 360, "What to check", 14, "#ffe500", 700)
+s.text(660, 390, "④ counts 5, 5, 5, 12 and 5", 13, "#e6edf3")
+s.text(660, 416, "⑤ known charges 1700.00", 13, "#e6edf3")
+s.text(660, 442, "    (encounter 4's charge is NULL)", 13, "#8b949e")
+s.text(660, 476, "An error stops the script (-b) and prints", 13, "#e6edf3")
+s.text(660, 500, "Msg …, Level 16: fix it and run again.", 13, "#e6edf3")
+s.save("screenshot/lab3/03-terminal-seed.svg")
+
+# ---------------------------------------------------------------- Lab 6.2: the analyst in Athena
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor          signed in as dl-analyst (private window)")
+s.box(760, 52, 320, 28, fill="#232b36", stroke="#232b36", r=4)
+s.text(1070, 71, "dl-analyst @ 1234-5678-9012  ▾", 13, "#fff", 700, "end")
+s.callout(745, 66, 1)
+s.box(0, 84, 300, H - 84, fill="#fff", r=0)
+s.text(20, 115, "Data", 15, INK, 700)
+s.field(20, 135, "Data source", "AwsDataCatalog", w=260, dropdown=True)
+s.field(20, 210, "Database", "bronze_db", w=260, dropdown=True, mono=True)
+s.callout(280, 205, 3)
+s.box(20, 258, 260, 70, r=6)
+s.text(34, 282, "bronze_db", 13, BLUE, 700, mono=True)
+s.text(34, 312, "(no silver_db or gold_db)", 12, MUTED)
+s.text(20, 365, "Tables (6)", 13, INK, 700)
+for i, t in enumerate(["doctors", "encounter_types", "encounters", "medications", "patients", "prescriptions"]):
+    s.text(34, 392 + i * 26, "▸ " + t, 13, INK, mono=True)
+s.box(320, 90, 760, 530)
+s.text(340, 122, "Workgroup", 13, MUTED)
+s.box(420, 104, 200, 28, r=6, stroke="#8c96a3"); s.text(432, 123, "dl-analysts", 13, INK, 700, mono=True)
+s.text(608, 123, "▾", 13, MUTED); s.callout(640, 118, 2)
+code_box(s, 340, 145, 720, ["SELECT encounterid, '[' || encounterreference || ']' AS raw_reference",
+                            "FROM bronze_db.encounters",
+                            "WHERE encounterreference <> trim(encounterreference)",
+                            "ORDER BY encounterid;"], size=12)
+s.button(340, 260, "Run", primary=True, w=80); s.callout(440, 276, 4)
+s.text(340, 330, "Query results", 15, INK, 700)
+s.box(470, 313, 110, 26, fill="#f2fbf3", stroke=GREEN, r=13); s.text(525, 331, "✓ Completed", 12, GREEN, 700, "middle")
+s.table(340, 350, ["encounterid", "raw_reference"],
+        [["1", "[  Alpha-One  ]"], ["3", "[Gamma-Three ]"], ["4", "[ Delta-Four]"]], [150, 260], mono_cols=(0, 1))
+s.callout(770, 365, 5)
+s.text(800, 390, "The brackets show the", 13)
+s.text(800, 414, "spaces Silver must trim.", 13)
+s.text(340, 530, "The workgroup writes results to the Athena bucket; queries 1–6 all run here.", 13, MUTED)
+s.save("screenshot/lab6/02-analyst-athena.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor          as dl-analyst, workgroup dl-analysts")
+panel(s, 20, 90, 1060, 520)
+s.text(40, 125, "Query 3: unknown vs zero charges", 14, INK, 700)
+code_box(s, 40, 140, 500, ["SELECT count(*) AS encounters,", "  count(charge) AS known_charges,",
+                           "  sum(charge) AS known_total,", "  count_if(charge = 0) AS zero_charges",
+                           "FROM bronze_db.encounters;"], size=12)
+s.table(40, 300, ["encounters", "known_charges", "known_total", "zero_charges"],
+        [["12", "11", "1700.00", "1"]], [120, 130, 130, 120], mono_cols=(0, 1, 2, 3))
+s.callout(520, 351, 1)
+s.text(40, 410, "12 encounters, 11 known charges:", 13)
+s.text(40, 434, "one charge is NULL (unknown), one is a real 0.", 13)
+s.text(580, 125, "Query 6: the hidden column", 14, INK, 700)
+code_box(s, 580, 140, 480, ["SELECT patientname", "FROM bronze_db.patients LIMIT 5;"], size=12)
+s.box(580, 220, 480, 110, fill="#fff5f5", stroke=RED, r=6)
+s.text(600, 250, "✕ Failed", 14, RED, 700)
+s.text(600, 278, "COLUMN_NOT_FOUND: line 1:8: Column", 12, INK, mono=True)
+s.text(600, 300, "'patientname' cannot be resolved", 12, INK, mono=True)
+s.callout(1045, 240, 2)
+s.text(580, 370, "SELECT * FROM bronze_db.patients returns", 13)
+s.text(580, 394, "every column except patientname and", 13)
+s.text(580, 418, "patientnumber: Lake Formation hides them.", 13)
+s.text(40, 530, "A different message (AccessDenied) also means the grant works. Switch back to the admin window for Lab 6.3.",
+       13, MUTED)
+s.save("screenshot/lab6/03-analyst-results.svg")
+
 print("wrote the console figures to images/screenshot/lab1-lab11/, bonus/ and advanced/")

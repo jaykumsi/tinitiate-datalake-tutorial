@@ -1352,6 +1352,9 @@ GO
 docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
   -S localhost -U sa -P '&lt;Strong-SA-password&gt;' -C -b -i /tmp/seed.sql
 </code></pre></div>
+<p>The terminal shows the copy ② and the <code>sqlcmd</code> run ③, then the two result sets at the end of the script ④ ⑤:</p>
+<p><img src="images/screenshot/lab3/03-terminal-seed.svg" alt="EC2 Instance Connect terminal: cat &gt; seed.sql, docker cp, the sqlcmd command, and the output with row counts 5, 5, 5, 12, 5 and known charges 1700.00" />
+<em>Figure 3.3: creating <code>seed.sql</code> ① and running it in the Instance Connect terminal. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> counts are 5, 5, 5, 12 and 5, and the known encounter charges total <strong>1700</strong> (encounter 4's charge is unknown).</p>
 <h3 id="3-4-prepare-sql-server-for-ongoing-replication">3.4 Prepare SQL Server for ongoing replication</h3>
 <p>DMS uses SQL Server replication for these primary-key tables. A self-managed SQL Server source needs full recovery, a full backup, SQL Server Agent and a local distribution database. Run:</p>
@@ -1811,10 +1814,12 @@ SELECT count(*) AS patients FROM bronze_db.patients;
 <h3 id="6-2-profile-the-raw-data-as-the-analyst">6.2 Profile the raw data as the analyst</h3>
 <p>Sign in as the analyst in a <strong>private (incognito) browser window</strong>, so you stay signed in as the administrator in your normal window:</p>
 <ol>
-<li>Open the <strong>Console sign-in URL</strong> from Lab 1.5 (<code>https://&lt;ACCOUNT_ID&gt;.signin.aws.amazon.com/console</code>). Sign in as <code>dl-analyst</code> with the lab password, and set a new password when asked.</li>
-<li>Select the same region, open <strong>Athena → Query editor</strong>, and in the <strong>Workgroup</strong> menu at the top right choose <strong><code>dl-analysts</code></strong>. Acknowledge the workgroup's settings if Athena asks.</li>
-<li>Choose <strong>Data source: AwsDataCatalog</strong>, <strong>Database: <code>bronze_db</code></strong>. Only Bronze is listed: the analyst has no grants on Silver or Gold.</li>
+<li>Open the <strong>Console sign-in URL</strong> from Lab 1.5 (<code>https://&lt;ACCOUNT_ID&gt;.signin.aws.amazon.com/console</code>). Sign in as <code>dl-analyst</code> with the lab password, and set a new password when asked. The top bar shows <code>dl-analyst</code> ①.</li>
+<li>Select the same region, open <strong>Athena → Query editor</strong>, and in the <strong>Workgroup</strong> menu at the top right choose <strong><code>dl-analysts</code></strong> ②. Acknowledge the workgroup's settings if Athena asks.</li>
+<li>Choose <strong>Data source: AwsDataCatalog</strong>, <strong>Database: <code>bronze_db</code></strong> ③. Only Bronze is listed: the analyst has no grants on Silver or Gold.</li>
 </ol>
+<p><img src="images/screenshot/lab6/02-analyst-athena.svg" alt="Athena as dl-analyst: workgroup dl-analysts, database bronze_db with its six tables, and query 2's result showing encounters 1, 3 and 4 with spaces inside the brackets" />
+<em>Figure 6.2: the analyst's Athena query editor, with query 2 run ④ and its result ⑤. Illustration.</em></p>
 <p>Run the queries one at a time (highlight one and choose <strong>Run</strong>):</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 1. What did DMS land? Every full-load row has op = 'I'
 SELECT op, count(*) AS rows FROM bronze_db.encounters GROUP BY op;
@@ -1845,6 +1850,8 @@ ORDER BY e.encounterid;
 SELECT patientname FROM bronze_db.patients LIMIT 5;
 </code></pre></div>
 <p>Expected: query 1 returns <code>I</code> 12; query 2 returns encounters 1, 3 and 4; query 3 returns 12, 11, 1700 and 1; query 5 returns 8 encounters (4, 5, 7, 8, 9, 10, 11 and 12). Query 6 fails with a column-not-found or permission error, and <code>SELECT *</code> on <code>patients</code> returns every column except <code>patientname</code> and <code>patientnumber</code>.</p>
+<p><img src="images/screenshot/lab6/03-analyst-results.svg" alt="Query 3 returns 12 encounters, 11 known charges, 1700.00 and 1 zero charge; query 6 fails with COLUMN_NOT_FOUND for patientname" />
+<em>Figure 6.3: ① query 3's result and ② query 6's error, as <code>dl-analyst</code>. Illustration.</em></p>
 <h3 id="6-3-class-discussion-write-the-cleaning-spec">6.3 Class discussion: write the cleaning spec</h3>
 <p>From what the queries found, agree on the Silver rules as a class. This becomes the spec for Lab 7:</p>
 <div class="scroll"><table>

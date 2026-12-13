@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor          as dl-analyst, workgroup dl-analysts</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="125" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Query 3: unknown vs zero charges</text>
+<rect x="40" y="140" width="500" height="134" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="166" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT count(*) AS encounters,</text>
+<text x="54" y="188" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  count(charge) AS known_charges,</text>
+<text x="54" y="210" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  sum(charge) AS known_total,</text>
+<text x="54" y="232" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  count_if(charge = 0) AS zero_charges</text>
+<text x="54" y="254" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">FROM bronze_db.encounters;</text>
+<rect x="40" y="300" width="500" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="301" width="498" height="33" fill="#f2f3f5"/>
+<text x="52" y="322" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">encounters</text>
+<text x="172" y="322" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">known_charges</text>
+<text x="302" y="322" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">known_total</text>
+<text x="432" y="322" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">zero_charges</text>
+<line x1="40" y1="334" x2="540" y2="334" stroke="#d1d5db"/>
+<text x="52" y="356" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">12</text>
+<text x="172" y="356" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">11</text>
+<text x="302" y="356" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">1700.00</text>
+<text x="432" y="356" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">1</text>
+<circle cx="520" cy="351" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="520" y="356" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">12 encounters, 11 known charges:</text>
+<text x="40" y="434" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">one charge is NULL (unknown), one is a real 0.</text>
+<text x="580" y="125" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Query 6: the hidden column</text>
+<rect x="580" y="140" width="480" height="68" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="594" y="166" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT patientname</text>
+<text x="594" y="188" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">FROM bronze_db.patients LIMIT 5;</text>
+<rect x="580" y="220" width="480" height="110" rx="6" fill="#fff5f5" stroke="#d91515" />
+<text x="600" y="250" fill="#d91515" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">✕ Failed</text>
+<text x="600" y="278" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">COLUMN_NOT_FOUND: line 1:8: Column</text>
+<text x="600" y="300" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&#x27;patientname&#x27; cannot be resolved</text>
+<circle cx="1045" cy="240" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1045" y="245" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="580" y="370" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">SELECT * FROM bronze_db.patients returns</text>
+<text x="580" y="394" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">every column except patientname and</text>
+<text x="580" y="418" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">patientnumber: Lake Formation hides them.</text>
+<text x="40" y="530" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">A different message (AccessDenied) also means the grant works. Switch back to the admin window for Lab 6.3.</text>
+</svg>

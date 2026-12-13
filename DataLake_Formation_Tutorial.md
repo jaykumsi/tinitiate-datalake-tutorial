@@ -894,6 +894,11 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
   -S localhost -U sa -P '<Strong-SA-password>' -C -b -i /tmp/seed.sql
 ```
 
+The terminal shows the copy ② and the `sqlcmd` run ③, then the two result sets at the end of the script ④ ⑤:
+
+![EC2 Instance Connect terminal: cat > seed.sql, docker cp, the sqlcmd command, and the output with row counts 5, 5, 5, 12, 5 and known charges 1700.00](images/screenshot/lab3/03-terminal-seed.svg)
+*Figure 3.3: creating `seed.sql` ① and running it in the Instance Connect terminal. Illustration.*
+
 ✅ **Checkpoint:** counts are 5, 5, 5, 12 and 5, and the known encounter charges total **1700** (encounter 4's charge is unknown).
 
 ### 3.4 Prepare SQL Server for ongoing replication
@@ -1256,9 +1261,12 @@ For grant 3, after you choose the `patients` table and tick **Select**:
 
 Sign in as the analyst in a **private (incognito) browser window**, so you stay signed in as the administrator in your normal window:
 
-1. Open the **Console sign-in URL** from Lab 1.5 (`https://<ACCOUNT_ID>.signin.aws.amazon.com/console`). Sign in as `dl-analyst` with the lab password, and set a new password when asked.
-2. Select the same region, open **Athena → Query editor**, and in the **Workgroup** menu at the top right choose **`dl-analysts`**. Acknowledge the workgroup's settings if Athena asks.
-3. Choose **Data source: AwsDataCatalog**, **Database: `bronze_db`**. Only Bronze is listed: the analyst has no grants on Silver or Gold.
+1. Open the **Console sign-in URL** from Lab 1.5 (`https://<ACCOUNT_ID>.signin.aws.amazon.com/console`). Sign in as `dl-analyst` with the lab password, and set a new password when asked. The top bar shows `dl-analyst` ①.
+2. Select the same region, open **Athena → Query editor**, and in the **Workgroup** menu at the top right choose **`dl-analysts`** ②. Acknowledge the workgroup's settings if Athena asks.
+3. Choose **Data source: AwsDataCatalog**, **Database: `bronze_db`** ③. Only Bronze is listed: the analyst has no grants on Silver or Gold.
+
+![Athena as dl-analyst: workgroup dl-analysts, database bronze_db with its six tables, and query 2's result showing encounters 1, 3 and 4 with spaces inside the brackets](images/screenshot/lab6/02-analyst-athena.svg)
+*Figure 6.2: the analyst's Athena query editor, with query 2 run ④ and its result ⑤. Illustration.*
 
 Run the queries one at a time (highlight one and choose **Run**):
 
@@ -1293,6 +1301,9 @@ SELECT patientname FROM bronze_db.patients LIMIT 5;
 ```
 
 Expected: query 1 returns `I` 12; query 2 returns encounters 1, 3 and 4; query 3 returns 12, 11, 1700 and 1; query 5 returns 8 encounters (4, 5, 7, 8, 9, 10, 11 and 12). Query 6 fails with a column-not-found or permission error, and `SELECT *` on `patients` returns every column except `patientname` and `patientnumber`.
+
+![Query 3 returns 12 encounters, 11 known charges, 1700.00 and 1 zero charge; query 6 fails with COLUMN_NOT_FOUND for patientname](images/screenshot/lab6/03-analyst-results.svg)
+*Figure 6.3: ① query 3's result and ② query 6's error, as `dl-analyst`. Illustration.*
 
 ### 6.3 Class discussion: write the cleaning spec
 
