@@ -1,4 +1,4 @@
-"""Draw the Lab 5 console illustrations as SVG wireframes in images/lab5/.
+"""Draw the Lab 5 console illustrations as SVG wireframes in images/screenshot/lab5/.
 
 They show where to click in the AWS Glue and Athena consoles. They are schematic
 illustrations, not screenshots: the real console's layout and labels can differ.
@@ -26,7 +26,7 @@ s.ring(925, 108, end - 925, 32); s.callout(end + 22, 90, 1)
 s.table(250, 180, ["Name", "State", "Schedule", "Last run", "Table changes"],
         [], [230, 120, 140, 160, 160])
 s.text(665, 250, "No crawlers", 14, MUTED, 400, "middle")
-s.save("lab5/01-crawlers-list.svg")
+s.save("screenshot/lab5/01-crawlers-list.svg")
 
 # 02: Step 1 properties
 s = Svg("AWS Glue", "AWS Glue  >  Crawlers  >  Add crawler")
@@ -42,7 +42,7 @@ s.text(300, 402, "No tags associated with the resource.", 13, MUTED)
 s.button(880, 560, "Cancel")
 end = s.button(975, 560, "Next", primary=True, w=80)
 s.callout(1035, 540, 2)
-s.save("lab5/02-step1-properties.svg")
+s.save("screenshot/lab5/02-step1-properties.svg")
 
 # 03: Step 2 data sources
 s = Svg("AWS Glue", "AWS Glue  >  Crawlers  >  Add crawler")
@@ -76,7 +76,7 @@ s.radio(785, 457, "Crawl new sub-folders only")
 s.button(785, 560, "Cancel")
 s.button(870, 560, "Add an S3 data source", primary=True, w=200)
 s.callout(1070, 545, 4)
-s.save("lab5/03-step2-data-sources.svg")
+s.save("screenshot/lab5/03-step2-data-sources.svg")
 
 # 04: Step 3 security
 s = Svg("AWS Glue", "AWS Glue  >  Crawlers  >  Add crawler")
@@ -94,7 +94,7 @@ s.callout(760, 366, 2)
 s.text(300, 445, "Security configuration - optional", 16, INK, 700)
 s.field(300, 460, "", "(none)", dropdown=True)
 s.button(880, 560, "Previous"); s.button(985, 560, "Next", primary=True, w=70)
-s.save("lab5/04-step3-security.svg")
+s.save("screenshot/lab5/04-step3-security.svg")
 
 # 05: Step 4 output
 s = Svg("AWS Glue", "AWS Glue  >  Crawlers  >  Add crawler")
@@ -112,7 +112,7 @@ s.text(300, 440, "Crawler schedule", 16, INK, 700)
 s.field(300, 470, "Frequency", "On demand", dropdown=True)
 s.ring(300, 480, 520, 34); s.callout(845, 497, 2)
 s.button(880, 560, "Previous"); s.button(985, 560, "Next", primary=True, w=70)
-s.save("lab5/05-step4-output.svg")
+s.save("screenshot/lab5/05-step4-output.svg")
 
 # 06: Crawler ran
 s = Svg("AWS Glue", "AWS Glue  >  Data Catalog  >  Crawlers")
@@ -131,7 +131,7 @@ s.callout(270, 205, 1)
 s.ring(880, 214, 170, 34); s.callout(1062, 231, 3)
 s.text(250, 300, "While it runs, State shows Running, then Stopping, then Ready (about one minute).", 13, MUTED)
 s.text(250, 324, "Table changes counts the tables created or updated by the last run.", 13, MUTED)
-s.save("lab5/06-crawler-run.svg")
+s.save("screenshot/lab5/06-crawler-run.svg")
 
 # 07: Tables in bronze_db
 s = Svg("AWS Glue", "AWS Glue  >  Data Catalog  >  Databases  >  bronze_db")
@@ -155,7 +155,7 @@ s.text(780, 470, "Names are lower case:", 13, INK, 700)
 s.text(780, 492, "EncounterReference →", 13, MUTED)
 s.text(780, 512, "encounterreference", 13, MUTED, mono=True)
 s.callout(760, 465, 2)
-s.save("lab5/07-bronze-db-tables.svg")
+s.save("screenshot/lab5/07-bronze-db-tables.svg")
 
 # 08: Athena query editor
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor")
@@ -181,7 +181,7 @@ s.callout(392, 321, 3)
 s.text(290, 375, "Query results", 15, INK, 700)
 s.text(420, 375, "Completed · Data scanned: 2.1 KB", 12, MUTED)
 s.table(290, 390, ["#", "op", "rows"], [["1", "I", "12"]], [60, 200, 200], mono_cols=(1, 2))
-s.save("lab5/08-athena-query.svg")
+s.save("screenshot/lab5/08-athena-query.svg")
 
 # 09: Generate table DDL
 s = Svg("Amazon Athena", "Amazon Athena  >  Query editor  >  Generate table DDL")
@@ -203,6 +203,6 @@ ddl = ["CREATE EXTERNAL TABLE `bronze_db`.`encounters`(",
 for i, line in enumerate(ddl):
     s.text(40, 165 + i * 27, line, 14, INK, mono=True)
 s.callout(450, 160, 1); s.callout(560, 457, 2); s.callout(800, 484, 3)
-s.save("lab5/09-athena-generate-ddl.svg")
+s.save("screenshot/lab5/09-athena-generate-ddl.svg")
 
-print("wrote the Lab 5 figures to images/lab5/")
+print("wrote the Lab 5 figures to images/screenshot/lab5/")

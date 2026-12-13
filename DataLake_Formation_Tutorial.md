@@ -173,13 +173,13 @@ Write your names down now. The labs use the placeholders in the first column.
 2. Keep **Bucket type: General purpose**. For **Bucket name** enter your `<LAKE_BUCKET>` name ②.
 3. Leave **Block all public access** ticked ③ (the default). A data lake is never public. Leave the other settings at their defaults (versioning off, encryption SSE-S3) and choose **Create bucket** ④.
 
-   ![S3 Create bucket: general purpose bucket type, the bucket name, Block all public access ticked, and the Create bucket button](images/lab1/01-s3-create-bucket.svg)
+   ![S3 Create bucket: general purpose bucket type, the bucket name, Block all public access ticked, and the Create bucket button](images/screenshot/lab1/01-s3-create-bucket.svg)
    *Figure 1.1: S3 → Create bucket. Illustration.*
 
 4. Create the second bucket the same way, named `<ATHENA_BUCKET>`.
 5. Open the lake bucket. Choose **Create folder** ①, enter `landing` and choose **Create folder**. Repeat for `bronze`, `silver`, `gold` and `scripts` ②.
 
-   ![The lake bucket with five folders: bronze, gold, landing, scripts and silver](images/lab1/02-s3-folders.svg)
+   ![The lake bucket with five folders: bronze, gold, landing, scripts and silver](images/screenshot/lab1/02-s3-folders.svg)
    *Figure 1.2: the lake bucket's top-level folders. Illustration.*
 
 The layout we will use:
@@ -219,12 +219,12 @@ You will create one policy, then one role that uses it. The screenshots come fro
 1. Sign in to the AWS Management Console, search for **IAM** in the top search bar and open it.
 2. In the left menu choose **Policies** ①, then choose **Create policy** ②.
 
-   ![IAM console Policies page: Policies in the left menu marked 1, the Create policy button marked 2](images/iam/01-iam-policies-create-policy.png)
+   ![IAM console Policies page: Policies in the left menu marked 1, the Create policy button marked 2](images/screenshot/iam/01-iam-policies-create-policy.png)
    *Figure 1.3: IAM → Policies → Create policy.*
 
 3. In the **Policy editor**, switch from **Visual** to **JSON**.
 
-   ![Create policy, Specify permissions: the JSON tab of the policy editor](images/iam/02-policy-editor-json.png)
+   ![Create policy, Specify permissions: the JSON tab of the policy editor](images/screenshot/iam/02-policy-editor-json.png)
    *Figure 1.4: choose JSON in the policy editor.*
 
 4. Replace the editor's contents with the policy below. Replace `<LAKE_BUCKET>` in both places with your lake bucket name from Lab 1.1 (for example `tini-dl-lake-123456789012`).
@@ -264,7 +264,7 @@ You will create one policy, then one role that uses it. The screenshots come fro
 
 You don't write the Glue service permissions yourself: AWS maintains them in the managed policy **`AWSGlueServiceRole`**. In **Policies**, type `AWSGlueServiceRole` in the search box. The one with type **AWS managed** is the one you will attach. (The customer managed policies with similar names in the picture are copies someone made in that account; ignore them.)
 
-![IAM Policies filtered by AWSGlueServiceRole: the AWS managed policy is selected](images/iam/03-awsglueservicerole-policy.png)
+![IAM Policies filtered by AWSGlueServiceRole: the AWS managed policy is selected](images/screenshot/iam/03-awsglueservicerole-policy.png)
 *Figure 1.5: the AWS managed policy AWSGlueServiceRole.*
 
 Choose its name to read the JSON. The main statements, shortened:
@@ -308,12 +308,12 @@ Notice what is **not** there: object read and write only covers buckets named `a
 
 1. In the left menu choose **Roles** ①, then choose **Create role** ②.
 
-   ![IAM Roles page: Roles in the left menu marked 1, Create role marked 2](images/iam/04-iam-roles-create-role.png)
+   ![IAM Roles page: Roles in the left menu marked 1, Create role marked 2](images/screenshot/iam/04-iam-roles-create-role.png)
    *Figure 1.6: IAM → Roles → Create role.*
 
 2. **Select trusted entity.** For **Trusted entity type** choose **AWS service** ①. For **Service or use case** choose **Glue** ② (the use case *Glue: Allows Glue to call AWS services on your behalf* is selected). Choose **Next** ③.
 
-   ![Select trusted entity: AWS service marked 1, the Glue use case marked 2, Next marked 3](images/iam/05-trusted-entity-glue.png)
+   ![Select trusted entity: AWS service marked 1, the Glue use case marked 2, Next marked 3](images/screenshot/iam/05-trusted-entity-glue.png)
    *Figure 1.7: the trusted entity is the Glue service.*
 
 3. **Add permissions.** Search for and tick both policies; ticks are kept when you change the search text:
@@ -322,7 +322,7 @@ Notice what is **not** there: object read and write only covers buckets named `a
 
    Choose **Next**.
 
-   ![Add permissions: two policies are ticked, then Next](images/iam/06-add-permissions.png)
+   ![Add permissions: two policies are ticked, then Next](images/screenshot/iam/06-add-permissions.png)
    *Figure 1.8: Add permissions. The picture shows the other course's policy names; tick `tini-dl-glue-lake-policy` and `AWSGlueServiceRole`.*
 
 4. **Name, review, and create.** For **Role name** enter `tini-dl-glue-role`. Check the review:
@@ -331,7 +331,7 @@ Notice what is **not** there: object read and write only covers buckets named `a
 
    Choose **Create role**.
 
-   ![Name, review, and create: the role name, the Glue trust policy, the two attached policies, and the Create role button](images/iam/07-name-review-create.png)
+   ![Name, review, and create: the role name, the Glue trust policy, the two attached policies, and the Create role button](images/screenshot/iam/07-name-review-create.png)
    *Figure 1.9: name and review the role. Enter `tini-dl-glue-role` where the picture shows `crawler-role`.*
 
 5. Open the new role. The **Permissions** tab lists two policies, `AWSGlueServiceRole` and `tini-dl-glue-lake-policy`, and the **Trust relationships** tab shows `glue.amazonaws.com`.
@@ -397,7 +397,7 @@ The analyst is a person who signs in to the console and runs Athena queries. You
 2. Tick **Provide user access to the AWS Management Console** ②. If the console asks what kind of user, choose **I want to create an IAM user**.
 3. Choose **Custom password** and enter a lab password, for example `ChangeMe-Analyst-2026!` ③. Leave **Users must create a new password at next sign-in** ticked ④. Choose **Next**.
 
-   ![IAM Create user: the user name dl-analyst, console access ticked, a custom password and the new-password-at-next-sign-in box](images/lab1/03-iam-create-user.svg)
+   ![IAM Create user: the user name dl-analyst, console access ticked, a custom password and the new-password-at-next-sign-in box](images/screenshot/lab1/03-iam-create-user.svg)
    *Figure 1.10: IAM → Users → Create user. Illustration.*
 
 4. On **Set permissions** keep **Add user to group** and don't choose a group, or choose **Attach policies directly** and tick nothing. Choose **Next**, then **Create user**. On the last page, copy the **Console sign-in URL** and keep it with the password.
@@ -459,7 +459,7 @@ A workgroup holds Athena settings for a group of users. The analyst's workgroup 
 3. Under **Query result configuration**, store results in your own S3 location (choose **Customer managed** if the console offers a choice) and enter `s3://<ATHENA_BUCKET>/results/` ②.
 4. Tick **Override client-side settings** ③, so users of this workgroup cannot send results anywhere else. Choose **Create workgroup** ④.
 
-   ![Athena Create workgroup: the name dl-analysts, the query result location in the Athena bucket, Override client-side settings ticked](images/lab1/04-athena-workgroup.svg)
+   ![Athena Create workgroup: the name dl-analysts, the query result location in the Athena bucket, Override client-side settings ticked](images/screenshot/lab1/04-athena-workgroup.svg)
    *Figure 1.11: Athena → Workgroups → Create workgroup. Illustration.*
 
 ### 1.7 IAM user groups: access follows the group
@@ -468,7 +468,7 @@ So far each permission was given to one role or one user. With 30 data engineers
 
 In this exercise three data engineers join the group `tini-dl-engineers`, which is allowed to browse the lake bucket in the S3 console. `dl-analyst` from 1.5 stays outside the group. Then you sign in as both and compare.
 
-![Diagram: the group tini-dl-engineers holds dl-engineer-1, 2 and 3 and has tini-dl-lake-browse-policy attached, so each member can list buckets and browse the lake folders; dl-analyst is in no group, has only its inline athena-analyst policy, and gets no S3 access](images/lab1/05-iam-group-concept.svg)
+![Diagram: the group tini-dl-engineers holds dl-engineer-1, 2 and 3 and has tini-dl-lake-browse-policy attached, so each member can list buckets and browse the lake folders; dl-analyst is in no group, has only its inline athena-analyst policy, and gets no S3 access](images/screenshot/lab1/05-iam-group-concept.svg)
 *Figure 1.12: one policy on the group; three members inherit it, the user outside does not.*
 
 | Who | In group `tini-dl-engineers`? | S3 console |
@@ -522,7 +522,7 @@ Right now the three engineers have no permissions at all, exactly like a new emp
 3. Under **Add users to the group**, tick `dl-engineer-1`, `dl-engineer-2` and `dl-engineer-3` ②. Leave `dl-analyst` **unticked**.
 4. Under **Attach permissions policies**, search for `tini-dl-lake` and tick `tini-dl-lake-browse-policy` ③. Choose **Create user group** ④.
 
-![IAM Create user group: the name tini-dl-engineers, three engineer users ticked and dl-analyst unticked, the policy tini-dl-lake-browse-policy ticked, and the Create user group button](images/lab1/06-iam-create-group.svg)
+![IAM Create user group: the name tini-dl-engineers, three engineer users ticked and dl-analyst unticked, the policy tini-dl-lake-browse-policy ticked, and the Create user group button](images/screenshot/lab1/06-iam-create-group.svg)
 *Figure 1.13: IAM → User groups → Create user group. Illustration.*
 
 #### Step 4: See where each user's permissions come from
@@ -543,7 +543,7 @@ Use a **private (incognito) browser window**, so you stay signed in as the admin
 1. In the private window, sign in as `dl-engineer-1` and open **S3** ①. The two buckets are listed. Open `<LAKE_BUCKET>`: you see `bronze/`, `gold/`, `landing/`, `scripts/` and `silver/`. Now try **Create folder**: it fails with *Access Denied*, because the group may look but not change anything.
 2. Sign out, then sign in as `dl-analyst` in the private window and open **S3** ②. The page shows **"You don't have permissions to list buckets"**. Nothing in its own policy allows S3 listing, and it isn't in the group.
 
-![Two S3 Buckets pages side by side: dl-engineer-1, a member of tini-dl-engineers, sees the two buckets and the lake folders; dl-analyst, in no group, sees You don't have permissions to list buckets](images/lab1/07-s3-member-vs-solo.svg)
+![Two S3 Buckets pages side by side: dl-engineer-1, a member of tini-dl-engineers, sees the two buckets and the lake folders; dl-analyst, in no group, sees You don't have permissions to list buckets](images/screenshot/lab1/07-s3-member-vs-solo.svg)
 *Figure 1.14: the same S3 page for a group member (left) and the user outside the group (right). Illustration.*
 
 #### Step 6: Change the membership, not the policy
@@ -584,7 +584,7 @@ All of Lab 2 is in the **AWS Lake Formation** console.
    - **Use only IAM access control for new tables in new databases**
 4. Choose **Save** ③.
 
-![Lake Formation Data Catalog settings: both "Use only IAM access control" boxes unticked, then Save](images/lab2/01-lf-catalog-settings.svg)
+![Lake Formation Data Catalog settings: both "Use only IAM access control" boxes unticked, then Save](images/screenshot/lab2/01-lf-catalog-settings.svg)
 *Figure 2.1: Administration → Data Catalog settings. Illustration.*
 
 > **Teaching point:** with those boxes ticked, Lake Formation quietly grants every new database and table to `IAMAllowedPrincipals`, so plain IAM policies keep deciding access. Unticking them puts Lake Formation in charge: from now on, a principal sees a table only if Lake Formation says so.
@@ -598,7 +598,7 @@ Registering a path tells Lake Formation: "you control access to the files under 
 3. Keep **IAM role: AWSServiceRoleForLakeFormationDataAccess** ② (the service-linked role) and **Permission mode: Lake Formation** ③. Choose **Register location** ④.
 4. Repeat for `s3://<LAKE_BUCKET>/silver` and `s3://<LAKE_BUCKET>/gold`.
 
-![Register location: the S3 path of the bronze folder, the service-linked role, Lake Formation permission mode, and the Register location button](images/lab2/02-lf-register-location.svg)
+![Register location: the S3 path of the bronze folder, the service-linked role, Lake Formation permission mode, and the Register location button](images/screenshot/lab2/02-lf-register-location.svg)
 *Figure 2.2: Administration → Data lake locations → Register location. Illustration.*
 
 `landing/` and `scripts/` are not registered: no one queries them through the catalog.
@@ -619,7 +619,7 @@ The Glue role needs three kinds of Lake Formation permission on each layer. You 
 1. In the left menu choose **Permissions → Data locations**, then **Grant**.
 2. **IAM users and roles:** `tini-dl-glue-role` ①. **Storage locations:** add `s3://<LAKE_BUCKET>/bronze`, `s3://<LAKE_BUCKET>/silver` and `s3://<LAKE_BUCKET>/gold` ②. Choose **Grant** ③.
 
-![Grant data location access: the principal tini-dl-glue-role and three storage locations](images/lab2/03-lf-grant-data-location.svg)
+![Grant data location access: the principal tini-dl-glue-role and three storage locations](images/screenshot/lab2/03-lf-grant-data-location.svg)
 *Figure 2.3: Permissions → Data locations → Grant. Illustration.*
 
 **Grant 2: the databases** (create and alter tables)
@@ -629,7 +629,7 @@ The Glue role needs three kinds of Lake Formation permission on each layer. You 
 3. **LF-Tags or catalog resources:** **Named Data Catalog resources** ②. **Databases:** choose `bronze_db`, `silver_db` and `gold_db` ③. Leave **Tables** empty.
 4. **Database permissions:** tick **Super** ④ (all permissions on the database). Leave **Grantable permissions** empty. Choose **Grant** ⑤.
 
-![Grant data lake permissions: the Glue role, named resources, three databases, and the Super permission](images/lab2/04-lf-grant-permissions.svg)
+![Grant data lake permissions: the Glue role, named resources, three databases, and the Super permission](images/screenshot/lab2/04-lf-grant-permissions.svg)
 *Figure 2.4: Permissions → Data lake permissions → Grant. The same form is used for every grant in the course. Illustration.*
 
 **Grant 3: every table in the databases** (read and write, current and future tables)
@@ -673,14 +673,14 @@ SQL Server runs inside Docker on a Linux server, so this lab is the one place wh
 
 Security group rule: **Type SSH**, port 22, **Source type: Custom**, and as the source choose the prefix list **`com.amazonaws.us-east-1.ec2-instance-connect`** ① (use your region's name). That lets only the Instance Connect service reach port 22. Add **no** rule for 1433.
 
-![EC2 launch, network settings: default VPC, public IP enabled, the new security group with one SSH rule from the EC2 Instance Connect prefix list](images/lab3/01-ec2-network-settings.svg)
+![EC2 launch, network settings: default VPC, public IP enabled, the new security group with one SSH rule from the EC2 Instance Connect prefix list](images/screenshot/lab3/01-ec2-network-settings.svg)
 *Figure 3.1: Launch instance → Network settings. Illustration.*
 
 Choose **Launch instance**, then **View all instances**. Wait until **Instance state** is *Running* and **Status check** shows *2/2 checks passed*.
 
 **Open a terminal.** Select `tini-dl-sqlserver` and choose **Connect** ①. On the **EC2 Instance Connect** tab, keep **Connect using EC2 Instance Connect** and the user name `ec2-user` ②, and choose **Connect** ③. A terminal opens in a new browser tab.
 
-![EC2 Connect page: the EC2 Instance Connect tab, the user name ec2-user and the Connect button](images/lab3/02-ec2-instance-connect.svg)
+![EC2 Connect page: the EC2 Instance Connect tab, the user name ec2-user and the Connect button](images/screenshot/lab3/02-ec2-instance-connect.svg)
 *Figure 3.2: Connect to instance → EC2 Instance Connect. Illustration.*
 
 > **Pasting in the terminal:** to create a file such as `compose.yaml`, type `cat > compose.yaml` and press Enter, paste the file's contents (Ctrl+Shift+V, or right-click → Paste), press Enter, then press **Ctrl+D**. Check it with `cat compose.yaml`. The labs use this for every file you create on the instance.
@@ -992,7 +992,7 @@ Click **Run test** against `tini-dl-dms` → it must show *successful*.
 
 5. Under **Test endpoint connection**, choose the replication instance `tini-dl-dms` and **Run test** ④. When it shows *successful*, choose **Create endpoint**.
 
-![DMS Create endpoint for S3: the service access role ARN, bucket name and folder, the extra connection attributes, and Run test](images/lab4/01-dms-s3-endpoint.svg)
+![DMS Create endpoint for S3: the service access role ARN, bucket name and folder, the extra connection attributes, and Run test](images/screenshot/lab4/01-dms-s3-endpoint.svg)
 *Figure 4.1: DMS → Endpoints → Create endpoint (target: Amazon S3). Illustration.*
 
 What the settings do:
@@ -1084,7 +1084,7 @@ print(f"rows written: {df.count()}")
 job.commit()
 ```
 
-![Glue script editor: the Script tab with the pasted PySpark code, the Job details tab, and the Save and Run buttons](images/lab4/02-glue-script-editor.svg)
+![Glue script editor: the Script tab with the pasted PySpark code, the Job details tab, and the Save and Run buttons](images/screenshot/lab4/02-glue-script-editor.svg)
 *Figure 4.2: ETL jobs → Script editor. Illustration.*
 
 3. Open the **Job details** tab ③ and set these values:
@@ -1102,7 +1102,7 @@ job.commit()
 | Job bookmark | **Disable** |
 | Advanced properties → **Job parameters** | Key `--LAKE_BUCKET`, Value `<LAKE_BUCKET>` (your bucket name, without `s3://`) |
 
-![Glue Job details: name, IAM role, Glue 5.0, worker type and count, job bookmark disabled, and the --LAKE_BUCKET job parameter](images/lab4/03-glue-job-details.svg)
+![Glue Job details: name, IAM role, Glue 5.0, worker type and count, job bookmark disabled, and the --LAKE_BUCKET job parameter](images/screenshot/lab4/03-glue-job-details.svg)
 *Figure 4.3: the Job details tab. Illustration.*
 
 4. Choose **Save** ④, then **Run** ⑤.
@@ -1122,12 +1122,12 @@ Lab 4 left Parquet files in S3, but nothing can query them yet: Athena needs a t
 
 1. Open the **AWS Glue** console in the region from Lab 1. In the left menu choose **Data Catalog → Crawlers**, then choose **Create crawler** ①.
 
-   ![Glue console: the Crawlers page with the Create crawler button marked 1](images/lab5/01-crawlers-list.svg)
+   ![Glue console: the Crawlers page with the Create crawler button marked 1](images/screenshot/lab5/01-crawlers-list.svg)
    *Figure 5.1: Data Catalog → Crawlers. Illustration.*
 
 2. **Step 1, Set crawler properties.** Enter the name `dl-bronze-crawler` ①. The description is optional (for example, *Catalogs AmeriMed Bronze: 5 DMS tables + encounter_types file feed*). Choose **Next** ②.
 
-   ![Step 1: the crawler name dl-bronze-crawler is entered and Next is marked](images/lab5/02-step1-properties.svg)
+   ![Step 1: the crawler name dl-bronze-crawler is entered and Next is marked](images/screenshot/lab5/02-step1-properties.svg)
    *Figure 5.2: Step 1, Set crawler properties. Illustration.*
 
 3. **Step 2, Choose data sources and classifiers.**
@@ -1136,19 +1136,19 @@ Lab 4 left Parquet files in S3, but nothing can query them yet: Athena needs a t
    - Choose **Add a data source** again and add the second path, `s3://<LAKE_BUCKET>/bronze/files/`.
    - The **Data sources** list now shows two S3 paths. Leave custom classifiers empty: the built-in classifiers recognise Parquet. Choose **Next**.
 
-   ![Step 2: two S3 data sources, bronze/dms/dbo/ and bronze/files/, and the Add data source panel](images/lab5/03-step2-data-sources.svg)
+   ![Step 2: two S3 data sources, bronze/dms/dbo/ and bronze/files/, and the Add data source panel](images/screenshot/lab5/03-step2-data-sources.svg)
    *Figure 5.3: Step 2, with the Add data source panel open. Illustration.*
 
    > Why point at `bronze/dms/dbo/` and not at each table folder? The crawler treats each sub-folder (`Patients/`, `Doctors/`, `Encounters/` ...) as one table. One path per source keeps the crawler simple, and a new SQL Server table becomes a new Bronze table on the next run.
 
 4. **Step 3, Configure security settings.** For **Existing IAM role** choose `tini-dl-glue-role` ① (Lab 1.3 created it). Leave **Use Lake Formation credentials for crawling S3 data source** unticked ②: the role already reads the bucket with IAM, and Lab 2.4 gave it Lake Formation permission to create tables in `bronze_db`. Leave the security configuration as *(none)* and choose **Next**.
 
-   ![Step 3: the IAM role tini-dl-glue-role is selected; the Lake Formation credentials box is unticked](images/lab5/04-step3-security.svg)
+   ![Step 3: the IAM role tini-dl-glue-role is selected; the Lake Formation credentials box is unticked](images/screenshot/lab5/04-step3-security.svg)
    *Figure 5.4: Step 3, Configure security settings. Illustration.*
 
 5. **Step 4, Set output and scheduling.** For **Target database** choose `bronze_db` ① (Lab 2.3 created it). Leave the table name prefix empty, so the tables are named after their folders. Keep the defaults under **Advanced options**. For **Frequency** keep **On demand** ②: Lab 10 runs the crawler from a Glue Workflow. Choose **Next**.
 
-   ![Step 4: target database bronze_db and frequency On demand](images/lab5/05-step4-output.svg)
+   ![Step 4: target database bronze_db and frequency On demand](images/screenshot/lab5/05-step4-output.svg)
    *Figure 5.5: Step 4, Set output and scheduling. Illustration.*
 
 6. **Step 5, Review and create.** Check the name, both S3 paths, the role and the database, then choose **Create crawler**.
@@ -1159,7 +1159,7 @@ Lab 4 left Parquet files in S3, but nothing can query them yet: Athena needs a t
 2. **State** changes from *Running* to *Stopping* and back to *Ready*. This takes about a minute; refresh the page if needed.
 3. When it finishes, **Last run** says *Succeeded* and **Table changes** says **6 created** ③: five DMS tables and the `encounter_types` file feed.
 
-![Crawlers page: dl-bronze-crawler selected, the Run button, and Table changes showing 6 created](images/lab5/06-crawler-run.svg)
+![Crawlers page: dl-bronze-crawler selected, the Run button, and Table changes showing 6 created](images/screenshot/lab5/06-crawler-run.svg)
 *Figure 5.6: the crawler after its first run. Illustration.*
 
 If the run fails, open the crawler and choose **View CloudWatch logs**. The most common message is *Insufficient Lake Formation permission(s)*: go back to Lab 2.4 and check the two grants for the Glue role on `bronze/` and `bronze_db`.
@@ -1170,7 +1170,7 @@ If the run fails, open the crawler and choose **View CloudWatch logs**. The most
 2. The **Tables** list shows six tables ①. Each **Location** is one S3 folder and each **Classification** is `parquet`.
 3. Choose `encounters` to open its schema ②. The first two columns are `op` and `dms_commit_ts`, which DMS added. Every name is in **lower case**: SQL Server's `EncounterReference` is now `encounterreference`.
 
-![bronze_db: six tables with their S3 locations, and the encounters schema with lower-case column names](images/lab5/07-bronze-db-tables.svg)
+![bronze_db: six tables with their S3 locations, and the encounters schema with lower-case column names](images/screenshot/lab5/07-bronze-db-tables.svg)
 *Figure 5.7: Data Catalog → Databases → bronze_db. Illustration.*
 
 ### 5.4 Query Bronze in the Athena console
@@ -1192,7 +1192,7 @@ GROUP BY op;
 
 The result is one row, `I | 12`: every full-load row arrives as an insert.
 
-![Athena query editor: database bronze_db selected, the table menu with Preview Table and Generate table DDL, and the query result I 12](images/lab5/08-athena-query.svg)
+![Athena query editor: database bronze_db selected, the table menu with Preview Table and Generate table DDL, and the query result I 12](images/screenshot/lab5/08-athena-query.svg)
 *Figure 5.8: Athena query editor. Illustration.*
 
 Run these too, one at a time. To run one statement from a longer script, highlight it and choose **Run**.
@@ -1211,7 +1211,7 @@ SELECT count(*) AS patients FROM bronze_db.patients;
 
 The DDL from **Generate table DDL** tells you how Athena reads the files:
 
-![Generate table DDL for bronze_db.encounters: CREATE EXTERNAL TABLE with ParquetHiveSerDe, the S3 LOCATION and the crawler's table properties](images/lab5/09-athena-generate-ddl.svg)
+![Generate table DDL for bronze_db.encounters: CREATE EXTERNAL TABLE with ParquetHiveSerDe, the S3 LOCATION and the crawler's table properties](images/screenshot/lab5/09-athena-generate-ddl.svg)
 *Figure 5.9: the DDL behind the crawler's table. Illustration.*
 
 - ① It is an **external** table: dropping it removes only the definition, never the Parquet files.
@@ -1247,7 +1247,7 @@ For grant 3, after you choose the `patients` table and tick **Select**:
 2. Choose **Exclude columns** ② and pick `patientname` and `patientnumber` ③.
 3. Choose **Grant** ④.
 
-![Grant on bronze_db.patients for dl-analyst: Select with column-based access excluding patientname and patientnumber](images/lab6/01-lf-column-grant.svg)
+![Grant on bronze_db.patients for dl-analyst: Select with column-based access excluding patientname and patientnumber](images/screenshot/lab6/01-lf-column-grant.svg)
 *Figure 6.1: a column-level grant that hides the PII columns. Illustration.*
 
 > **Teaching point:** you excluded columns instead of listing the allowed ones. If DMS adds a new column to `patients` later, the analyst sees it automatically, but the two PII columns stay hidden.
@@ -1694,7 +1694,7 @@ Granting table by table (Lab 6) does not scale to hundreds of tables. **LF-Tags*
 
 Type a value and press Enter (or choose **Add**) after each one ②, then choose **Add LF-Tag** ③.
 
-![LF-Tags and permissions: Add LF-Tag with the key layer and the values bronze, silver and gold](images/lab9/01-lf-tags.svg)
+![LF-Tags and permissions: Add LF-Tag with the key layer and the values bronze, silver and gold](images/screenshot/lab9/01-lf-tags.svg)
 *Figure 9.1: Permissions → LF-Tags and permissions → Add LF-Tag. Illustration.*
 
 **Tag the databases.** Every database gets its layer, and `pii=false` by default; tables and columns inherit both.
@@ -1722,7 +1722,7 @@ Type a value and press Enter (or choose **Add**) after each one ②, then choose
    - key `pii`, value `false` ④.
 3. **Database permissions:** tick **Describe**. **Table permissions:** tick **Select** and **Describe** ⑤. Choose **Grant** ⑥.
 
-![Grant by LF-Tags: principal dl-analyst, the expressions layer in bronze or gold and pii = false, Describe on databases, Select and Describe on tables](images/lab9/02-lf-tag-grant.svg)
+![Grant by LF-Tags: principal dl-analyst, the expressions layer in bronze or gold and pii = false, Describe on databases, Select and Describe on tables](images/screenshot/lab9/02-lf-tag-grant.svg)
 *Figure 9.2: Data lake permissions → Grant, using LF-Tags. Illustration.*
 
 Values of one key are combined with **OR** (`bronze` or `gold`); different keys are combined with **AND**. A column tagged `pii=true` doesn't match `pii=false`, so it is left out of every table.
@@ -1747,7 +1747,7 @@ A regional analyst should only see encounters of patients in the South region.
 3. **Column-level access:** **Access to all columns** ③.
 4. **Row filter expression:** `patient_region = 'South'` ④. Choose **Create data filter** ⑤.
 
-![Create data filter: the name south_only on gold_db.fact_encounters, all columns, and the row filter patient_region = 'South'](images/lab9/03-data-filter.svg)
+![Create data filter: the name south_only on gold_db.fact_encounters, all columns, and the row filter patient_region = 'South'](images/screenshot/lab9/03-data-filter.svg)
 *Figure 9.3: Data Catalog → Data filters → Create new filter. Illustration.*
 
 **Grant it to a second user.**
@@ -1860,7 +1860,7 @@ dl-start (on demand) → dl-ingest-files → dl-bronze-crawler → dl-bronze-to-
    - after `dl-bronze-to-silver`: trigger `dl-after-silver` → job `dl-silver-to-gold`.
 7. Choose **Actions → Run workflow**.
 
-![Glue workflow graph: dl-start, then dl-ingest-files, dl-after-ingest, dl-bronze-crawler, dl-after-crawl, dl-bronze-to-silver, dl-after-silver and dl-silver-to-gold](images/lab10/01-glue-workflow-graph.svg)
+![Glue workflow graph: dl-start, then dl-ingest-files, dl-after-ingest, dl-bronze-crawler, dl-after-crawl, dl-bronze-to-silver, dl-after-silver and dl-silver-to-gold](images/screenshot/lab10/01-glue-workflow-graph.svg)
 *Figure 10.1: the `dl-medallion` workflow graph. Illustration.*
 
 Open the **History** tab, choose the run, and choose **View run details** to watch each node turn green. The whole run takes about 10 minutes.

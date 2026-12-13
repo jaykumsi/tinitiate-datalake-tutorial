@@ -33,12 +33,12 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    then run sync_index.py, which adds `download` to such links.
    Don't indent a Markdown table inside a numbered list: mistune prints it as raw text. End the list, put the table at
    column 0, and continue the list with the next number.
-5. Console pictures are SVG illustrations in `images/lab1`–`lab10/`, drawn by `scripts/make_console_figures.py` (Labs
+5. Console pictures are SVG illustrations in `images/screenshot/lab1`–`lab10/`, drawn by `scripts/make_console_figures.py` (Labs
    1–4, 6, 9, 10) and `scripts/make_lab5_figures.py` (Lab 5), with shared helpers in `scripts/console_svg.py`. Yellow
    numbered callouts match the numbered steps. To use a real screenshot, save a PNG and change that link in the
    Markdown, then re-sync. After changing a figure, render it with headless Edge and check that no callout covers a label.
    The advanced course's figures are in `images/screenshot/`: the lab figures are drawn by the same script, the AmeriMed page figures by `scripts/make_amerimed_figures.py`.
-6. Lab 1.3's IAM screenshots in `images/iam/` are real console captures copied from the Tinitiate AWS Glue course
+6. Lab 1.3's IAM screenshots in `images/screenshot/iam/` are real console captures copied from the Tinitiate AWS Glue course
    (github.com/tinitiateprime/tinitate-aws-glue, `markdown/images/`). The account bar was cropped off two of them so no
    console user name shows; crop any new screenshot the same way. They show that course's example names, so the
    captions tell readers which names to type.

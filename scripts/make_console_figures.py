@@ -1,8 +1,8 @@
-"""Draw the console illustrations for Labs 1-4, 6, 9 and 10 (SVG wireframes in images/labN/).
+"""Draw the console illustrations for Labs 1-4, 6, 9 and 10 (SVG wireframes in images/screenshot/labN/).
 
 Like make_lab5_figures.py, these are schematic drawings of where to click, not
 screenshots; the real console's layout and labels can differ. To use a real
-screenshot instead, save it under images/labN/ and change the link in the manual.
+screenshot instead, save it under images/screenshot/labN/ and change the link in the manual.
 
     python scripts/make_console_figures.py
 """
@@ -60,7 +60,7 @@ section(s, 40, 505, "Default encryption")
 s.text(40, 530, "Server-side encryption with Amazon S3 managed keys (SSE-S3)", 13, MUTED)
 end = s.button(900, 560, "Create bucket", primary=True, w=150)
 s.callout(1050, 545, 4)
-s.save("lab1/01-s3-create-bucket.svg")
+s.save("screenshot/lab1/01-s3-create-bucket.svg")
 
 s = Svg("Amazon S3", "Amazon S3  >  Buckets  >  tini-dl-lake-123456789012")
 panel(s, 20, 90, 1060, 520)
@@ -76,7 +76,7 @@ s.table(40, 200, ["", "Name", "Type", "Last modified"],
          ["", "scripts/", "Folder", "-"], ["", "silver/", "Folder", "-"]], [50, 420, 250, 300])
 s.callout(250, 320, 2)
 s.text(40, 450, "A folder is a key prefix. DMS and the Glue jobs create the folders below these.", 13, MUTED)
-s.save("lab1/02-s3-folders.svg")
+s.save("screenshot/lab1/02-s3-folders.svg")
 
 s = Svg("IAM", "IAM  >  Users  >  Create user")
 s.box(0, 84, 260, H - 84, fill="#fff", r=0)
@@ -99,7 +99,7 @@ s.check(300, 430, "Users must create a new password at next sign-in - Recommende
 s.callout(805, 425, 4)
 s.text(324, 452, "The user also gets IAMUserChangePassword so they can set a new password.", 12, MUTED)
 s.button(860, 560, "Cancel", w=90); s.button(965, 560, "Next", primary=True, w=90)
-s.save("lab1/03-iam-create-user.svg")
+s.save("screenshot/lab1/03-iam-create-user.svg")
 
 s = Svg("Amazon Athena", "Amazon Athena  >  Workgroups  >  Create workgroup")
 panel(s, 20, 90, 1060, 520)
@@ -116,7 +116,7 @@ s.check(40, 478, "Override client-side settings", True)
 s.text(64, 499, "Users of this workgroup cannot change where results are saved.", 12, MUTED)
 s.callout(290, 473, 3)
 s.button(890, 560, "Create workgroup", primary=True, w=160); s.callout(1050, 545, 4)
-s.save("lab1/04-athena-workgroup.svg")
+s.save("screenshot/lab1/04-athena-workgroup.svg")
 
 GREEN, RED = "#037f0c", "#d91515"
 
@@ -166,7 +166,7 @@ s.text(730, 482, "so IAM denies it (implicit deny).", 13)
 s.text(730, 512, "Remove a person from the group: access is gone.", 12, MUTED)
 s.text(40, 580, "Attach a policy once, to the group; every member gets it. Users outside the group get nothing from it.",
        13, MUTED)
-s.save("lab1/05-iam-group-concept.svg")
+s.save("screenshot/lab1/05-iam-group-concept.svg")
 
 s = Svg("IAM", "IAM  >  User groups  >  Create user group")
 panel(s, 20, 90, 1060, 520)
@@ -188,7 +188,7 @@ s.table(40, 453, ["", "Policy name", "Type"], [["", "tini-dl-lake-browse-policy"
 s.check(57, 453 + 34 + 24, "", True)
 s.callout(755, 504, 3)
 s.button(880, 560, "Create user group", primary=True, w=170); s.callout(1050, 545, 4)
-s.save("lab1/06-iam-create-group.svg")
+s.save("screenshot/lab1/06-iam-create-group.svg")
 
 s = Svg("Amazon S3", "Amazon S3  >  Buckets   (the same page, two different users)")
 for x, who, member in [(20, "dl-engineer-1", True), (560, "dl-analyst", False)]:
@@ -217,7 +217,7 @@ s.text(580, 380, "dl-analyst has only its inline athena-analyst policy.", 13, MU
 s.text(580, 404, "No policy allows S3 listing, so it is denied.", 13, MUTED)
 s.text(580, 450, "Add dl-analyst to tini-dl-engineers and refresh:", 13, INK, 700)
 s.text(580, 474, "the buckets appear. Remove it: the error returns.", 13, INK)
-s.save("lab1/07-s3-member-vs-solo.svg")
+s.save("screenshot/lab1/07-s3-member-vs-solo.svg")
 
 # ---------------------------------------------------------------- Lab 2
 s = Svg("AWS Lake Formation", "Lake Formation  >  Administration  >  Data Catalog settings")
@@ -232,7 +232,7 @@ s.ring(245, 218, 470, 64); s.callout(740, 250, 2)
 section(s, 250, 330, "Data lake administrators")
 s.text(250, 355, "you (added on the Administrative roles and tasks page)", 13, MUTED)
 s.button(960, 560, "Save", primary=True, w=90); s.callout(1062, 545, 3)
-s.save("lab2/01-lf-catalog-settings.svg")
+s.save("screenshot/lab2/01-lf-catalog-settings.svg")
 
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake locations  >  Register location")
 s.nav(LF_NAV, "Data lake locations")
@@ -247,7 +247,7 @@ s.radio(250, 356, "Lake Formation", True); s.radio(420, 356, "Hybrid access mode
 s.callout(395, 351, 3)
 s.text(250, 400, "Repeat for s3://<LAKE_BUCKET>/silver and s3://<LAKE_BUCKET>/gold.", 13, MUTED)
 s.button(880, 560, "Register location", primary=True, w=170); s.callout(1062, 545, 4)
-s.save("lab2/02-lf-register-location.svg")
+s.save("screenshot/lab2/02-lf-register-location.svg")
 
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data locations  >  Grant permissions")
 s.nav(LF_NAV, "Data locations")
@@ -261,7 +261,7 @@ for i, layer in enumerate(["bronze", "silver", "gold"]):
 s.ring(250, 315, 460, 118); s.callout(735, 374, 2)
 s.button(250, 450, "Add another location", w=180)
 s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 3)
-s.save("lab2/03-lf-grant-data-location.svg")
+s.save("screenshot/lab2/03-lf-grant-data-location.svg")
 
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake permissions  >  Grant permissions")
 s.nav(LF_NAV, "Data lake permissions")
@@ -280,7 +280,7 @@ for i, p in enumerate(["Create table", "Alter", "Drop", "Describe"]):
 s.check(730, 458, "Super", True); s.ring(728, 443, 70, 22); s.callout(820, 453, 4)
 s.text(250, 490, "Grantable permissions: leave empty", 12, MUTED)
 s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 5)
-s.save("lab2/04-lf-grant-permissions.svg")
+s.save("screenshot/lab2/04-lf-grant-permissions.svg")
 
 # ---------------------------------------------------------------- Lab 3
 s = Svg("Amazon EC2", "EC2  >  Instances  >  Launch an instance  >  Network settings")
@@ -297,7 +297,7 @@ s.table(40, 385, ["Type", "Protocol", "Port range", "Source type", "Source"],
         [110, 100, 110, 130, 560], mono_cols=(4,))
 s.ring(495, 420, 520, 34); s.callout(1045, 437, 1)
 s.text(40, 475, "No rule for 1433: DMS gets its own rule in Lab 4A.1, from the DMS security group.", 13, MUTED)
-s.save("lab3/01-ec2-network-settings.svg")
+s.save("screenshot/lab3/01-ec2-network-settings.svg")
 
 s = Svg("Amazon EC2", "EC2  >  Instances  >  i-0123456789abcdef0  >  Connect to instance")
 panel(s, 20, 90, 1060, 520)
@@ -319,7 +319,7 @@ s.field(40, 305, "Public IPv4 address", "3.91.x.x", w=300, mono=True)
 s.field(40, 375, "Username", "ec2-user", w=300, mono=True); s.callout(365, 402, 2)
 s.button(880, 560, "Cancel", w=80); s.button(975, 560, "Connect", primary=True, w=90)
 s.callout(1062, 545, 3)
-s.save("lab3/02-ec2-instance-connect.svg")
+s.save("screenshot/lab3/02-ec2-instance-connect.svg")
 
 # ---------------------------------------------------------------- Lab 4
 s = Svg("AWS DMS", "AWS DMS  >  Endpoints  >  Create endpoint")
@@ -344,7 +344,7 @@ s.field(40, 512, "", "tini-dl-dms", w=250, dropdown=True)
 s.button(310, 522, "Run test", w=100); s.callout(430, 538, 4)
 s.text(450, 543, "Status: successful", 13, "#037f0c", 700)
 s.button(890, 565, "Create endpoint", primary=True, w=160)
-s.save("lab4/01-dms-s3-endpoint.svg")
+s.save("screenshot/lab4/01-dms-s3-endpoint.svg")
 
 s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  Untitled job")
 s.nav(GLUE_NAV, "ETL jobs"); s.callout(150, 255, 1)
@@ -374,7 +374,7 @@ for i, line in enumerate(code):
     s.text(265, 212 + i * 27, f"{i + 1:>2}", 13, "#7d8590", mono=True)
     s.text(300, 212 + i * 27, line, 13, "#e6edf3", mono=True)
 s.callout(1040, 215, 2)
-s.save("lab4/02-glue-script-editor.svg")
+s.save("screenshot/lab4/02-glue-script-editor.svg")
 
 s = Svg("AWS Glue", "AWS Glue  >  ETL jobs  >  dl-ingest-files  >  Job details")
 panel(s, 20, 90, 1060, 520)
@@ -392,7 +392,7 @@ s.table(40, 385, ["Key", "Value"], [["--LAKE_BUCKET", "tini-dl-lake-123456789012
 s.ring(40, 419, 800, 34)
 s.button(40, 470, "Add new parameter", w=170)
 s.text(40, 535, "Labs 7 and 8 use this same form; Lab 7 adds two more job parameters for Iceberg.", 13, MUTED)
-s.save("lab4/03-glue-job-details.svg")
+s.save("screenshot/lab4/03-glue-job-details.svg")
 
 # ---------------------------------------------------------------- Lab 6
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake permissions  >  Grant permissions")
@@ -413,7 +413,7 @@ s.field(270, 350, "Select columns", "patientname  ×   patientnumber  ×", w=420
 s.callout(715, 377, 3)
 s.text(270, 430, "dl-analyst can SELECT every column of patients except these two.", 13, MUTED)
 s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 4)
-s.save("lab6/01-lf-column-grant.svg")
+s.save("screenshot/lab6/01-lf-column-grant.svg")
 
 # ---------------------------------------------------------------- Lab 9
 s = Svg("AWS Lake Formation", "Lake Formation  >  LF-Tags and permissions  >  Add LF-Tag")
@@ -430,7 +430,7 @@ for i, v in enumerate(["bronze", "silver", "gold"]):
 s.callout(600, 319, 2)
 s.text(250, 370, "Then add the second tag: key pii, values true and false.", 13, MUTED)
 s.button(900, 560, "Add LF-Tag", primary=True, w=140); s.callout(1062, 545, 3)
-s.save("lab9/01-lf-tags.svg")
+s.save("screenshot/lab9/01-lf-tags.svg")
 
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake permissions  >  Grant permissions")
 s.nav(LF_NAV, "Data lake permissions")
@@ -448,7 +448,7 @@ section(s, 250, 490, "Table permissions")
 s.check(440, 490, "Select", True); s.check(540, 490, "Describe", True)
 s.callout(660, 485, 5)
 s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 6)
-s.save("lab9/02-lf-tag-grant.svg")
+s.save("screenshot/lab9/02-lf-tag-grant.svg")
 
 s = Svg("AWS Lake Formation", "Lake Formation  >  Data filters  >  Create data filter")
 s.nav(LF_NAV, "Data filters")
@@ -467,7 +467,7 @@ s.text(262, 430, "patient_region = 'South'", 14, INK, mono=True)
 s.callout(795, 425, 4)
 s.text(250, 478, "Like a WHERE clause. Rows that fail it are invisible to whoever is granted the filter.", 12, MUTED)
 s.button(890, 560, "Create data filter", primary=True, w=160); s.callout(1062, 545, 5)
-s.save("lab9/03-data-filter.svg")
+s.save("screenshot/lab9/03-data-filter.svg")
 
 # ---------------------------------------------------------------- Lab 10
 s = Svg("AWS Glue", "AWS Glue  >  Workflows  >  dl-medallion")
@@ -492,7 +492,7 @@ for (x1, y1), (x2, y2) in zip(positions, positions[1:]):
     else:
         s.add(f'<line x1="{x1 + 110}" y1="{y1 + 70}" x2="{x2 + 110}" y2="{y2}" stroke="{MUTED}" stroke-width="2" marker-end="url(#a)"/>')
 s.text(40, 530, "Yellow nodes are triggers, blue nodes are jobs and the crawler. Each event trigger fires when the node before it succeeds.", 13, MUTED)
-s.save("lab10/01-glue-workflow-graph.svg")
+s.save("screenshot/lab10/01-glue-workflow-graph.svg")
 
 # ---------------------------------------------------------------- Advanced course
 EMR_NAV = ["#EMR Serverless", "Applications", "#EMR Studio", "Workspaces", "Clusters"]
@@ -802,4 +802,4 @@ s.text(40, 465, "Record per run: total time, Input, Shuffle read/write, executor
 s.text(40, 489, "from the job run page, which set the cost.", 13, INK, 700)
 s.save("screenshot/lab8-01-spark-ui-stages.svg")
 
-print("wrote the console figures to images/lab1-lab10/ and images/screenshot/")
+print("wrote the console figures to images/screenshot/lab1-lab10/ and images/screenshot/")
