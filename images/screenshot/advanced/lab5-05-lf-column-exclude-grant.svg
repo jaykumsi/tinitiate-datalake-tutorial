@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Lake Formation</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Lake Formation  &gt;  Data lake permissions  &gt;  Grant permissions</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data filters</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Permissions</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Data lake permissions</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">LF-Tags and permissions</text>
+<text x="28" y="320" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data locations</text>
+<text x="20" y="350" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Administration</text>
+<text x="28" y="380" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Administrative roles and tasks</text>
+<text x="28" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data Catalog settings</text>
+<text x="28" y="440" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data lake locations</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Grant data lake permissions</text>
+<text x="250" y="160" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Principals</text>
+<circle cx="257" cy="183" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="257" cy="183" r="4" fill="#0972d3"/>
+<text x="272" y="188" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">IAM users and roles</text>
+<circle cx="457" cy="183" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="472" y="188" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">SAML users and groups</text>
+<text x="250" y="212" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">IAM users and roles</text>
+<rect x="250" y="222" width="380" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="244" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">consumer-application-role</text>
+<text x="608" y="244" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="650" cy="239" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="650" y="244" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="285" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Named Data Catalog resources</text>
+<text x="250" y="300" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Databases</text>
+<rect x="250" y="310" width="280" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="332" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">gold_db</text>
+<text x="508" y="332" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="560" y="300" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Tables - optional</text>
+<rect x="560" y="310" width="280" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="572" y="332" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dim_patient</text>
+<text x="818" y="332" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="865" cy="327" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="865" y="332" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="250" y="385" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Table permissions</text>
+<rect x="250" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="252" y="413" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="274" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Select</text>
+<rect x="360" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="384" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Insert</text>
+<rect x="470" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="494" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Delete</text>
+<rect x="580" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="604" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Describe</text>
+<rect x="690" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="714" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Alter</text>
+<rect x="800" y="400" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="824" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Drop</text>
+<text x="250" y="450" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Data permissions</text>
+<circle cx="257" cy="471" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="272" y="476" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">All data access</text>
+<circle cx="427" cy="471" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="427" cy="471" r="4" fill="#0972d3"/>
+<text x="442" y="476" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Column-based access</text>
+<circle cx="620" cy="471" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="620" y="476" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<circle cx="257" cy="499" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="272" y="504" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Include columns</text>
+<circle cx="427" cy="499" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="427" cy="499" r="4" fill="#0972d3"/>
+<text x="442" y="504" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Exclude columns</text>
+<text x="250" y="515" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve"></text>
+<rect x="250" y="525" width="380" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="547" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">patient_name  ×   patient_number  ×</text>
+<text x="608" y="547" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="655" cy="542" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="655" y="547" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="960" y="560" width="90" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1005.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Grant</text>
+<circle cx="1062" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1062" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">5</text>
+</svg>

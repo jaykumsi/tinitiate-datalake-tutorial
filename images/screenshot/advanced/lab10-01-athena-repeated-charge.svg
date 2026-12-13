@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor     triage issue 3</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="125" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">The consumer&#x27;s report: join first, then sum</text>
+<rect x="40" y="140" width="500" height="112" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="166" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT sum(e.charge) AS total</text>
+<text x="54" y="188" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">FROM silver_db.encounters e</text>
+<text x="54" y="210" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">LEFT JOIN silver_db.prescriptions p</text>
+<text x="54" y="232" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  ON p.encounter_id = e.encounter_id;</text>
+<rect x="40" y="290" width="200" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="291" width="198" height="33" fill="#f2f3f5"/>
+<text x="52" y="312" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">total</text>
+<line x1="40" y1="324" x2="240" y2="324" stroke="#d1d5db"/>
+<text x="52" y="346" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">2065.00</text>
+<circle cx="270" cy="341" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="270" y="346" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="580" y="125" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Gold: one row per encounter</text>
+<rect x="580" y="140" width="480" height="68" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="594" y="166" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT sum(charge) AS total</text>
+<text x="594" y="188" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">FROM gold_db.fact_encounters;</text>
+<rect x="580" y="290" width="200" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="581" y="291" width="198" height="33" fill="#f2f3f5"/>
+<text x="592" y="312" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">total</text>
+<line x1="580" y1="324" x2="780" y2="324" stroke="#d1d5db"/>
+<text x="592" y="346" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">1965.00</text>
+<circle cx="810" cy="341" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="810" y="346" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="400" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Encounter 1 has two prescriptions, so the join repeats its 100.00 charge.</text>
+<text x="40" y="424" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Mitigation: point the report at gold_db.fact_encounters. Permanent fix: aggregate prescriptions</text>
+<text x="40" y="448" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">per encounter before joining (as Gold does). Close only after Lab 9 passes.</text>
+<text x="40" y="510" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Issue 1 evidence: EMR State details and stderr (Lab 7). Issue 2: Lake Formation grants by principal (Lab 6).</text>
+</svg>

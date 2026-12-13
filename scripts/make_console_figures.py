@@ -1600,4 +1600,191 @@ s.text(600, 412, "removes only the catalog entry, so the", 13)
 s.text(600, 436, "landing files are deleted here.", 13)
 s.save("screenshot/bonus/08-s3-delete-landing.svg")
 
+# ================================================================ Advanced course: remaining steps
+# Lab 2.2: the runtime role's grants
+s = Svg("AWS Lake Formation", "Lake Formation  >  Permissions  >  Data lake permissions     after 2.2")
+s.nav(LF_NAV, "Data lake permissions")
+panel(s)
+title(s, 250, 128, "Data permissions (4)")
+s.box(250, 145, 420, 32, r=6, stroke="#8c96a3"); s.text(262, 166, "Principal = tini-dl-emr-runtime-role", 13, INK)
+s.callout(695, 161, 1)
+s.button(950, 106, "Grant", primary=True, w=90)
+s.table(250, 195, ["#", "Resource", "Permissions"],
+        [["1", "bronze_db", "Describe"], ["2", "bronze_db, all tables", "Select, Describe"],
+         ["3", "silver_db", "Create table, Describe"], ["4", "silver_db, all tables", "Super"]],
+        [60, 380, 360])
+s.callout(1062, 280, 2)
+s.text(250, 400, "Data locations (filter on the same role):", 13, INK, 700)
+s.table(250, 412, ["Principal", "Storage location"], [["tini-dl-emr-runtime-role", f"s3://{B}/silver"]],
+        [300, 500], mono_cols=(1,))
+s.callout(1062, 463, 3)
+s.text(250, 520, "Read Bronze, fully manage Silver, nothing on Gold: grant each row with Named Data Catalog resources.",
+       13, MUTED)
+s.save("screenshot/advanced/lab2-03-lf-runtime-role-grants.svg")
+
+# Lab 5.2: a column-excluding grant for the consumer application
+s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake permissions  >  Grant permissions")
+s.nav(LF_NAV, "Data lake permissions")
+panel(s)
+title(s, 250, 128, "Grant data lake permissions")
+lf_principal(s, 250, 160, "consumer-application-role", 1)
+section(s, 250, 285, "Named Data Catalog resources")
+s.field(250, 300, "Databases", "gold_db", w=280, dropdown=True, mono=True)
+s.field(560, 300, "Tables - optional", "dim_patient", w=280, dropdown=True, mono=True); s.callout(865, 327, 2)
+section(s, 250, 385, "Table permissions")
+s.check(250, 413, "Select", True)
+for i, p in enumerate(["Insert", "Delete", "Describe", "Alter", "Drop"]):
+    s.check(360 + i * 110, 413, p)
+s.text(250, 450, "Data permissions", 13, INK, 700)
+s.radio(250, 476, "All data access"); s.radio(420, 476, "Column-based access", True); s.callout(620, 471, 3)
+s.radio(250, 504, "Include columns"); s.radio(420, 504, "Exclude columns", True)
+s.field(250, 515, "", "patient_name  ×   patient_number  ×", w=380, dropdown=True, mono=True); s.callout(655, 542, 4)
+s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 5)
+s.save("screenshot/advanced/lab5-05-lf-column-exclude-grant.svg")
+
+# Lab 6: where the facts are
+s = Svg("AWS Glue", "AWS Glue  >  Data Catalog  >  Tables  >  encounters  (database silver_db)")
+s.nav(GLUE_NAV, "Tables")
+panel(s)
+title(s, 250, 128, "encounters")
+tabs(s, 250, 165, ["Table overview", "Schema", "Versions", "Partitions"], "Table overview")
+s.callout(540, 138, 2)
+section(s, 250, 210, "Table details")
+for i, (k, v) in enumerate([("Database", "silver_db"), ("Location", f"s3://{B}/silver/encounters"),
+                            ("Table type", "ICEBERG"), ("Format", "parquet (Iceberg v2)"),
+                            ("Last updated", "Today, by the Lab 3 job run"), ("Version", "4")]):
+    s.text(250, 245 + i * 34, k, 13, MUTED)
+    s.text(420, 245 + i * 34, v, 13, INK, 700 if k == "Table type" else 400, mono=k in ("Location", "Database"))
+s.ring(410, 296, 520, 58); s.callout(955, 325, 1)
+s.box(250, 460, 810, 120, fill="#fafafa")
+s.text(270, 490, "Fill in for one table and one role (the Lab 6 checkpoint):", 13, INK, 700)
+s.text(270, 516, "location · table type · schema version (Versions tab, compare two) · every grant (Lake Formation)", 13)
+s.text(270, 540, "· LF-Tags · last job run state (EMR Studio) · who read it (CloudTrail GetDataAccess)", 13)
+s.save("screenshot/advanced/lab6-01-glue-table-details.svg")
+
+s = Svg("AWS Lake Formation", "Lake Formation  >  Permissions  >  Data lake permissions")
+s.nav(LF_NAV, "Data lake permissions")
+panel(s)
+title(s, 250, 128, "Data permissions")
+s.box(250, 145, 420, 32, r=6, stroke="#8c96a3"); s.text(262, 166, "Table = gold_db.fact_encounters", 13, INK)
+s.callout(695, 161, 1)
+s.table(250, 195, ["Principal", "Resource", "Permissions", "Via"],
+        [["south-analyst-role", "fact_encounters (filter south_only)", "Select", "Data filter"],
+         ["dl-analyst", "fact_encounters", "Select", "LF-Tags"],
+         ["tini-dl-glue-role", "gold_db, all tables", "Super", "Named resource"]],
+        [200, 300, 140, 160])
+s.callout(1062, 246, 2)
+s.text(250, 360, "Who may read this table, and how: a row filter, an LF-Tag expression or a named grant.", 13)
+s.text(250, 384, "Filter by Principal instead to see everything one role can reach.", 13, MUTED)
+s.text(250, 440, "An AccessDeniedException for a role with no row here is a missing grant,", 13, INK, 700)
+s.text(250, 464, "not a Spark or Athena problem.", 13, INK, 700)
+s.save("screenshot/advanced/lab6-02-lf-permissions-by-table.svg")
+
+s = Svg("AWS CloudShell", "Console top bar  >  CloudShell     optional metadata API")
+terminal(s, ["$ python3 -m venv .venv && . .venv/bin/activate",
+             "$ pip install -r requirements.txt",
+             "Successfully installed boto3 fastapi uvicorn …",
+             "$ uvicorn app:app --host 127.0.0.1 --port 8000 &",
+             "INFO:     Uvicorn running on http://127.0.0.1:8000",
+             "$ curl http://127.0.0.1:8000/catalog/databases",
+             '["bronze_db","gold_db","silver_db"]',
+             "$ curl http://127.0.0.1:8000/catalog/silver_db/tables",
+             '[{"name":"encounters","table_type":"ICEBERG","location":"s3://…/silver/encounters"}, …]',
+             "$ curl http://127.0.0.1:8000/jobs/00fkq2…/00fkq3…9b01",
+             '{"state":"SUCCESS","runtime_role":"…/tini-dl-emr-runtime-role","total_vcpu_hours":0.31}',
+             "$ "])
+s.callout(470, 192, 1)
+yellow_ring(s, 30, 252, 400, 30); s.callout(450, 267, 2)
+yellow_ring(s, 30, 302, 820, 30); s.callout(870, 317, 3)
+yellow_ring(s, 30, 352, 820, 30); s.callout(870, 367, 4)
+s.box(40, 430, 640, 150, fill="#1b2330", stroke="#30363d", r=6)
+s.text(60, 460, "Compare each answer with the console", 14, "#ffe500", 700)
+s.text(60, 490, "②③ Glue → Data Catalog (databases, table type, location)", 13, "#e6edf3")
+s.text(60, 516, "④ EMR Studio → the job run page (state, role, vCPU-hours)", 13, "#e6edf3")
+s.text(60, 548, "The API only reads: it never bypasses Lake Formation.", 13, "#8b949e")
+s.save("screenshot/advanced/lab6-03-cloudshell-metadata-api.svg")
+
+# Lab 7: a failed run
+s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  inc-01-run")
+s.nav(EMR_NAV, "Applications")
+panel(s)
+title(s, 250, 128, "inc-01-run")
+s.box(370, 108, 90, 28, fill="#fff5f5", stroke=RED, r=14); s.text(415, 127, "✕ Failed", 13, RED, 700, "middle")
+x = 610
+for label in ["View logs ▾", "Spark UI", "Clone job run"]:
+    x = s.button(x, 106, label, w=24 + 8 * len(label)) + 10
+s.callout(978, 122, 4)
+s.text(250, 175, "State details", 15, INK, 700); s.callout(390, 170, 1)
+s.box(250, 188, 810, 60, fill="#fff5f5", stroke=RED, r=6)
+s.text(266, 212, "Job failed, please check complete logs in configured logging destination.", 13, INK)
+s.text(266, 234, "ExitCode: 1. Last few exceptions: AnalysisException: Insufficient Lake Formation permission(s)…",
+       12, RED, mono=True)
+s.text(250, 285, "View logs  ›  Driver  ›  stderr", 15, INK, 700); s.callout(500, 280, 2)
+code_box(s, 250, 300, 810, [
+    "pyspark.errors.exceptions.captured.AnalysisException: Insufficient Lake Formation",
+    "permission(s): Required Select on encounters  (database bronze_db)",
+    "  at …SparkSession.table(\"bronze_db.encounters\")",
+    "  at bronze_to_silver.py, line 88, in read_bronze"], size=12)
+s.callout(1045, 300, 3)
+s.text(250, 455, "INC-01: the runtime role lost Select on bronze_db.encounters.", 13, INK, 700)
+s.text(250, 479, "Copy the job run ID, record the evidence in the RCA template, restore the grant,", 13)
+s.text(250, 503, "then Clone job run with a new name and --run-id, and reconcile (Lab 4).", 13)
+s.save("screenshot/advanced/lab7-01-emr-failed-run.svg")
+
+# Lab 9: Gold total equals reconciliation
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     as the platform administrator")
+panel(s, 20, 90, 1060, 520)
+y = athena_result(s, ["SELECT sum(charge) AS gold_known_charges FROM gold_db.fact_encounters;"],
+                  ["gold_known_charges"], [["1965.00"]], [260])
+s.callout(330, y + 50, 1)
+s.text(400, y + 30, "reconcile.sql (Lab 4), same run:", 13, INK, 700)
+s.table(400, y + 42, ["check_name", "result"],
+        [["known_encounter_charges", "1965.00"], ["release_decision", "PASS"]], [300, 150], mono_cols=(0, 1))
+s.callout(880, y + 93, 2)
+s.text(40, 530, "Equal totals, PASS, a Success job run and the Lab 5 matrix (with its denials) make the release record.",
+       13, MUTED)
+s.save("screenshot/advanced/lab9-01-gold-matches-reconcile.svg")
+
+# Lab 10: the "charges too high" report
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     triage issue 3")
+panel(s, 20, 90, 1060, 520)
+s.text(40, 125, "The consumer's report: join first, then sum", 14, INK, 700)
+code_box(s, 40, 140, 500, ["SELECT sum(e.charge) AS total", "FROM silver_db.encounters e",
+                           "LEFT JOIN silver_db.prescriptions p", "  ON p.encounter_id = e.encounter_id;"],
+         size=12)
+s.table(40, 290, ["total"], [["2065.00"]], [200], mono_cols=(0,))
+s.callout(270, 341, 1)
+s.text(580, 125, "Gold: one row per encounter", 14, INK, 700)
+code_box(s, 580, 140, 480, ["SELECT sum(charge) AS total", "FROM gold_db.fact_encounters;"], size=12)
+s.table(580, 290, ["total"], [["1965.00"]], [200], mono_cols=(0,))
+s.callout(810, 341, 2)
+s.text(40, 400, "Encounter 1 has two prescriptions, so the join repeats its 100.00 charge.", 13, INK, 700)
+s.text(40, 424, "Mitigation: point the report at gold_db.fact_encounters. Permanent fix: aggregate prescriptions", 13)
+s.text(40, 448, "per encounter before joining (as Gold does). Close only after Lab 9 passes.", 13)
+s.text(40, 510, "Issue 1 evidence: EMR State details and stderr (Lab 7). Issue 2: Lake Formation grants by principal (Lab 6).",
+       13, MUTED)
+s.save("screenshot/advanced/lab10-01-athena-repeated-charge.svg")
+
+# Lab 11: stop and delete the application
+s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications")
+s.nav(EMR_NAV, "Applications")
+panel(s)
+title(s, 250, 128, "Applications (1)")
+s.button(860, 108, "Actions ▾", w=100); s.callout(910, 94, 2)
+s.table(250, 160, ["", "Name", "Status", "Release"],
+        [["☑", "tini-dl-migration", "Stopped", "emr-7.14.0"]], [40, 240, 120, 120])
+s.callout(505, 211, 1)
+s.box(780, 145, 260, 190, r=6)
+for i, (item, on) in enumerate([("Start", False), ("Stop", True), ("Configure", False), ("Delete", True)]):
+    s.text(800, 175 + i * 40, item, 14, BLUE if on else MUTED, 700 if on else 400)
+s.callout(1060, 210, 3)
+s.text(250, 280, "1  Select tini-dl-migration.", 13)
+s.text(250, 304, "2  Actions → Stop; wait for Stopped.", 13)
+s.text(250, 328, "3  Actions → Delete, and confirm.", 13)
+s.text(250, 390, "Then revoke the Lake Formation grants of the runtime role and the four", 13, INK, 700)
+s.text(250, 414, "test roles (filter by principal → Revoke, as in foundation Lab 9.1), delete", 13, INK, 700)
+s.text(250, 438, "the roles and the two policies in IAM, and the scripts/advanced/ folder in S3.", 13, INK, 700)
+s.text(250, 500, "Keep the Silver Iceberg tables: the foundation course's cleanup deletes them.", 13, MUTED)
+s.save("screenshot/advanced/lab11-01-emr-stop-delete.svg")
+
 print("wrote the console figures to images/screenshot/lab1-lab11/, bonus/ and advanced/")

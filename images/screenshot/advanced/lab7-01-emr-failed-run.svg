@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon EMR Studio</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">EMR Studio  &gt;  Applications  &gt;  tini-dl-migration  &gt;  inc-01-run</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Serverless</text>
+<rect x="8" y="123" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="140" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Applications</text>
+<text x="20" y="170" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Studio</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workspaces</text>
+<text x="28" y="230" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Clusters</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">inc-01-run</text>
+<rect x="370" y="108" width="90" height="28" rx="14" fill="#fff5f5" stroke="#d91515" />
+<text x="415" y="127" fill="#d91515" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">✕ Failed</text>
+<rect x="610" y="106" width="112" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="666.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">View logs ▾</text>
+<rect x="732" y="106" width="88" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="776.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Spark UI</text>
+<rect x="830" y="106" width="128" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="894.0" y="127" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Clone job run</text>
+<circle cx="978" cy="122" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="978" y="127" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<text x="250" y="175" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">State details</text>
+<circle cx="390" cy="170" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="390" y="175" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="250" y="188" width="810" height="60" rx="6" fill="#fff5f5" stroke="#d91515" />
+<text x="266" y="212" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Job failed, please check complete logs in configured logging destination.</text>
+<text x="266" y="234" fill="#d91515" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ExitCode: 1. Last few exceptions: AnalysisException: Insufficient Lake Formation permission(s)…</text>
+<text x="250" y="285" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">View logs  ›  Driver  ›  stderr</text>
+<circle cx="500" cy="280" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="500" y="285" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="250" y="300" width="810" height="112" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="264" y="326" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">pyspark.errors.exceptions.captured.AnalysisException: Insufficient Lake Formation</text>
+<text x="264" y="348" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">permission(s): Required Select on encounters  (database bronze_db)</text>
+<text x="264" y="370" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  at …SparkSession.table(&quot;bronze_db.encounters&quot;)</text>
+<text x="264" y="392" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  at bronze_to_silver.py, line 88, in read_bronze</text>
+<circle cx="1045" cy="300" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1045" y="305" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="250" y="455" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">INC-01: the runtime role lost Select on bronze_db.encounters.</text>
+<text x="250" y="479" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Copy the job run ID, record the evidence in the RCA template, restore the grant,</text>
+<text x="250" y="503" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">then Clone job run with a new name and --run-id, and reconcile (Lab 4).</text>
+</svg>

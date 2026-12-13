@@ -366,6 +366,8 @@ pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;paddi
 </table></div>
 <p>Then grant the location: <strong>Permissions → Data locations → Grant</strong>, IAM role <code>tini-dl-emr-runtime-role</code>, storage location <code>s3://&lt;LAKE_BUCKET&gt;/silver</code>, <strong>Grant</strong>.</p>
 <p>The role can read Bronze but not change it, and it fully manages Silver. It has nothing on Gold.</p>
+<p><img src="../images/screenshot/advanced/lab2-03-lf-runtime-role-grants.svg" alt="Lake Formation Data lake permissions filtered on tini-dl-emr-runtime-role: the four grants, and its data location on silver" loading="lazy">
+<em>Figure A2.2: the runtime role's grants after 2.2: ① filter on the role, ② the four grants, ③ the data location. Illustration.</em></p>
 <h3 id="2-3-create-the-application-emr-studio">2.3 Create the application (EMR Studio)</h3>
 <ol>
 <li>Open the <strong>Amazon EMR</strong> console. In the left menu, under <strong>EMR Serverless</strong>, choose <strong>Get started</strong> (the first time) or <strong>Applications</strong>. If asked, choose <strong>Create and launch EMR Studio</strong>; the studio opens in a new tab.</li>
@@ -375,7 +377,7 @@ pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;paddi
 <li>Under <strong>Additional configurations</strong>, tick <strong>Use Lake Formation for fine-grained access control</strong> ④. Leave capacity, limits and network at their defaults. Choose <strong>Create and start application</strong> ⑤.</li>
 </ol>
 <p><img src="../images/screenshot/advanced/lab2-02-emr-create-application.svg" alt="EMR Studio Create application: the name tini-dl-migration, type Spark, release emr-7.14.0, custom settings, and Lake Formation fine-grained access control ticked" loading="lazy">
-<em>Figure A2.2: EMR Studio → Applications → Create application. Illustration.</em></p>
+<em>Figure A2.3: EMR Studio → Applications → Create application. Illustration.</em></p>
 <blockquote class="note">
 <p>If your console has no Lake Formation box, look for <strong>Application configuration</strong> in the custom settings. Add a <code>spark-defaults</code> classification with the property <code>spark.emr-serverless.lakeformation.enabled</code> = <code>true</code>.</p>
 </blockquote>
@@ -611,13 +613,15 @@ SELECT committed_at, operation FROM &quot;silver_db&quot;.&quot;encounters$snaps
 </tbody>
 </table></div>
 <p>If you skipped foundation Lab 9.4, create the <code>south_only</code> filter first as described there.</p>
+<p><img src="../images/screenshot/advanced/lab5-05-lf-column-exclude-grant.svg" alt="Lake Formation Grant for consumer-application-role on gold_db.dim_patient: Select with column-based access excluding patient_name and patient_number" loading="lazy">
+<em>Figure A5.2: the <code>consumer-application-role</code> grant on <code>dim_patient</code>: ③ column-based access, ④ the excluded PII columns. Illustration.</em></p>
 <h3 id="5-3-test-as-each-role-switch-role">5.3 Test as each role (Switch role)</h3>
 <ol>
 <li>At the top right of the console open the account menu and choose <strong>Switch role</strong>. If the console shows an introduction page, choose <strong>Switch role</strong> again.</li>
 <li><strong>Account ID:</strong> <code>&lt;ACCOUNT_ID&gt;</code> ①. <strong>IAM role name:</strong> <code>south-analyst-role</code> ②. <strong>Display name:</strong> <code>south-analyst</code> ③. Choose <strong>Switch Role</strong> ④.</li>
 </ol>
 <p><img src="../images/screenshot/advanced/lab5-02-switch-role.svg" alt="Switch Role: the account ID, the IAM role name south-analyst-role, a display name, and the Switch Role button; after switching the top bar shows the display name" loading="lazy">
-<em>Figure A5.2: account menu → Switch role. Illustration.</em></p>
+<em>Figure A5.3: account menu → Switch role. Illustration.</em></p>
 <ol start="3">
 <li>Open <strong>Athena</strong>, choose the workgroup <strong><code>dl-analysts</code></strong> at the top of the query editor, and run that role's queries from the matrix below.</li>
 <li>Choose <strong>Switch back</strong> in the account menu, then switch to the next role. The console remembers recent roles in the account menu.</li>
@@ -685,10 +689,10 @@ SELECT committed_at, operation FROM &quot;silver_db&quot;.&quot;encounters$snaps
 </table></div>
 <p>Write down the <strong>exact error text</strong> of each denial. A denial is a passing test only if it fails for the expected reason. A Lake Formation denial is &quot;Insufficient Lake Formation permission(s)&quot; or a missing table or column. An IAM denial, such as &quot;not authorized to perform athena:…&quot;, means the IAM policy is wrong instead.</p>
 <p><img src="../images/screenshot/advanced/lab5-03-athena-allowed-denied.svg" alt="Athena as consumer-application: SELECT * from dim_patient returns patient_id and region only; SELECT patient_name fails with COLUMN_NOT_FOUND" loading="lazy">
-<em>Figure A5.3: one allowed and one denied query as <code>consumer-application-role</code>. Illustration.</em></p>
+<em>Figure A5.4: one allowed and one denied query as <code>consumer-application-role</code>. Illustration.</em></p>
 <p><strong>Audit trail for the PII auditor.</strong> As the administrator, open <strong>CloudTrail → Event history</strong>. Filter on <strong>Event name</strong> = <code>GetDataAccess</code> ① and open the latest events ②: each shows the role (<code>pii-auditor-role</code>) and the table it read through Lake Formation. Athena's own <strong>Recent queries</strong> tab, viewed as that role, shows the query text.</p>
 <p><img src="../images/screenshot/advanced/lab5-04-cloudtrail-getdataaccess.svg" alt="CloudTrail Event history filtered on GetDataAccess, and an event record naming the assumed role pii-auditor-role and the table gold_db.dim_patient" loading="lazy">
-<em>Figure A5.4: CloudTrail → Event history, the Lake Formation audit trail. Illustration.</em></p>
+<em>Figure A5.5: CloudTrail → Event history, the Lake Formation audit trail. Illustration.</em></p>
 <p><strong>Checkpoint:</strong> every allowed query succeeds, and every denied query fails for the expected Lake Formation reason.</p>
 <blockquote class="note">
 <p><strong>Teaching point:</strong> authorization is complete only after assuming the real consumer role and testing the real engine. To test an EMR consumer the same way, submit a job run with a runtime role that has only the consumer's grants. That role also needs a trust policy for EMR Serverless (Lab 2.1). Incident INC-01 in Lab 7 shows what a missing grant looks like in an EMR job.</p>
@@ -729,6 +733,10 @@ SELECT committed_at, operation FROM &quot;silver_db&quot;.&quot;encounters$snaps
 </tr>
 </tbody>
 </table></div>
+<p><img src="../images/screenshot/advanced/lab6-01-glue-table-details.svg" alt="Glue table silver_db.encounters, Table overview: location in silver, table type ICEBERG, format and version" loading="lazy">
+<em>Figure A6.1: Glue → Tables → a table: ① its type and format, ② the Versions tab. Illustration.</em></p>
+<p><img src="../images/screenshot/advanced/lab6-02-lf-permissions-by-table.svg" alt="Lake Formation Data lake permissions filtered on gold_db.fact_encounters: south-analyst-role through a data filter, dl-analyst through LF-Tags, and the Glue role" loading="lazy">
+<em>Figure A6.2: Lake Formation → Data lake permissions filtered by table ①: who may read it and how ②. Illustration.</em></p>
 <p><strong>Checkpoint:</strong> for one table and one role, write down the location, current schema version, every grant, and the last job run's state, without asking anyone.</p>
 <h3 id="optional-the-metadata-api-for-students-who-code">Optional: the metadata API (for students who code)</h3>
 <p><a download href="metadata-api/app.py">metadata-api/app.py</a> collects the same facts with Boto3 behind a small FastAPI service. This is the one lab where you run code. Use <strong>AWS CloudShell</strong> (the terminal icon in the console's top bar):</p>
@@ -746,6 +754,8 @@ curl http://127.0.0.1:8000/jobs/&lt;APPLICATION_ID&gt;/&lt;JOB_RUN_ID&gt;
 </li>
 </ol>
 <p>The application ID is on the application page in EMR Studio; the job run ID is on the run's page. Compare each answer with the console.</p>
+<p><img src="../images/screenshot/advanced/lab6-03-cloudshell-metadata-api.svg" alt="CloudShell: starting the metadata API and three curl calls returning the databases, the silver_db tables and a job run&#x27;s state" loading="lazy">
+<em>Figure A6.3: the optional metadata API in CloudShell. Illustration.</em></p>
 <p>The API is diagnostic: it never bypasses Lake Formation or grants permissions.</p>
 <h2 id="lab-7-spark-troubleshooting-workshop">Lab 7: Spark troubleshooting workshop</h2>
 <p>Use the scenarios in <a href="incidents/scenarios.html">incidents/scenarios.md</a>. Its <strong>How to introduce it</strong> column says where in the console to make each change. Work on one scenario at a time:</p>
@@ -756,6 +766,8 @@ curl http://127.0.0.1:8000/jobs/&lt;APPLICATION_ID&gt;/&lt;JOB_RUN_ID&gt;
 <li>Form a hypothesis and test it.</li>
 <li>Apply the smallest fix in the console and rerun the validation (Lab 4).</li>
 </ol>
+<p><img src="../images/screenshot/advanced/lab7-01-emr-failed-run.svg" alt="EMR Studio job run inc-01-run Failed: State details with an insufficient Lake Formation permission error, the driver stderr, and Clone job run" loading="lazy">
+<em>Figure A7.1: a failed run (INC-01): ① State details, ② driver stderr, ③ the exception, ④ Clone job run after the fix. Illustration.</em></p>
 <p>The required scenarios:</p>
 <ul>
 <li>missing Lake Formation permissions;</li>
@@ -824,6 +836,8 @@ curl http://127.0.0.1:8000/jobs/&lt;APPLICATION_ID&gt;/&lt;JOB_RUN_ID&gt;
 <li><strong>the platform administrator</strong>: Gold totals match reconciliation. In Athena, <code>SELECT sum(charge) FROM gold_db.fact_encounters</code> equals the <code>known_encounter_charges</code> value in the reconciliation result.</li>
 </ul>
 <p>Record the release decision with the run ID, the reconciliation query ID and the matrix results.</p>
+<p><img src="../images/screenshot/advanced/lab9-01-gold-matches-reconcile.svg" alt="Athena: the Gold sum of charges 1965.00 next to the reconciliation result known_encounter_charges 1965.00 and release_decision PASS" loading="lazy">
+<em>Figure A9.1: ① the Gold total equals ② the reconciliation value. Illustration.</em></p>
 <h2 id="lab-10-production-triage-simulation">Lab 10: Production triage simulation</h2>
 <p>Triage three simultaneous issues:</p>
 <ol>
@@ -838,10 +852,14 @@ curl http://127.0.0.1:8000/jobs/&lt;APPLICATION_ID&gt;/&lt;JOB_RUN_ID&gt;
 <li>separate mitigation from permanent correction.</li>
 </ul>
 <p>Close an issue only after a targeted technical test and end-to-end consumer validation (Lab 9).</p>
+<p><img src="../images/screenshot/advanced/lab10-01-athena-repeated-charge.svg" alt="Athena: joining encounters to prescriptions before summing gives 2065.00; Gold&#x27;s one row per encounter gives 1965.00" loading="lazy">
+<em>Figure A10.1: issue 3's evidence: ① the report's repeated charge, ② the correct Gold total. Illustration.</em></p>
 <h2 id="lab-11-cleanup">Lab 11: Cleanup</h2>
 <p>Delete what this course created. Leave the foundation resources for the foundation's own Lab 11.</p>
 <ol>
 <li><p><strong>EMR Studio → Applications:</strong> select <code>tini-dl-migration</code> → <strong>Actions → Stop</strong>, wait for <strong>Stopped</strong>, then <strong>Actions → Delete</strong>.</p>
+<p><img src="../images/screenshot/advanced/lab11-01-emr-stop-delete.svg" alt="EMR Studio Applications: tini-dl-migration selected and the Actions menu with Stop and Delete" loading="lazy">
+<em>Figure A11.1: EMR Studio → Applications: ① select, ② Actions, ③ Stop, then Delete. Illustration.</em></p>
 </li>
 <li><p><strong>Lake Formation → Data lake permissions:</strong> filter by each principal below and <strong>Revoke</strong> its grants:</p>
 <ul>
