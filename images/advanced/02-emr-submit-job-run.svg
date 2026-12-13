@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon EMR Studio</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">EMR Studio  &gt;  Applications  &gt;  tini-dl-migration  &gt;  Submit job run</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Serverless</text>
+<rect x="8" y="123" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="140" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Applications</text>
+<text x="20" y="170" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">EMR Studio</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workspaces</text>
+<text x="28" y="230" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Clusters</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Submit job run</text>
+<text x="250" y="150" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<rect x="250" y="160" width="300" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="182" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">bronze-to-silver-001</text>
+<circle cx="575" cy="177" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="575" y="182" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="620" y="150" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Runtime role</text>
+<rect x="620" y="160" width="330" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="632" y="182" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-emr-runtime-role</text>
+<text x="928" y="182" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="975" cy="177" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="975" y="182" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="250" y="225" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Script location</text>
+<rect x="250" y="235" width="700" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="257" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">s3://tini-dl-lake-123456789012/scripts/advanced/bronze_to_silver.py</text>
+<circle cx="975" cy="252" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="975" y="257" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="250" y="300" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Script arguments</text>
+<rect x="250" y="310" width="700" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="332" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">[&quot;--manifest&quot;,&quot;s3://…/migration_manifest.json&quot;,&quot;--run-id&quot;,&quot;manual-001&quot;,…]</text>
+<circle cx="975" cy="327" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="975" y="332" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<text x="250" y="390" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Spark properties</text>
+<text x="800" y="390" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Edit in text</text>
+<rect x="250" y="402" width="700" height="120" rx="6" fill="#fafafa" stroke="#8c96a3" />
+<text x="262" y="428" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog</text>
+<text x="262" y="454" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf spark.sql.catalog.glue_catalog.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog</text>
+<text x="262" y="480" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf spark.sql.catalog.glue_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO</text>
+<text x="262" y="506" fill="#16191f" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions</text>
+<circle cx="975" cy="460" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="975" y="465" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="905" y="560" width="150" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="980.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Submit job run</text>
+<circle cx="1055" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1055" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">6</text>
+</svg>

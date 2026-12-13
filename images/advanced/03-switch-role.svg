@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Management Console</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Account menu (top right)  &gt;  Switch role</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Switch Role</text>
+<text x="40" y="158" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Test as another role without signing out. Your own permissions return when you choose Switch back.</text>
+<text x="40" y="190" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Account ID</text>
+<rect x="40" y="200" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="222" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">123456789012</text>
+<circle cx="485" cy="217" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="485" y="222" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="265" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">IAM role name</text>
+<rect x="40" y="275" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="297" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">south-analyst-role</text>
+<circle cx="485" cy="292" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="485" y="297" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="340" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Display name - optional</text>
+<rect x="40" y="350" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="372" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">south-analyst</text>
+<circle cx="485" cy="367" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="485" y="372" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="40" y="430" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Display color - optional</text>
+<rect x="40" y="442" width="26" height="26" rx="4" fill="#d13212"/>
+<rect x="76" y="442" width="26" height="26" rx="4" fill="#ff9900"/>
+<rect x="112" y="442" width="26" height="26" rx="4" fill="#1d8102"/>
+<rect x="148" y="442" width="26" height="26" rx="4" fill="#0972d3"/>
+<rect x="184" y="442" width="26" height="26" rx="4" fill="#8c4fff"/>
+<rect x="40" y="520" width="90" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="85.0" y="541" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Cancel</text>
+<rect x="145" y="520" width="130" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="210.0" y="541" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Switch Role</text>
+<circle cx="300" cy="536" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="300" y="541" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="640" y="190" width="420" height="200" rx="8" fill="#fafafa" stroke="#d1d5db" />
+<text x="660" y="220" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">After switching, the top bar shows</text>
+<rect x="660" y="240" width="260" height="34" rx="6" fill="#1d8102" stroke="#1d8102" />
+<text x="674" y="262" fill="#fff" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">south-analyst @ 1234-5678-9012</text>
+<text x="660" y="300" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Every console page now acts as that role.</text>
+<text x="660" y="324" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Open Athena, choose workgroup dl-analysts,</text>
+<text x="660" y="348" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">and run the role&#x27;s test queries.</text>
+<text x="660" y="372" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Account menu → Switch back returns to you.</text>
+<text x="640" y="430" fill="#d91515" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Not available when signed in as the root user.</text>
+</svg>

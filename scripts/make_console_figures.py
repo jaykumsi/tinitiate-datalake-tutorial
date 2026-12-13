@@ -494,4 +494,74 @@ for (x1, y1), (x2, y2) in zip(positions, positions[1:]):
 s.text(40, 530, "Yellow nodes are triggers, blue nodes are jobs and the crawler. Each event trigger fires when the node before it succeeds.", 13, MUTED)
 s.save("lab10/01-glue-workflow-graph.svg")
 
-print("wrote the console figures to images/lab1-lab10/")
+# ---------------------------------------------------------------- Advanced course
+EMR_NAV = ["#EMR Serverless", "Applications", "#EMR Studio", "Workspaces", "Clusters"]
+
+s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  Create application")
+s.nav(EMR_NAV, "Applications")
+panel(s)
+title(s, 250, 128, "Create application")
+s.field(250, 160, "Name", "tini-dl-migration", w=380, mono=True); s.callout(655, 187, 1)
+s.field(250, 235, "Type", "Spark", w=180, dropdown=True)
+s.field(450, 235, "Release version", "emr-7.14.0", w=180, dropdown=True, mono=True)
+s.callout(655, 262, 2)
+s.text(250, 320, "Application setup options", 13, INK, 700)
+s.radio(250, 346, "Use default settings for batch jobs only")
+s.radio(250, 374, "Use custom settings", True); s.callout(455, 369, 3)
+section(s, 250, 420, "Additional configurations")
+s.check(250, 450, "Use Lake Formation for fine-grained access control", True)
+s.text(274, 472, "Spark jobs then read and write only what Lake Formation grants the runtime role.", 12, MUTED)
+s.callout(670, 445, 4)
+s.text(250, 510, "Leave capacity, limits and network at their defaults.", 13, MUTED)
+s.button(830, 560, "Create and start application", primary=True, w=225); s.callout(1055, 545, 5)
+s.save("advanced/01-emr-create-application.svg")
+
+s = Svg("Amazon EMR Studio", "EMR Studio  >  Applications  >  tini-dl-migration  >  Submit job run")
+s.nav(EMR_NAV, "Applications")
+panel(s)
+title(s, 250, 128, "Submit job run")
+s.field(250, 150, "Name", "bronze-to-silver-001", w=300, mono=True); s.callout(575, 177, 1)
+s.field(620, 150, "Runtime role", "tini-dl-emr-runtime-role", w=330, dropdown=True, mono=True)
+s.callout(975, 177, 2)
+s.field(250, 225, "Script location", "s3://tini-dl-lake-123456789012/scripts/advanced/bronze_to_silver.py",
+        w=700, mono=True)
+s.callout(975, 252, 3)
+s.field(250, 300, "Script arguments", '["--manifest","s3://…/migration_manifest.json","--run-id","manual-001",…]',
+        w=700, mono=True)
+s.callout(975, 327, 4)
+section(s, 250, 390, "Spark properties")
+s.text(800, 390, "Edit in text", 13, BLUE, 700)
+s.box(250, 402, 700, 120, r=6, stroke="#8c96a3", fill="#fafafa")
+for i, line in enumerate(["--conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog",
+                          "--conf spark.sql.catalog.glue_catalog.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog",
+                          "--conf spark.sql.catalog.glue_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO",
+                          "--conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"]):
+    s.text(262, 428 + i * 26, line, 12, INK, mono=True)
+s.callout(975, 460, 5)
+s.button(905, 560, "Submit job run", primary=True, w=150); s.callout(1055, 545, 6)
+s.save("advanced/02-emr-submit-job-run.svg")
+
+s = Svg("AWS Management Console", "Account menu (top right)  >  Switch role")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Switch Role")
+s.text(40, 158, "Test as another role without signing out. Your own permissions return when you choose Switch back.",
+       13, MUTED)
+s.field(40, 190, "Account ID", "123456789012", w=420, mono=True); s.callout(485, 217, 1)
+s.field(40, 265, "IAM role name", "south-analyst-role", w=420, mono=True); s.callout(485, 292, 2)
+s.field(40, 340, "Display name - optional", "south-analyst", w=420, mono=True); s.callout(485, 367, 3)
+s.text(40, 430, "Display color - optional", 13, INK, 700)
+for i, c in enumerate(["#d13212", "#ff9900", "#1d8102", "#0972d3", "#8c4fff"]):
+    s.add(f'<rect x="{40 + i * 36}" y="442" width="26" height="26" rx="4" fill="{c}"/>')
+s.button(40, 520, "Cancel", w=90); s.button(145, 520, "Switch Role", primary=True, w=130); s.callout(300, 536, 4)
+s.box(640, 190, 420, 200, fill="#fafafa")
+s.text(660, 220, "After switching, the top bar shows", 13, INK, 700)
+s.box(660, 240, 260, 34, fill="#1d8102", stroke="#1d8102", r=6)
+s.text(674, 262, "south-analyst @ 1234-5678-9012", 13, "#fff", 700)
+s.text(660, 300, "Every console page now acts as that role.", 13)
+s.text(660, 324, "Open Athena, choose workgroup dl-analysts,", 13)
+s.text(660, 348, "and run the role's test queries.", 13)
+s.text(660, 372, "Account menu → Switch back returns to you.", 12, MUTED)
+s.text(640, 430, "Not available when signed in as the root user.", 13, "#d91515", 700)
+s.save("advanced/03-switch-role.svg")
+
+print("wrote the console figures to images/lab1-lab10/ and images/advanced/")

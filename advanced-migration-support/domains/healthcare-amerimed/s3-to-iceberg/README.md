@@ -1,10 +1,11 @@
 # AmeriMed: from S3 files to Apache Iceberg tables
 
-This lab follows the five AmeriMed tables from the domain page
-(`http://localhost:8081/domains/healthcare-amerimed/index.html`) from raw CSV
-files in S3 to typed Silver **Apache Iceberg** tables. Every step uses explicit
-SQL DDL/DML in Athena, so you can see what each layer is and when data is
-copied.
+This lab follows the five AmeriMed tables of the foundation tutorial from raw
+CSV files in S3 to typed Silver **Apache Iceberg** tables. Every step uses
+explicit SQL DDL/DML in Athena, so you can see what each layer is and when data
+is copied. Everything is done in the **S3** and **Athena** consoles. The
+foundation tutorial's *Bonus lab* is the same walk-through with every statement
+printed on the page.
 
 | Step | What happens | File |
 |---|---|---|
@@ -59,17 +60,13 @@ key of `MERGE`, and the duplicate and orphan checks in `04_verify.sql`.
 
 ## Prerequisites
 
-- The foundation lab is complete: `$LAKE_BUCKET`, `$ATHENA_BUCKET` and
-  `$ADMIN_ARN` exist and `silver/` is registered with Lake Formation.
-- You run as the Lake Formation admin with `DATA_LOCATION_ACCESS` on
-  `s3://$LAKE_BUCKET/silver` (Athena creates the Iceberg tables there):
-
-  ```bash
-  aws lakeformation grant-permissions \
-    --principal DataLakePrincipalIdentifier=$ADMIN_ARN \
-    --permissions DATA_LOCATION_ACCESS \
-    --resource "{\"DataLocation\":{\"ResourceArn\":\"arn:aws:s3:::${LAKE_BUCKET}/silver\"}}"
-  ```
+- The foundation lab is complete: the buckets `<LAKE_BUCKET>` and
+  `<ATHENA_BUCKET>` exist (foundation Lab 1.1) and `silver/` is registered with
+  Lake Formation.
+- You work as the Lake Formation administrator, with data location access on
+  `s3://<LAKE_BUCKET>/silver` (Athena creates the Iceberg tables there). In
+  **Lake Formation → Permissions → Data locations → Grant**, choose yourself,
+  enter `s3://<LAKE_BUCKET>/silver` and choose **Grant**.
 - Athena engine version 3 (the default). `MERGE`, `OPTIMIZE` and `VACUUM` on
   Iceberg require it.
 - Use **either** this lab **or** the Glue job (`../bronze_to_silver_iceberg.py`)
@@ -78,53 +75,40 @@ key of `MERGE`, and the duplicate and orphan checks in `04_verify.sql`.
 
 ## Step 0: upload the raw files to S3
 
-In CloudShell, clone the repository (or upload this folder), then:
-
-```bash
-export AWS_REGION=us-east-1
-export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-export PREFIX=tini-dl
-export LAKE_BUCKET=${PREFIX}-lake-${ACCOUNT_ID}
-export ATHENA_BUCKET=${PREFIX}-athena-${ACCOUNT_ID}
-export ATHENA_WORKGROUP=primary
-
-cd advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg
-
-for t in patients doctors medications encounters prescriptions; do
-  aws s3 cp data/landing/$t.csv s3://$LAKE_BUCKET/landing/healthcare-amerimed/$t/$t.csv
-done
-
-aws s3 ls --recursive s3://$LAKE_BUCKET/landing/healthcare-amerimed/
-```
+1. Download the five files in [`data/landing/`](data/landing/): `patients.csv`,
+   `doctors.csv`, `medications.csv`, `encounters.csv`, `prescriptions.csv`
+   (open each and use **Download raw file**, or right-click → **Save link as**).
+2. In the **S3** console open `<LAKE_BUCKET>` → `landing/`. Choose **Create
+   folder** `healthcare-amerimed`, open it, and inside it create one folder per
+   table: `patients`, `doctors`, `medications`, `encounters`, `prescriptions`.
+3. Open each table folder, choose **Upload → Add files**, pick that table's CSV
+   and choose **Upload**. For example `encounters.csv` goes to
+   `landing/healthcare-amerimed/encounters/`.
 
 Each table gets its own **folder**, because an Athena table's `LOCATION` is a
 folder and every file in it belongs to the table.
 
 ## Steps 1–4: files to Iceberg
 
-```bash
-python3 run_athena.py sql/01_landing_external_tables.sql
-python3 run_athena.py sql/02_silver_iceberg_ddl.sql
-python3 run_athena.py sql/03_load_landing_to_iceberg.sql
-python3 run_athena.py sql/04_verify.sql
-```
+Open each SQL file in [`sql/`](sql/) in order (`01_…`, `02_…`, `03_…`,
+`04_…`) and run it in the **Athena query editor**, as the administrator in the
+workgroup **primary**:
 
-`run_athena.py` replaces `${LAKE_BUCKET}`, runs one statement at a time, stops
-on the first failure and prints each query result. You can also paste the
-statements into the Athena console after you replace `${LAKE_BUCKET}`.
+1. Paste the file into a new query tab.
+2. Replace every `${LAKE_BUCKET}` with your lake bucket name. The editor's
+   find-and-replace (Ctrl+H) does it in one go.
+3. Run one statement at a time: highlight it and choose **Run**.
 
 What to point out:
 
 - **After step 1** the reference column still shows `[  Alpha-One  ]`. The
   external table is just a lens over the CSV; nothing was copied.
-- **After step 2** the Iceberg folder holds only metadata:
+- **After step 2** the Iceberg folder holds only metadata. In the **S3**
+  console open `<LAKE_BUCKET>` → `silver/healthcare-amerimed/encounters/`:
+  there is only `metadata/00000-<uuid>.metadata.json` (the schema and
+  partition spec, no snapshots).
 
-  ```bash
-  aws s3 ls --recursive s3://$LAKE_BUCKET/silver/healthcare-amerimed/encounters/
-  # metadata/00000-<uuid>.metadata.json        <- the schema, partition spec, no snapshots
-  ```
-
-- **After step 3** the same listing shows Parquet data files, one folder per
+- **After step 3** the same folder shows Parquet data files, one folder per
   `encounter_month`, plus a new metadata file, a manifest list
   (`snap-*.avro`) and manifests (`*-m0.avro`):
 
@@ -158,14 +142,14 @@ Upload the change files, which follow the DMS layout (`Op`, change timestamp,
 full row). They hold **the same changes that Lab 10.1 of the foundation
 tutorial makes in SQL Server**, one file per table:
 
-```bash
-for t in patients doctors medications encounters prescriptions; do
-  aws s3 cp data/cdc/${t}_cdc_20250115.csv     s3://$LAKE_BUCKET/landing/healthcare-amerimed/cdc/$t/${t}_cdc_20250115.csv
-done
-
-python3 run_athena.py sql/05_cdc_merge.sql
-python3 run_athena.py sql/04_verify.sql
-```
+1. Download the five files in [`data/cdc/`](data/cdc/) (for example
+   `encounters_cdc_20250115.csv`).
+2. In the **S3** console open `landing/healthcare-amerimed/`, create the folder
+   `cdc`, and inside it one folder per table (`patients`, `doctors`, …).
+3. Upload each change file into its table's folder, for example
+   `landing/healthcare-amerimed/cdc/encounters/encounters_cdc_20250115.csv`.
+4. In Athena, run `sql/05_cdc_merge.sql` the same way as steps 1–4, then run
+   `sql/04_verify.sql` again.
 
 | Change in the file | Result in Iceberg |
 |---|---|
@@ -190,9 +174,7 @@ exists.
 
 ## Step 6: look inside Iceberg
 
-```bash
-python3 run_athena.py sql/06_iceberg_metadata_time_travel.sql
-```
+Run `sql/06_iceberg_metadata_time_travel.sql` in Athena.
 
 - `encounters$snapshots` shows one snapshot per commit: `append` for the step 3
   INSERT and `overwrite` for the MERGE.
@@ -207,7 +189,7 @@ python3 run_athena.py sql/06_iceberg_metadata_time_travel.sql
   WHERE encounter_id = 4;      -- Open, NULL  (current version: Closed, 175)
   ```
 
-Optional: `python3 run_athena.py sql/07_maintenance.sql` compacts the files and
+Optional: `sql/07_maintenance.sql` compacts the files and
 removes the delete files (`OPTIMIZE`) and expires old snapshots (`VACUUM`).
 
 ## The same DDL in Spark (Glue / EMR)
@@ -244,11 +226,39 @@ an Iceberg table registered in the same Glue Data Catalog.
 
 ## Cleanup
 
-```bash
-python3 run_athena.py sql/99_cleanup.sql
-aws s3 rm --recursive s3://$LAKE_BUCKET/landing/healthcare-amerimed/
-```
+1. In Athena, run `sql/99_cleanup.sql`.
+2. In the **S3** console, select `landing/healthcare-amerimed/` in
+   `<LAKE_BUCKET>` and choose **Delete** (type *permanently delete*).
 
 `DROP TABLE` on an Athena Iceberg table also deletes its files in `silver/`.
 On an external table it deletes only the catalog entry, which is why the
-`aws s3 rm` command is needed for `landing/`.
+`landing/` folder must be deleted in S3.
+
+## Optional: run it from CloudShell
+
+`run_athena.py` replaces `${LAKE_BUCKET}`, runs one statement at a time, stops
+on the first failure and prints each query result. From a clone of the
+repository in AWS CloudShell:
+
+```bash
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export LAKE_BUCKET=tini-dl-lake-${ACCOUNT_ID}
+export ATHENA_BUCKET=tini-dl-athena-${ACCOUNT_ID}
+export ATHENA_WORKGROUP=primary
+cd advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg
+
+for t in patients doctors medications encounters prescriptions; do
+  aws s3 cp data/landing/$t.csv s3://$LAKE_BUCKET/landing/healthcare-amerimed/$t/$t.csv
+done
+for f in sql/01_*.sql sql/02_*.sql sql/03_*.sql sql/04_*.sql; do python3 run_athena.py $f; done
+
+# step 5: change data
+for t in patients doctors medications encounters prescriptions; do
+  aws s3 cp data/cdc/${t}_cdc_20250115.csv s3://$LAKE_BUCKET/landing/healthcare-amerimed/cdc/$t/${t}_cdc_20250115.csv
+done
+for f in sql/05_*.sql sql/04_*.sql sql/06_*.sql; do python3 run_athena.py $f; done
+
+# cleanup
+python3 run_athena.py sql/99_cleanup.sql
+aws s3 rm --recursive s3://$LAKE_BUCKET/landing/healthcare-amerimed/
+```

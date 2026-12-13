@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UseTheDataCatalog",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables",
+        "glue:GetPartition", "glue:GetPartitions", "glue:BatchGetPartition",
+        "glue:CreateTable", "glue:UpdateTable"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "LakeFormationCredentials",
+      "Effect": "Allow",
+      "Action": ["lakeformation:GetDataAccess"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadScriptAndManifest",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::<LAKE_BUCKET>/scripts/advanced/*"
+    },
+    {
+      "Sid": "WriteQuarantine",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::<LAKE_BUCKET>/silver/_quarantine/*"
+    },
+    {
+      "Sid": "ListLakeBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::<LAKE_BUCKET>"
+    }
+  ]
+}
