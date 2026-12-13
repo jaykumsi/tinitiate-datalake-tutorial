@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">EC2 Instance Connect</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">ec2-user@ip-172-31-20-15  ·  tini-dl-sqlserver  ·  ~/pg</text>
+<rect x="20" y="90" width="1060" height="530" rx="6" fill="#0f1419" stroke="#0f1419" />
+<text x="40" y="122" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">$ pg -U bi_south</text>
+<text x="40" y="145" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">amerimed=&gt; SELECT patient_region, count(*), sum(charge) FROM gold.fact_encounters GROUP BY 1;</text>
+<text x="40" y="168" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> patient_region | count |  sum</text>
+<text x="40" y="191" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> South          |     3 | 400.00</text>
+<text x="40" y="214" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">(1 row)</text>
+<text x="40" y="237" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">amerimed=&gt; SELECT patient_id, region FROM gold.dim_patient;</text>
+<text x="40" y="260" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> patient_id | region</text>
+<text x="40" y="283" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">          1 | North        ...  (5 rows)</text>
+<text x="40" y="306" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">amerimed=&gt; SELECT patient_name FROM gold.dim_patient;</text>
+<text x="40" y="329" fill="#ff7b72" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ERROR:  permission denied for table dim_patient</text>
+<text x="40" y="352" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">amerimed=&gt; SELECT * FROM stage.fact_encounters;</text>
+<text x="40" y="375" fill="#ff7b72" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ERROR:  permission denied for schema stage</text>
+<text x="40" y="398" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  # As bi_reader, the first query returns North, South and West.</text>
+<text x="40" y="421" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  # Silver + Gold course: SELECT * FROM silver.patients; is denied the same way.</text>
+<rect x="30" y="127" width="860" height="95" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="910" cy="174.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="910" y="179.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="30" y="219" width="600" height="72" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="650" cy="255.0" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="650" y="260.0" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="30" y="288" width="600" height="49" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="650" cy="312.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="650" y="317.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="30" y="334" width="600" height="49" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="650" cy="358.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="650" y="363.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+</svg>

@@ -149,7 +149,7 @@ footer b{color:#fff;font-weight:600}
 </head>
 <body>
 <header class="band strip">
-  <div class="brandbar"><img src="images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="index.html" aria-current="page">Foundation Lab</a><a href="advanced-migration-support/index.html">Advanced Migration Support</a></nav></div>
+  <div class="brandbar"><img src="images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="index.html" aria-current="page">Foundation Lab</a><a href="advanced-migration-support/index.html">Advanced Migration Support</a><a href="postgres-gold/index.html">Postgres: Gold</a><a href="postgres-silver-gold/index.html">Postgres: Silver + Gold</a></nav></div>
   <div class="wrap">
     <div>
       <p class="kicker">AWS · Lake Formation · Medallion Architecture</p>
@@ -331,7 +331,7 @@ footer b{color:#fff;font-weight:600}
 <li>Runs end to end as a <strong>Glue Workflow</strong>.</li>
 </ol>
 <blockquote class="note">
-<p><strong>Next course:</strong> after this one, the <a href="advanced-migration-support/index.html">Advanced Migration Support course</a> continues on the same lake. It covers EMR Serverless, incremental Iceberg <code>MERGE</code>, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Don't run this course's cleanup (Lab 11) until you have finished both.</p>
+<p><strong>Next course:</strong> after this one, the <a href="advanced-migration-support/index.html">Advanced Migration Support course</a> continues on the same lake. It covers EMR Serverless, incremental Iceberg <code>MERGE</code>, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Two shorter courses serve the AmeriMed data from <strong>Amazon RDS for PostgreSQL</strong>: <a href="postgres-gold/index.html">Postgres: Gold</a> keeps Bronze and Silver in the lake and publishes Gold to Postgres, and <a href="postgres-silver-gold/index.html">Postgres: Silver + Gold</a> keeps only Bronze in the lake. Don't run this course's cleanup (Lab 11) until you have finished the courses you take next.</p>
 </blockquote>
 <p>The architecture diagram at the top of this page shows the full pipeline.</p>
 <h3 id="learning-objectives">Learning objectives</h3>
@@ -2575,10 +2575,9 @@ SELECT medicationid, op, unitcost, dms_commit_ts
 FROM bronze_db.medications WHERE medicationid IN (2, 5, 6)
 ORDER BY medicationid, dms_commit_ts;
 -- 2 I 10.00 / 2 U 12.50 / 5 I 25.00 / 5 D ... / 6 I 30.00
-
-![S3 Medications folder with the load file and a new CDC file, and the Athena history of medications 2, 5 and 6](images/screenshot/lab10/02-bronze-cdc-history.svg)
-*Figure 10.1: ① the new CDC file next to the load file, ② Bronze keeps every change. Illustration.*
 </code></pre></div>
+<p><img src="images/screenshot/lab10/02-bronze-cdc-history.svg" alt="S3 Medications folder with the load file and a new CDC file, and the Athena history of medications 2, 5 and 6" />
+<em>Figure 10.1: ① the new CDC file next to the load file, ② Bronze keeps every change. Illustration.</em></p>
 <h3 id="10-2-build-the-workflow">10.2 Build the workflow</h3>
 <p>A <strong>Glue Workflow</strong> chains the jobs and the crawler, so one click runs the whole pipeline in order:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">dl-start (on demand) → dl-ingest-files → dl-bronze-crawler → dl-bronze-to-silver → dl-silver-to-gold
@@ -2618,10 +2617,9 @@ SELECT sum(medication_cost) FROM gold_db.fact_prescriptions;                    
 SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges
 FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 -- East 1 90 / North 3 420 / South 5 925 / West 4 530   (total 1965)
-
-![Athena result after the workflow: East 1 90, North 3 420, South 5 925, West 4 530](images/screenshot/lab10/03-athena-gold-after-cdc.svg)
-*Figure 10.3: Gold after the CDC run ①: the totals moved with patient 3. Illustration.*
 </code></pre></div>
+<p><img src="images/screenshot/lab10/03-athena-gold-after-cdc.svg" alt="Athena result after the workflow: East 1 90, North 3 420, South 5 925, West 4 530" />
+<em>Figure 10.3: Gold after the CDC run ①: the totals moved with patient 3. Illustration.</em></p>
 <p>Sign in as <code>dl-analyst-south</code> again: the same query now returns <code>South 5</code>. Nobody changed the filter; patient 3 moved to the South, so encounters 5 and 6 now pass it.</p>
 <blockquote class="note">
 <p><strong>Teaching points</strong></p>
@@ -2962,10 +2960,9 @@ SHOW CREATE TABLE silver_healthcare_db.encounters;
 </code></pre></div>
 <p>In the <strong>S3</strong> console, open <code>silver/healthcare-amerimed/encounters/</code>. It holds metadata only:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">metadata/00000-&lt;uuid&gt;.metadata.json     &lt;- schema + partition spec, no snapshot yet
-
-![S3 silver/healthcare-amerimed/encounters/ after CREATE TABLE: only a metadata folder with one metadata.json](images/screenshot/bonus/03-s3-iceberg-metadata-only.svg)
-*Figure B.4: after B.3: ① only `metadata/`, ② one metadata file. Illustration.*
 </code></pre></div>
+<p><img src="images/screenshot/bonus/03-s3-iceberg-metadata-only.svg" alt="S3 silver/healthcare-amerimed/encounters/ after CREATE TABLE: only a metadata folder with one metadata.json" />
+<em>Figure B.4: after B.3: ① only <code>metadata/</code>, ② one metadata file. Illustration.</em></p>
 <blockquote class="note">
 <p>Iceberg can also partition by a hidden transform: <code>PARTITIONED BY (month(encounter_date))</code>. This lab keeps an explicit <code>encounter_month</code> column to match the Glue job in the advanced course.</p>
 </blockquote>
@@ -3785,7 +3782,7 @@ DROP DATABASE IF EXISTS landing_healthcare_db;
 <hr />
 <h2 id="lab-11-cleanup">Lab 11: Cleanup</h2>
 <blockquote class="note">
-<p><strong>Taking the <a href="advanced-migration-support/index.html">advanced course</a> next?</strong> Stop here: it uses this lake (Bronze, Silver, Gold, the roles and the grants). Do this cleanup after the advanced course's own Lab 11.</p>
+<p><strong>Taking the <a href="advanced-migration-support/index.html">advanced course</a> or a Postgres course (<a href="postgres-gold/index.html">Gold</a>, <a href="postgres-silver-gold/index.html">Silver + Gold</a>) next?</strong> Stop here: they use this lake (Bronze, Silver, Gold, the roles and the grants) and the Lab 3 host. Do this cleanup after their own cleanup labs.</p>
 </blockquote>
 <p>Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.</p>
 <ol>
@@ -4178,6 +4175,7 @@ aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-lak
 <h2 id="going-further">Going further</h2>
 <ul>
 <li><strong>The advanced course</strong>: the <a href="advanced-migration-support/index.html">Advanced Migration Support course</a> (<a href="advanced-migration-support/Advanced_Migration_Support_Tutorial.html">manual</a>) runs the Silver load incrementally on EMR Serverless, proves it with reconciliation checks, tests every Lake Formation grant as the real consumer roles, and practises incident triage on this lake.</li>
+<li><strong>Gold or Silver in PostgreSQL</strong>: the <a href="postgres-gold/index.html">Postgres: Gold</a> course publishes this course's Gold to Amazon RDS for PostgreSQL from a Glue job in your VPC; <a href="postgres-silver-gold/index.html">Postgres: Silver + Gold</a> moves Silver there too and builds Gold with SQL.</li>
 <li><strong>Incremental Iceberg MERGE</strong>: combine Glue job bookmarks with <code>MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …</code> so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the <code>MERGE</code> in Athena; the advanced course's <a download href="advanced-migration-support/domains/healthcare-amerimed/bronze_to_silver_iceberg.py"><code>bronze_to_silver_iceberg.py</code></a> shows it in Spark.</li>
 <li><strong>Type 2 dimensions</strong>: keep the history of master data (patient 3's old region, medication 2's old price) with <code>valid_from</code> / <code>valid_to</code> columns, so past encounters keep the values they had at the time.</li>
 <li><strong>Glue job bookmarks</strong>: process only Bronze files that arrived since the last run.</li>

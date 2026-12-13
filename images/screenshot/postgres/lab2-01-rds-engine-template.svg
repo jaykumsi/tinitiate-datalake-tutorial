@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Aurora and RDS</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">RDS  &gt;  Databases  &gt;  Create database</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Create database</text>
+<circle cx="47" cy="160" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="47" cy="160" r="4" fill="#0972d3"/>
+<text x="62" y="165" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Standard create</text>
+<circle cx="227" cy="160" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="242" y="165" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Easy create</text>
+<text x="40" y="205" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Engine options</text>
+<rect x="40" y="220" width="140" height="46" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="59" cy="243" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="74" y="248" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Aurora (PG)</text>
+<rect x="190" y="220" width="140" height="46" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="209" cy="243" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="224" y="248" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">MySQL</text>
+<rect x="340" y="220" width="140" height="46" rx="8" fill="#f2f8fd" stroke="#0972d3" />
+<circle cx="359" cy="243" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="359" cy="243" r="4" fill="#0972d3"/>
+<text x="374" y="248" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">PostgreSQL</text>
+<rect x="490" y="220" width="140" height="46" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="509" cy="243" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="524" y="248" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">MariaDB</text>
+<rect x="640" y="220" width="140" height="46" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="659" cy="243" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="674" y="248" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Oracle</text>
+<circle cx="450" cy="215" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="450" y="220" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="800" y="205" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Engine version</text>
+<rect x="800" y="215" width="260" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="812" y="237" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">PostgreSQL 17.x-R1</text>
+<text x="1038" y="237" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="40" y="300" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Templates</text>
+<circle cx="47" cy="323" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="62" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Production</text>
+<circle cx="207" cy="323" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="222" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Dev/Test</text>
+<circle cx="367" cy="323" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="367" cy="323" r="4" fill="#0972d3"/>
+<text x="382" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Free tier</text>
+<circle cx="560" cy="323" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="560" y="328" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="362" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Settings</text>
+<text x="40" y="388" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">DB instance identifier</text>
+<rect x="40" y="398" width="300" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="420" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-pg</text>
+<text x="370" y="388" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Master username</text>
+<rect x="370" y="398" width="240" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="382" y="420" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">postgres</text>
+<circle cx="635" cy="415" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="635" y="420" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="40" y="465" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Credentials management</text>
+<rect x="40" y="478" width="330" height="54" rx="8" fill="#f2f8fd" stroke="#0972d3" />
+<circle cx="61" cy="495" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="61" cy="495" r="4" fill="#0972d3"/>
+<text x="76" y="500" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Managed in AWS Secrets Manager</text>
+<text x="76" y="520" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">RDS generates and stores the password</text>
+<rect x="385" y="478" width="250" height="54" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="406" cy="505" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="421" y="510" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Self managed</text>
+<circle cx="390" cy="470" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="390" y="475" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<text x="700" y="455" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Instance class</text>
+<rect x="700" y="465" width="360" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="712" y="487" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">db.t4g.micro</text>
+<text x="1038" y="487" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="700" y="545" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Storage  gp3 · 20 GiB · autoscaling off</text>
+</svg>

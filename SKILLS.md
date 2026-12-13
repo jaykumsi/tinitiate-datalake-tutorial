@@ -49,6 +49,12 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    `## Appendix`. `validation/reconcile.sql` is generated: `python validation/reconcile.py --print-sql > validation/reconcile.sql`
    (run inside `advanced-migration-support/`) after changing a check. The only code lab is the optional metadata API in CloudShell.
    Its Markdown pages (manual, README, AmeriMed domain pages, incidents) have generated HTML pages beside them: after editing any of them run `python scripts/render_advanced_pages.py`, and never hand-edit those HTML files. The AmeriMed page illustrations come from `scripts/make_amerimed_figures.py` (`images/screenshot/amerimed-*`, `s3iceberg-*`).
+9. **Postgres courses** (`postgres-gold/`, `postgres-silver-gold/`): each manual (`Lake_to_Postgres_*_Tutorial.md`) is the
+   source of its `index.html` (rendered by `render_advanced_pages.py`) and of its own `lab-files/` (exported by
+   `export_lab_files.py`). Labs 1–4, 7 and the Troubleshooting table are shared text: change them in both manuals.
+   Figures are in `images/screenshot/postgres/` (`lab*` shared, `gold-*`, `silver-*`), drawn by `scripts/make_postgres_figures.py`;
+   its `ring_lines()` rings terminal lines by line number. The course tabs (four courses) live in `COURSES` in
+   `render_advanced_pages.py` and, hand-built, in the headers of `index.html` and `advanced-migration-support/index.html`.
 
 ## 3. Change the architecture board
 

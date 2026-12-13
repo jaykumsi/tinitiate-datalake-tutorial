@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">EC2 Instance Connect</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">ec2-user@ip-172-31-20-15  ·  tini-dl-sqlserver  ·  ~/pg</text>
+<rect x="20" y="90" width="1060" height="530" rx="6" fill="#0f1419" stroke="#0f1419" />
+<text x="40" y="122" fill="#7ee787" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">$ pg -U postgres -f 04_verify.sql</text>
+<text x="40" y="145" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">     table_name     | count</text>
+<text x="40" y="168" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> dim_patient        |     5</text>
+<text x="40" y="191" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> dim_doctor         |     5</text>
+<text x="40" y="214" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> dim_medication     |     5</text>
+<text x="40" y="237" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> fact_prescriptions |     5</text>
+<text x="40" y="260" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> fact_encounters    |    12</text>
+<text x="40" y="283" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> patient_region | encounters | known_charges | unknown_charges</text>
+<text x="40" y="306" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> North          |          5 |        770.00 |               0</text>
+<text x="40" y="329" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> South          |          3 |        400.00 |               1</text>
+<text x="40" y="352" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> West           |          4 |        530.00 |               0</text>
+<text x="40" y="375" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  ... 8 encounters without prescriptions, medication_cost 145.00, dashboard 12 | 1700.00</text>
+<text x="40" y="398" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">         published_at          | published_by | rows_published</text>
+<text x="40" y="421" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 2026-12-12 11:08:41.52+00     | glue_writer  |             12</text>
+<text x="40" y="444" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  # After the foundation&#x27;s Lab 10 changes: East 1 90 / North 3 420 / South 5 925 / West 4 530 (1965).</text>
+<rect x="30" y="127" width="300" height="141" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="350" cy="197.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="350" y="202.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="30" y="265" width="620" height="95" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="670" cy="312.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="670" y="317.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="30" y="380" width="620" height="49" rx="8" fill="none" stroke="#ffe500" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="670" cy="404.5" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="670" y="409.5" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+</svg>

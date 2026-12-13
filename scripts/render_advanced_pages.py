@@ -1,4 +1,4 @@
-"""Render the advanced course's Markdown pages as styled HTML pages.
+"""Render the advanced and Postgres courses' Markdown pages as styled HTML pages.
 
 The Markdown files stay the source of truth (they also read well on GitHub).
 Each one gets an HTML page beside it that uses the foundation page's styles
@@ -10,6 +10,8 @@ and the console illustrations:
     .../s3-to-iceberg/README.md                 -> .../s3-to-iceberg/index.html
     incidents/scenarios.md, rca-template.md     -> incidents/scenarios.html, rca-template.html
     README.md                                   -> about.html (index.html is the hand-built course page)
+    postgres-gold/Lake_to_Postgres_Gold_Tutorial.md               -> postgres-gold/index.html
+    postgres-silver-gold/Lake_to_Postgres_Silver_Gold_Tutorial.md -> postgres-silver-gold/index.html
 
 Links between these Markdown files are rewritten to the HTML pages. Run after
 editing any of them:
@@ -41,7 +43,18 @@ PAGES = {  # Markdown source -> (HTML page, kicker)
         ("advanced-migration-support/incidents/scenarios.html", "Advanced course · Incidents"),
     "advanced-migration-support/incidents/rca-template.md":
         ("advanced-migration-support/incidents/rca-template.html", "Advanced course · Incidents"),
+    "postgres-gold/Lake_to_Postgres_Gold_Tutorial.md":
+        ("postgres-gold/index.html", "Postgres course · Bronze and Silver in the lake, Gold in RDS"),
+    "postgres-silver-gold/Lake_to_Postgres_Silver_Gold_Tutorial.md":
+        ("postgres-silver-gold/index.html", "Postgres course · Bronze in the lake, Silver and Gold in RDS"),
 }
+# The course tabs in every page's header: (folder, tab label, course page).
+COURSES = [
+    ("", "Foundation Lab", "index.html"),
+    ("advanced-migration-support", "Advanced Migration Support", "advanced-migration-support/index.html"),
+    ("postgres-gold", "Postgres: Gold", "postgres-gold/index.html"),
+    ("postgres-silver-gold", "Postgres: Silver + Gold", "postgres-silver-gold/index.html"),
+]
 # Other Markdown files that already have an HTML page.
 OTHER = {
     "DataLake_Formation_Tutorial.md": "index.html",
@@ -138,7 +151,13 @@ def build(source, page, kicker, css):
                   for a, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', article))
     here = posixpath.dirname(page)
     rel = lambda p: posixpath.relpath(p, here or ".")  # noqa: E731
-    course = rel("advanced-migration-support/index.html")
+    folder = page.split("/")[0]
+    _, course_name, course_page = next(c for c in COURSES if c[0] == folder)
+    current = ' aria-current="page"'
+    tabs = "".join(f'<a href="{rel(p)}"{current if f == folder else ""}>{n}</a>' for f, n, p in COURSES)
+    # A course whose manual is its own course page links its crumb to the foundation course.
+    crumb = (f'<a href="{rel(course_page)}">{course_name}</a>' if course_page != page
+             else f'<a href="{rel("index.html")}">Tinitiate data lake courses</a>')
     mermaid = ('<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";'
                'm.initialize({startOnLoad:true,theme:"neutral"});</script>' if 'class="mermaid"' in article else "")
     rail = (f'<nav class="rail" aria-label="Contents"><details id="toc" open><summary>Contents</summary>'
@@ -158,10 +177,10 @@ def build(source, page, kicker, css):
 </head>
 <body>
 <header class="band strip">
-  <div class="brandbar"><img src="{rel('images/tinitiate-logo-reversed.png')}" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="{rel('index.html')}">Foundation Lab</a><a href="{course}" aria-current="page">Advanced Migration Support</a></nav></div>
+  <div class="brandbar"><img src="{rel('images/tinitiate-logo-reversed.png')}" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages">{tabs}</nav></div>
   <div class="wrap">
     <div>
-      <p class="crumbs"><a href="{course}">Advanced Migration Support</a> / {html.escape(plain_title)}</p>
+      <p class="crumbs">{crumb} / {html.escape(plain_title)}</p>
       <p class="kicker">{kicker}</p>
       <h1>{html.escape(plain_title)}</h1>
       {f'<p class="lede">{lede_html}</p>' if lede_html else ''}

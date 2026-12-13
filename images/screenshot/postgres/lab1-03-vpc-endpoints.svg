@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon VPC</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">VPC  &gt;  Endpoints</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Virtual private cloud</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Your VPCs</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Subnets</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Route tables</text>
+<rect x="8" y="213" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="230" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Endpoints</text>
+<text x="20" y="260" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Security</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Security groups</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Endpoints (7)</text>
+<rect x="920" y="110" width="140" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="990.0" y="131" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Create endpoint</text>
+<rect x="250" y="150" width="780" height="272" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="151" width="778" height="33" fill="#f2f3f5"/>
+<text x="262" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<text x="462" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Service name</text>
+<text x="792" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Endpoint type</text>
+<text x="932" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Status</text>
+<line x1="250" y1="184" x2="1030" y2="184" stroke="#d1d5db"/>
+<text x="262" y="206" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-s3</text>
+<text x="462" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.s3</text>
+<text x="792" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Gateway</text>
+<text x="932" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="218" x2="1030" y2="218" stroke="#d1d5db"/>
+<text x="262" y="240" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-glue</text>
+<text x="462" y="240" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.glue</text>
+<text x="792" y="240" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="240" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="252" x2="1030" y2="252" stroke="#d1d5db"/>
+<text x="262" y="274" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-lakeformation</text>
+<text x="462" y="274" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.lakeformation</text>
+<text x="792" y="274" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="274" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="286" x2="1030" y2="286" stroke="#d1d5db"/>
+<text x="262" y="308" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-sts</text>
+<text x="462" y="308" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.sts</text>
+<text x="792" y="308" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="308" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="320" x2="1030" y2="320" stroke="#d1d5db"/>
+<text x="262" y="342" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-secretsmanager</text>
+<text x="462" y="342" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.secretsmanager</text>
+<text x="792" y="342" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="342" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="354" x2="1030" y2="354" stroke="#d1d5db"/>
+<text x="262" y="376" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-logs</text>
+<text x="462" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.logs</text>
+<text x="792" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<line x1="250" y1="388" x2="1030" y2="388" stroke="#d1d5db"/>
+<text x="262" y="410" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-monitoring</text>
+<text x="462" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">com.amazonaws.us-east-1.monitoring</text>
+<text x="792" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface</text>
+<text x="932" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Available</text>
+<circle cx="1055" cy="200" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1055" y="205" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="450" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Gateway (S3): a route in the route table, free.</text>
+<text x="250" y="474" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Interface (the other six): a network interface in your subnet with tini-dl-glue-sg,</text>
+<text x="250" y="498" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">and private DNS, so the usual service names resolve to it inside the VPC.</text>
+<text x="250" y="534" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Each interface endpoint bills per hour until you delete it (Lab 9).</text>
+</svg>

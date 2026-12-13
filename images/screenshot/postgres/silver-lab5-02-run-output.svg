@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  dl-bronze-to-pg-silver  &gt;  Runs</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data connections</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">dl-bronze-to-pg-silver</text>
+<text x="250" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Script</text>
+<text x="326" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Job details</text>
+<text x="442" y="165" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Runs</text>
+<rect x="442" y="173" width="32" height="3" fill="#0972d3"/>
+<text x="502" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Schedules</text>
+<line x1="250" y1="177" x2="1060" y2="177" stroke="#d1d5db"/>
+<rect x="250" y="190" width="760" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="191" width="758" height="33" fill="#f2f3f5"/>
+<text x="262" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Run status</text>
+<text x="442" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Start time</text>
+<text x="652" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Duration</text>
+<text x="812" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Logs</text>
+<line x1="250" y1="224" x2="1010" y2="224" stroke="#d1d5db"/>
+<text x="262" y="246" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Succeeded</text>
+<text x="442" y="246" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Today 11:05</text>
+<text x="652" y="246" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">3 m 12 s</text>
+<text x="812" y="246" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Output logs ↗</text>
+<circle cx="1040" cy="241" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1040" y="246" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="288" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Output logs (the job&#x27;s print lines):</text>
+<rect x="250" y="300" width="400" height="164" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="264" y="326" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined patients: 0</text>
+<text x="264" y="346" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined doctors: 0</text>
+<text x="264" y="366" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined medications: 0</text>
+<text x="264" y="386" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined encounters: 0</text>
+<text x="264" y="406" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined prescriptions: 0</text>
+<text x="264" y="426" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">quarantined encounter_types: 1</text>
+<text x="264" y="446" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.patients: 5 rows</text>
+<rect x="665" y="300" width="400" height="204" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="679" y="326" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.doctors: 5 rows</text>
+<text x="679" y="346" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.medications: 5 rows</text>
+<text x="679" y="366" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.encounter_types: 3 rows</text>
+<text x="679" y="386" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.encounters: 12 rows</text>
+<text x="679" y="406" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.prescriptions: 5 rows</text>
+<text x="679" y="426" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">stage.quarantine: 1 rows</text>
+<text x="679" y="446" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ran: CALL silver.publish()</text>
+<text x="679" y="466" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ran: CALL gold.refresh()</text>
+<text x="679" y="486" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">committed</text>
+<circle cx="530" cy="283" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="530" y="288" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<circle cx="1065" cy="492" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1065" y="497" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="250" y="580" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Silver and Gold change in one transaction: both CALLs, then one commit.</text>
+</svg>

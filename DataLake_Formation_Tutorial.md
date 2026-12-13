@@ -17,7 +17,7 @@ A working **medallion data lake** on Amazon S3 that:
 6. Protects all of it with **AWS Lake Formation**: registered locations, database and table grants, hidden patient-identifying columns, LF-Tags and row filters.
 7. Runs end to end as a **Glue Workflow**.
 
-> **Next course:** after this one, the [Advanced Migration Support course](advanced-migration-support/index.html) continues on the same lake. It covers EMR Serverless, incremental Iceberg `MERGE`, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Don't run this course's cleanup (Lab 11) until you have finished both.
+> **Next course:** after this one, the [Advanced Migration Support course](advanced-migration-support/index.html) continues on the same lake. It covers EMR Serverless, incremental Iceberg `MERGE`, reconciliation, fine-grained access tests, Spark troubleshooting and production triage. Two shorter courses serve the AmeriMed data from **Amazon RDS for PostgreSQL**: [Postgres: Gold](postgres-gold/index.html) keeps Bronze and Silver in the lake and publishes Gold to Postgres, and [Postgres: Silver + Gold](postgres-silver-gold/index.html) keeps only Bronze in the lake. Don't run this course's cleanup (Lab 11) until you have finished the courses you take next.
 
 ### Architecture
 
@@ -1921,10 +1921,10 @@ SELECT medicationid, op, unitcost, dms_commit_ts
 FROM bronze_db.medications WHERE medicationid IN (2, 5, 6)
 ORDER BY medicationid, dms_commit_ts;
 -- 2 I 10.00 / 2 U 12.50 / 5 I 25.00 / 5 D ... / 6 I 30.00
+```
 
 ![S3 Medications folder with the load file and a new CDC file, and the Athena history of medications 2, 5 and 6](images/screenshot/lab10/02-bronze-cdc-history.svg)
 *Figure 10.1: ① the new CDC file next to the load file, ② Bronze keeps every change. Illustration.*
-```
 
 ### 10.2 Build the workflow
 
@@ -1970,10 +1970,10 @@ SELECT sum(medication_cost) FROM gold_db.fact_prescriptions;                    
 SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges
 FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 -- East 1 90 / North 3 420 / South 5 925 / West 4 530   (total 1965)
+```
 
 ![Athena result after the workflow: East 1 90, North 3 420, South 5 925, West 4 530](images/screenshot/lab10/03-athena-gold-after-cdc.svg)
 *Figure 10.3: Gold after the CDC run ①: the totals moved with patient 3. Illustration.*
-```
 
 Sign in as `dl-analyst-south` again: the same query now returns `South 5`. Nobody changed the filter; patient 3 moved to the South, so encounters 5 and 6 now pass it.
 
@@ -2252,10 +2252,10 @@ In the **S3** console, open `silver/healthcare-amerimed/encounters/`. It holds m
 
 ```text
 metadata/00000-<uuid>.metadata.json     <- schema + partition spec, no snapshot yet
+```
 
 ![S3 silver/healthcare-amerimed/encounters/ after CREATE TABLE: only a metadata folder with one metadata.json](images/screenshot/bonus/03-s3-iceberg-metadata-only.svg)
 *Figure B.4: after B.3: ① only `metadata/`, ② one metadata file. Illustration.*
-```
 
 > Iceberg can also partition by a hidden transform: `PARTITIONED BY (month(encounter_date))`. This lab keeps an explicit `encounter_month` column to match the Glue job in the advanced course.
 
@@ -2938,7 +2938,7 @@ Then, in the **S3** console, open `landing/`, tick the `healthcare-amerimed/` fo
 
 ## Lab 11: Cleanup
 
-> **Taking the [advanced course](advanced-migration-support/index.html) next?** Stop here: it uses this lake (Bronze, Silver, Gold, the roles and the grants). Do this cleanup after the advanced course's own Lab 11.
+> **Taking the [advanced course](advanced-migration-support/index.html) or a Postgres course ([Gold](postgres-gold/index.html), [Silver + Gold](postgres-silver-gold/index.html)) next?** Stop here: they use this lake (Bronze, Silver, Gold, the roles and the grants) and the Lab 3 host. Do this cleanup after their own cleanup labs.
 
 Delete in this order: the billable resources first (DMS and EC2), then everything else. Each step is in the console named in bold.
 
@@ -3387,6 +3387,7 @@ aws iam delete-policy --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/tini-dl-lak
 ## Going further
 
 - **The advanced course**: the [Advanced Migration Support course](advanced-migration-support/index.html) ([manual](advanced-migration-support/Advanced_Migration_Support_Tutorial.md)) runs the Silver load incrementally on EMR Serverless, proves it with reconciliation checks, tests every Lake Formation grant as the real consumer roles, and practises incident triage on this lake.
+- **Gold or Silver in PostgreSQL**: the [Postgres: Gold](postgres-gold/index.html) course publishes this course's Gold to Amazon RDS for PostgreSQL from a Glue job in your VPC; [Postgres: Silver + Gold](postgres-silver-gold/index.html) moves Silver there too and builds Gold with SQL.
 - **Incremental Iceberg MERGE**: combine Glue job bookmarks with `MERGE INTO glue_catalog.silver_db.encounters USING bronze_changes …` so each run applies only new CDC rows instead of rebuilding current state from all Bronze history. The Bonus lab shows the `MERGE` in Athena; the advanced course's [`bronze_to_silver_iceberg.py`](advanced-migration-support/domains/healthcare-amerimed/bronze_to_silver_iceberg.py) shows it in Spark.
 - **Type 2 dimensions**: keep the history of master data (patient 3's old region, medication 2's old price) with `valid_from` / `valid_to` columns, so past encounters keep the values they had at the time.
 - **Glue job bookmarks**: process only Bronze files that arrived since the last run.

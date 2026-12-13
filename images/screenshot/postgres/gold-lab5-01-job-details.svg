@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  dl-silver-to-pg-gold  &gt;  Job details</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data connections</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">dl-silver-to-pg-gold</text>
+<text x="250" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Script</text>
+<text x="326" y="165" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Job details</text>
+<rect x="326" y="173" width="88" height="3" fill="#0972d3"/>
+<text x="442" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Runs</text>
+<text x="502" y="165" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Schedules</text>
+<line x1="250" y1="177" x2="1060" y2="177" stroke="#d1d5db"/>
+<text x="250" y="205" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Name</text>
+<text x="450" y="205" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-silver-to-pg-gold</text>
+<text x="250" y="235" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">IAM Role</text>
+<text x="450" y="235" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-glue-role</text>
+<text x="250" y="265" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Glue version</text>
+<text x="450" y="265" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Glue 5.0</text>
+<text x="250" y="295" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Worker type / workers</text>
+<text x="450" y="295" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">G 1X / 2</text>
+<text x="250" y="325" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Job bookmark</text>
+<text x="450" y="325" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Disable</text>
+<text x="250" y="365" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">▾ Advanced properties</text>
+<text x="250" y="398" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Connections</text>
+<rect x="250" y="408" width="380" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<rect x="258" y="414" width="110" height="22" rx="11" fill="#e9f2fd" stroke="#0972d3" />
+<text x="313" y="430" fill="#0972d3" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">tini-dl-pg  ✕</text>
+<text x="600" y="430" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="655" cy="425" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="655" y="430" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="472" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Job parameters</text>
+<rect x="250" y="482" width="230" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="262" y="504" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">--PG_SECRET</text>
+<rect x="495" y="482" width="330" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="507" y="504" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-pg-glue-writer</text>
+<circle cx="850" cy="499" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="850" y="504" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="250" y="545" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">The connection runs the job in the VPC: same subnet and tini-dl-glue-sg as the connection.</text>
+<rect x="890" y="565" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="930.0" y="586" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Save</text>
+<rect x="980" y="565" width="70" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="1015.0" y="586" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+</svg>

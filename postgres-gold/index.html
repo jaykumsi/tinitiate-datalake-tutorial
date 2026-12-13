@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data lake to PostgreSQL: Gold in Amazon RDS | Tinitiate AI</title>
+<!-- Generated from Lake_to_Postgres_Gold_Tutorial.md by scripts/render_advanced_pages.py: edit the Markdown, then rerun. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an instructor-led lab manual students follow step by step
+   IDEA a Tinitiate AI lab manual: black brand header with the logo, exact panels, dense reference tables
+   PICTURE the full pipeline diagram, On-Prem to Gold with Lake Formation governing, large under the title
+   COLOUR Tinitiate brand: black #0b0b0c bands, signal yellow #ffe500 accent, white ground, warm grey zones; bronze/silver/gold only in the diagram
+   TYPE Space Grotesk 600 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: black brand strip with title and figures, diagram full width beneath, then sticky contents rail beside the manual; phone: title, diagram, collapsible contents, manual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111113,#ececee);--mute:light-dark(#55565c,#a6a7ad);--rule:light-dark(#e2e2de,#2a2a2e);--zone:light-dark(#f6f6f2,#18181b);--black:#0b0b0c;--accent:#ffe500;--link:light-dark(#111113,#ffe500);--code:#141416;--codeink:#ececee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--link);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--black);color:#fff;border-bottom:4px solid var(--accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:#c9cacf}
+.brandbar{max-width:1240px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brandbar img{height:34px;width:auto;display:block}
+.brandbar span{font-size:14px;color:#a6a7ad;letter-spacing:.01em}
+.course-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.course-tabs a{color:#d8d8dc;text-decoration:none;border:1px solid #45454b;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.course-tabs a:hover{border-color:var(--accent);color:var(--accent)}
+.course-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#111}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs div{background:var(--black);padding:12px 14px}
+.figs b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif;white-space:nowrap;color:var(--accent)}
+.figs span{font-size:14px;color:#c9cacf}
+.archband{background:#f3f3ef;color:#16161a;border-bottom:1px solid #e2e2de}
+.archtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}
+.archtop h2{font:600 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4a4b52;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;border-top:2px solid #16161a}
+.legend i.d{border-top-style:dashed}
+.legend b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px}
+.arch{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.05fr);column-gap:40px;row-gap:20px;align-items:stretch}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zone{display:flex;flex-direction:column;gap:10px}
+.zh{display:flex;align-items:center;justify-content:center;gap:8px;background:#16161a;color:#fff;font:600 16px "Space Grotesk",sans-serif;padding:10px 12px;border-radius:3px}
+.zh svg{width:18px;height:18px;color:#ffe500}
+.zbody{flex:1;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sh{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#16161a;background:#ececE6;border-left:3px solid #ffe500;padding:5px 8px}
+.sh svg{width:14px;height:14px}
+.card{position:relative;z-index:3;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;background:#fbfbf8;border:1px solid #dcdcd6;border-radius:4px;padding:10px}
+.card>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#16161a;color:#ffe500}
+.card b{display:block;font:600 14.5px/1.25 "Space Grotesk",sans-serif}
+.card small{display:block;font-size:12.5px;line-height:1.45;color:#4a4b52}
+.card code{font:12px "JetBrains Mono",monospace;background:#efefe9;padding:0 3px;border-radius:2px;overflow-wrap:anywhere}
+.lake .zh{background:#ffe500;color:#16161a}
+.lake .zh svg{color:#16161a}
+.lake .zbody{background:#fffdf2;border-color:#e8d54a}
+.lakesub{font-size:12.5px;color:#4a4b52;text-align:center;margin:0}
+.lakesub code{font:12px "JetBrains Mono",monospace}
+.medal{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);column-gap:6px;align-items:start;padding-top:44px;position:relative}
+.layer{position:relative;z-index:3;text-align:center}
+.layer svg{width:64px;height:72px;display:block;margin:0 auto 6px}
+.layer b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.layer .db{display:block;font:500 12px "JetBrains Mono",monospace;color:#16161a;margin-bottom:4px}
+.layer small{display:block;font-size:12px;line-height:1.45;color:#4a4b52}
+.layer code{font:11.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.dq{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:#8a4b00;background:#fff1d6;border:1px solid #f0c27a;border-radius:10px;padding:2px 8px}
+.hop{text-align:center;font-size:11px;font-weight:600;line-height:1.25;color:#16161a;padding-top:46px}
+.hop .ar{display:block;height:2px;background:#16161a;margin:5px 0 6px;position:relative}
+.hop .ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #16161a;border-right:0}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#16161a;color:#ffe500;font-size:11px;font-weight:700;vertical-align:middle}
+.lane{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;color:#1b6b3a}
+.proc{border:1.5px dashed #b9b9b0;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.proch{display:flex;align-items:center;justify-content:center;gap:6px;background:#16161a;color:#fff;font-size:12.5px;font-weight:600;padding:6px 8px;border-radius:3px;text-align:center}
+.proch svg{width:14px;height:14px;color:#ffe500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{font-size:12px;line-height:1.45;color:#4a4b52}
+.steps b{display:block;font:600 13px "Space Grotesk",sans-serif;color:#16161a}
+.wf{font-size:12px;color:#16161a;text-align:center;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px;line-height:1.3;color:#4a4b52}
+.tiles svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#efefe9;color:#16161a;display:block;margin:0 auto 4px}
+.tiles b{display:block;color:#16161a;font-weight:600}
+.under{font-size:12px;color:#4a4b52;text-align:center;margin:0}
+.gov{margin-top:22px}
+.gov .zh{margin-bottom:10px}
+.govgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcard{background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:12px}
+.gcard h3{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Space Grotesk",sans-serif;margin:0 0 10px;color:#16161a}
+.gcard h3 svg{width:16px;height:16px}
+.hops{margin-top:26px;background:#fff;border:1px solid #dcdcd6;border-radius:4px;padding:16px 18px}
+.hops h3{font:600 19px "Space Grotesk",sans-serif;margin:0 0 4px}
+.hops p{margin:0 0 10px;font-size:14px;color:#4a4b52}
+.hops table{font-size:13.5px;color:#16161a}
+.hops th{background:#f3f3ef;border-bottom:2px solid #16161a;color:#16161a}
+.hops td{border-bottom:1px solid #e6e6e0}
+.hops td:first-child{width:34px}
+.hops code{font:12px "JetBrains Mono",monospace;background:#f3f3ef;padding:0 3px;overflow-wrap:anywhere}
+@media(max-width:1080px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}.lake{grid-column:1/-1;order:3}.cons{order:4;grid-column:1/-1}.wires{display:none}.govgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.arch{grid-template-columns:minmax(0,1fr)}.medal{grid-template-columns:minmax(0,1fr);row-gap:6px;padding-top:24px}.hop{padding-top:0}.hop .ar{width:2px;height:18px;margin:4px auto}.hop .ar::after{right:-4px;top:auto;bottom:-2px;border:5px solid transparent;border-top:7px solid #16161a;border-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}.govgrid{grid-template-columns:minmax(0,1fr)}.lane{position:static;margin-bottom:6px}}
+.main .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.rail summary{font:600 15px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;list-style:none}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.rail a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.35}
+.rail a:hover,.rail a.on{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
+article{max-width:860px}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;border-top:4px solid var(--ink);padding-top:18px;margin:56px 0 18px}
+article h2:first-child{margin-top:0}
+article h3{font:600 21px/1.25 "Space Grotesk",sans-serif;margin:34px 0 10px}
+article h4{font:600 17px/1.3 "Space Grotesk",sans-serif;margin:26px 0 8px;color:var(--ink)}
+article hr{border:0;margin:0}
+article p,article li{max-width:72ch}
+article code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0 20px}
+.code pre{background:var(--code);color:var(--codeink);padding:16px 18px;margin:0;overflow-x:auto;border-radius:4px;border-left:4px solid var(--accent)}
+.code pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;background:#26262a;color:#ececee;border:1px solid #3c3c42;border-radius:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{background:var(--accent);color:#111}.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px Inter,sans-serif;text-align:left;background:var(--zone);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote.note{margin:18px 0;padding:12px 18px;background:var(--zone);border-left:4px solid var(--accent)}
+blockquote.note p{margin:6px 0}
+.answers{margin-top:16px;border:1px solid var(--rule);padding:10px 16px}
+.answers summary{font-weight:600;cursor:pointer;min-height:32px}
+article img{cursor:zoom-in;display:block;max-width:100%;height:auto;margin:14px 0 4px;border:1px solid var(--rule);border-radius:8px;background:#f4f4f4}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:#ffe500}
+.hljs-string{color:#9be2a8}
+.hljs-comment{color:#8890a8;font-style:italic}
+.hljs-number,.hljs-variable,.hljs-template-variable{color:#ffc58a}
+.hljs-title,.hljs-function,.hljs-attr{color:#f3a4ff}
+footer{background:var(--black);color:#a6a7ad;font-size:14px;border-top:4px solid var(--accent)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+footer img{height:30px;width:auto;display:block}
+footer p{margin:0;max-width:62ch}
+footer b{color:#fff;font-weight:600}
+@media(max-width:900px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static;max-height:none;border:1px solid var(--rule);padding:4px 14px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.strip .wrap{grid-template-columns:minmax(0,1fr)}
+.crumbs{font-size:14px;color:#a6a7ad;margin:0 0 12px}.crumbs a{color:#d8d8dc}
+article em:only-child{display:block;font-size:13.5px;color:var(--mute);margin:0 0 18px}
+article p:has(> img){margin:0}
+article td code{overflow-wrap:normal;white-space:nowrap}
+article details{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:18px 0}
+article details summary{cursor:pointer;font-weight:600}
+pre.mermaid{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:16px;text-align:center;overflow:auto}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="brandbar"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><span>Data Engineering Track · Hands-on Lab Manual</span><nav class="course-tabs" aria-label="Course pages"><a href="../index.html">Foundation Lab</a><a href="../advanced-migration-support/index.html">Advanced Migration Support</a><a href="index.html" aria-current="page">Postgres: Gold</a><a href="../postgres-silver-gold/index.html">Postgres: Silver + Gold</a></nav></div>
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="../index.html">Tinitiate data lake courses</a> / Data lake to PostgreSQL: Gold in Amazon RDS</p>
+      <p class="kicker">Postgres course · Bronze and Silver in the lake, Gold in RDS</p>
+      <h1>Data lake to PostgreSQL: Gold in Amazon RDS</h1>
+      <p class="lede">Keep Bronze and Silver in the S3 data lake, and serve Gold from Amazon RDS for PostgreSQL. A Glue job reads the Silver Iceberg tables, builds the same star schema as the foundation's Lab 8, and publishes it to Postgres in one transaction. Reports and BI tools then read ordinary Postgres tables.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap">
+    <nav class="rail" aria-label="Contents"><details id="toc" open><summary>Contents</summary><ol><li><a href="#0-about-this-course">0. About this course</a></li><li><a href="#lab-1-network-security-groups-and-vpc-endpoints">Lab 1: Network: security groups and VPC endpoints</a></li><li><a href="#lab-2-create-the-rds-for-postgresql-instance">Lab 2: Create the RDS for PostgreSQL instance</a></li><li><a href="#lab-3-connect-with-psql-and-create-the-gold-schema">Lab 3: Connect with psql and create the Gold schema</a></li><li><a href="#lab-4-the-secret-the-role-and-the-glue-connection">Lab 4: The secret, the role and the Glue connection</a></li><li><a href="#lab-5-silver-gold-in-postgres-with-a-glue-job">Lab 5: Silver → Gold in Postgres with a Glue job</a></li><li><a href="#lab-6-query-gold-in-postgres">Lab 6: Query Gold in Postgres</a></li><li><a href="#lab-7-who-may-read-gold-tables-columns-and-rows">Lab 7: Who may read Gold: tables, columns and rows</a></li><li><a href="#lab-8-changes-end-to-end">Lab 8: Changes end to end</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#lab-9-cleanup">Lab 9: Cleanup</a></li><li><a href="#knowledge-check">Knowledge check</a></li></ol></details></nav>
+    <article><blockquote class="note">
+<p><strong>Companion course:</strong> <a href="../postgres-silver-gold/index.html">Data lake to PostgreSQL: Silver and Gold in Amazon RDS</a> keeps only Bronze in the lake and moves Silver to Postgres too. Labs 1–4 and 7 are the same in both courses; Labs 5, 6 and 8 differ.</p>
+</blockquote>
+<h2 id="0-about-this-course">0. About this course</h2>
+<h3 id="what-you-will-build">What you will build</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Layer</th>
+  <th>Where it lives</th>
+  <th>Built by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Bronze</td>
+  <td>S3 <code>bronze/</code>, catalog <code>bronze_db</code></td>
+  <td>the foundation course (DMS and a crawler)</td>
+</tr>
+<tr>
+  <td>Silver</td>
+  <td>S3 <code>silver/</code>, Iceberg tables in <code>silver_db</code></td>
+  <td>the foundation course (Lab 7)</td>
+</tr>
+<tr>
+  <td><strong>Gold</strong></td>
+  <td><strong>RDS for PostgreSQL</strong>, database <code>amerimed</code>, schema <code>gold</code></td>
+  <td><strong>this course</strong>: the Glue job <code>dl-silver-to-pg-gold</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart LR
+  SQL[(SQL Server&lt;br/&gt;amerimed)] -- DMS --&gt; B[Bronze&lt;br/&gt;S3 Parquet]
+  B -- dl-bronze-to-silver --&gt; S[Silver&lt;br/&gt;S3 Iceberg]
+  S -- &quot;dl-silver-to-pg-gold&lt;br/&gt;(Glue, in your VPC)&quot; --&gt; ST[(Postgres&lt;br/&gt;stage.*)]
+  ST -- &quot;CALL gold.publish()&lt;br/&gt;one transaction&quot; --&gt; G[(Postgres&lt;br/&gt;gold.*)]
+  G --&gt; BI[Reports and BI&lt;br/&gt;bi_reader, bi_south]
+</pre>
+<p>Why put Gold in Postgres? The lake is the cheapest place to keep every version of every row, and Spark is good at rebuilding Silver from history. Gold is small, read often and queried by tools that expect a database: dashboards with many short queries, applications that look up one patient, and BI tools that only speak JDBC/ODBC. Postgres answers those in milliseconds, enforces keys and gives you roles, column privileges and row-level security that every BI tool understands.</p>
+<h3 id="learning-objectives">Learning objectives</h3>
+<p>By the end you can:</p>
+<ol>
+<li>Create a private RDS for PostgreSQL instance and reach it only from the resources that need it.</li>
+<li>Run a Glue job inside your VPC, with the VPC endpoints it needs to reach S3, the Data Catalog and Lake Formation.</li>
+<li>Keep database passwords in AWS Secrets Manager, and give the job read access to exactly one secret.</li>
+<li>Load Postgres from Spark without ever showing readers a half-loaded table (load <code>stage</code>, then publish in one transaction).</li>
+<li>Grant BI users tables, columns and rows in Postgres, the same three levels Lake Formation gave you in the lake.</li>
+<li>Rerun the pipeline after source changes and prove Gold in Postgres matches the lake.</li>
+</ol>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>The <a href="../index.html">foundation course</a> through <strong>Lab 7</strong> (Silver Iceberg tables in <code>silver_db</code>). Lab 8 (Gold in S3) is optional; if you did it, Lab 6 compares the two Golds.</li>
+<li>The foundation's Lab 3 host <code>tini-dl-sqlserver</code> still running: you use its browser terminal to run <code>psql</code> in Docker.</li>
+<li>The foundation's names: the lake bucket <code>&lt;LAKE_BUCKET&gt;</code>, the role <code>tini-dl-glue-role</code>, the region (the examples use <code>us-east-1</code>).</li>
+</ul>
+<h3 id="names-you-will-use">Names you will use</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Thing</th>
+  <th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RDS instance</td>
+  <td><code>tini-dl-pg</code> (PostgreSQL 17, <code>db.t4g.micro</code>)</td>
+</tr>
+<tr>
+  <td>Database / schemas</td>
+  <td><code>amerimed</code> / <code>gold</code>, <code>stage</code></td>
+</tr>
+<tr>
+  <td>Postgres logins</td>
+  <td><code>postgres</code> (master), <code>glue_writer</code> (the job), <code>bi_reader</code> and <code>bi_south</code> (Lab 7)</td>
+</tr>
+<tr>
+  <td>Security groups</td>
+  <td><code>tini-dl-glue-sg</code> (Glue and the endpoints), <code>tini-dl-pg-sg</code> (the database)</td>
+</tr>
+<tr>
+  <td>Secret</td>
+  <td><code>tini-dl-pg-glue-writer</code></td>
+</tr>
+<tr>
+  <td>Glue connection / job</td>
+  <td><code>tini-dl-pg</code> / <code>dl-silver-to-pg-gold</code></td>
+</tr>
+<tr>
+  <td>Placeholders</td>
+  <td><code>&lt;PG_ENDPOINT&gt;</code> (Lab 2), <code>&lt;GLUE_WRITER_PASSWORD&gt;</code>, <code>&lt;ACCOUNT_ID&gt;</code>, <code>&lt;REGION&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="course-files">Course files</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a download href="lab-files/postgres/01_setup.sql">01_setup.sql</a></td>
+  <td>Lab 3: the <code>glue_writer</code> login and the schemas</td>
+</tr>
+<tr>
+  <td><a download href="lab-files/postgres/02_gold_tables.sql">02_gold_tables.sql</a></td>
+  <td>Lab 3: Gold tables, staging tables, <code>gold.publish()</code></td>
+</tr>
+<tr>
+  <td><a download href="lab-files/postgres/secret.json">secret.json</a></td>
+  <td>Lab 4: the secret's key/value pairs</td>
+</tr>
+<tr>
+  <td><a download href="lab-files/iam/tini-dl-glue-pg-secret-policy.json">tini-dl-glue-pg-secret-policy.json</a></td>
+  <td>Lab 4: let the Glue role read the secret</td>
+</tr>
+<tr>
+  <td><a download href="lab-files/glue/silver_to_pg_gold.py">silver_to_pg_gold.py</a></td>
+  <td>Lab 5: the Glue job</td>
+</tr>
+<tr>
+  <td><a download href="lab-files/postgres/04_verify.sql">04_verify.sql</a></td>
+  <td>Labs 6 and 8: the checks</td>
+</tr>
+<tr>
+  <td><a download href="lab-files/postgres/03_governance.sql">03_governance.sql</a></td>
+  <td>Lab 7: BI logins, column and row security</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cost-note">Cost note</h3>
+<p><code>db.t4g.micro</code> with 20 GiB costs about $0.02 an hour (it may be free-tier eligible). The six interface VPC endpoints cost about $0.01 an hour each, plus data. The Glue runs are a few minutes each. Expect well under $5 for the course <strong>if you finish Lab 9 (cleanup)</strong>. RDS and the endpoints bill until you delete them, even when idle.</p>
+<hr />
+<h2 id="lab-1-network-security-groups-and-vpc-endpoints">Lab 1: Network: security groups and VPC endpoints</h2>
+<p>The database will have <strong>no public address</strong>. Only two things may reach it: the Glue job and the Lab 3 host where you run <code>psql</code>. A Glue job that uses a connection runs <strong>inside your VPC</strong> and gets only private addresses, so it also needs <strong>VPC endpoints</strong> to reach S3 and the AWS APIs it calls.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">Glue job (tini-dl-glue-sg) ──5432──▶ RDS tini-dl-pg (tini-dl-pg-sg)
+tini-dl-sqlserver host     ──5432──▶ RDS tini-dl-pg
+Glue job ──▶ S3 gateway endpoint (free) and interface endpoints for Glue, Lake Formation, STS, Secrets Manager, CloudWatch
+</code></pre></div>
+<h3 id="1-1-two-security-groups">1.1 Two security groups</h3>
+<p><strong>Find the subnet first.</strong> In <strong>EC2 → Instances</strong>, select <code>tini-dl-sqlserver</code> and open the <strong>Networking</strong> tab. Note its <strong>VPC ID</strong> (the default VPC), its <strong>Subnet ID</strong> and <strong>Availability Zone</strong> (for example <code>us-east-1a</code>). The Glue connection, the endpoints and the database all go in that VPC, and the Glue connection and endpoints in that subnet.</p>
+<p><strong>The Glue security group.</strong> In <strong>EC2 → Security Groups</strong>, choose <strong>Create security group</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Name / Description</td>
+  <td><code>tini-dl-glue-sg</code> / <code>Glue jobs and VPC endpoints</code></td>
+</tr>
+<tr>
+  <td>VPC</td>
+  <td>the default VPC</td>
+</tr>
+<tr>
+  <td>Inbound rules</td>
+  <td>none for now</td>
+</tr>
+<tr>
+  <td>Outbound rules</td>
+  <td>keep the default (all traffic)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose <strong>Create security group</strong>. Then, on the new group, choose <strong>Edit inbound rules → Add rule</strong>: <strong>Type All TCP</strong>, <strong>Source Custom</strong>, and as the source the group itself, <code>tini-dl-glue-sg</code> ①. Choose <strong>Save rules</strong> ②.</p>
+<p><img src="../images/screenshot/postgres/lab1-01-glue-sg-self-reference.svg" alt="EC2 security group tini-dl-glue-sg, Edit inbound rules: All TCP from the group itself" loading="lazy">
+<em>Figure 1.1: the self-referencing rule on <code>tini-dl-glue-sg</code>. Illustration.</em></p>
+<blockquote class="note">
+<p><strong>Why a rule that points at itself?</strong> Glue's Spark driver and workers talk to each other over many TCP ports. Glue refuses to start a job in a VPC unless its security group lets members of the group reach each other. The same group goes on the VPC endpoints, so the rule also lets the job reach them on port 443.</p>
+</blockquote>
+<p><strong>The database security group.</strong> Create a second group, <code>tini-dl-pg-sg</code> (description <code>RDS PostgreSQL for the lake</code>, default VPC), with two inbound rules:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Type</th>
+  <th>Port</th>
+  <th>Source</th>
+  <th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PostgreSQL</td>
+  <td>5432</td>
+  <td><code>tini-dl-glue-sg</code></td>
+  <td>the Glue job</td>
+</tr>
+<tr>
+  <td>PostgreSQL</td>
+  <td>5432</td>
+  <td><code>tini-dl-sqlserver-sg</code></td>
+  <td><code>psql</code> on the Lab 3 host</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../images/screenshot/postgres/lab1-02-pg-sg-inbound.svg" alt="EC2 security group tini-dl-pg-sg inbound rules: PostgreSQL 5432 from tini-dl-glue-sg and from tini-dl-sqlserver-sg" loading="lazy">
+<em>Figure 1.2: <code>tini-dl-pg-sg</code>: ① from the Glue group, ② from the Lab 3 host's group. No rule from the internet. Illustration.</em></p>
+<h3 id="1-2-vpc-endpoints">1.2 VPC endpoints</h3>
+<p>Open the <strong>VPC</strong> console → <strong>Endpoints</strong> → <strong>Create endpoint</strong>.</p>
+<p><strong>S3 (gateway, free).</strong> Name <code>tini-dl-s3</code>, <strong>Type: AWS services</strong>, search <code>s3</code> and pick <code>com.amazonaws.&lt;REGION&gt;.s3</code> with <strong>Type Gateway</strong>. <strong>VPC</strong>: the default VPC. <strong>Route tables</strong>: tick the default VPC's main route table. <strong>Create endpoint</strong>. If the VPC already has an S3 gateway endpoint, skip this one.</p>
+<p><strong>Interface endpoints.</strong> Create one for each service below. For each: <strong>Type AWS services</strong>, the service name, <strong>VPC</strong> the default VPC, <strong>Subnets</strong>: tick only the Availability Zone from 1.1 and choose its subnet, <strong>Security groups</strong>: only <code>tini-dl-glue-sg</code>, and keep <strong>Enable DNS name</strong> (private DNS) ticked.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Service</th>
+  <th>The job uses it to …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>tini-dl-glue</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.glue</code></td>
+  <td>read table definitions from the Data Catalog</td>
+</tr>
+<tr>
+  <td><code>tini-dl-lakeformation</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.lakeformation</code></td>
+  <td>get credentials for the Silver locations</td>
+</tr>
+<tr>
+  <td><code>tini-dl-sts</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.sts</code></td>
+  <td>use its role's temporary credentials</td>
+</tr>
+<tr>
+  <td><code>tini-dl-secretsmanager</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.secretsmanager</code></td>
+  <td>read the Postgres login</td>
+</tr>
+<tr>
+  <td><code>tini-dl-logs</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.logs</code></td>
+  <td>write its logs</td>
+</tr>
+<tr>
+  <td><code>tini-dl-monitoring</code></td>
+  <td><code>com.amazonaws.&lt;REGION&gt;.monitoring</code></td>
+  <td>send its metrics</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../images/screenshot/postgres/lab1-03-vpc-endpoints.svg" alt="VPC Endpoints list: tini-dl-s3 Gateway and six Interface endpoints, all Available" loading="lazy">
+<em>Figure 1.3: VPC → Endpoints when all seven are ① Available. Illustration.</em></p>
+<p>Wait until every endpoint's <strong>Status</strong> is <em>Available</em> (a few minutes).</p>
+<blockquote class="note">
+<p><strong>Teaching points</strong></p>
+<ul>
+<li>A Glue job without a connection runs in AWS's network and reaches S3 and the APIs over the internet. With a connection it runs in <strong>your</strong> VPC, with private addresses only. Without endpoints (or a NAT gateway) it waits on S3 or Glue until the run times out.</li>
+<li>Private DNS makes the whole VPC resolve, for example, <code>secretsmanager.us-east-1.amazonaws.com</code> to the endpoint. The endpoints admit only members of <code>tini-dl-glue-sg</code>, so if other workloads in this VPC call these services, add their security groups to the endpoints.</li>
+<li>A NAT gateway in a private subnet is the other common design: one gateway covers every AWS service and the internet. Endpoints keep the traffic on the AWS network and let you see exactly which services the job uses.</li>
+</ul>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> two security groups; seven endpoints <em>Available</em>.</p>
+<hr />
+<h2 id="lab-2-create-the-rds-for-postgresql-instance">Lab 2: Create the RDS for PostgreSQL instance</h2>
+<p>Open the <strong>Aurora and RDS</strong> console → <strong>Databases</strong> → <strong>Create database</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Creation method</td>
+  <td><strong>Standard create</strong> (also called <em>Full configuration</em>)</td>
+</tr>
+<tr>
+  <td>Engine</td>
+  <td><strong>PostgreSQL</strong>, the newest <strong>PostgreSQL 17</strong> version offered</td>
+</tr>
+<tr>
+  <td>Template</td>
+  <td><strong>Free tier</strong> (or <strong>Sandbox</strong> / <strong>Dev/Test</strong> with <strong>Single-AZ</strong>)</td>
+</tr>
+<tr>
+  <td>DB instance identifier</td>
+  <td><code>tini-dl-pg</code></td>
+</tr>
+<tr>
+  <td>Master username</td>
+  <td><code>postgres</code></td>
+</tr>
+<tr>
+  <td>Credentials management</td>
+  <td><strong>Managed in AWS Secrets Manager</strong> (RDS creates and stores the password)</td>
+</tr>
+<tr>
+  <td>Instance class</td>
+  <td>Burstable, <code>db.t4g.micro</code></td>
+</tr>
+<tr>
+  <td>Storage</td>
+  <td>gp3, 20 GiB; untick <strong>Enable storage autoscaling</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../images/screenshot/postgres/lab2-01-rds-engine-template.svg" alt="RDS Create database: Standard create, PostgreSQL 17, Free tier template, identifier tini-dl-pg, master user postgres, credentials managed in Secrets Manager" loading="lazy">
+<em>Figure 2.1: Create database: ① engine, ② template, ③ the identifier and master user, ④ credentials in Secrets Manager. Illustration.</em></p>
+<p><strong>Connectivity:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Compute resource</td>
+  <td><strong>Don't connect to an EC2 compute resource</strong> (you made the rules yourself in Lab 1)</td>
+</tr>
+<tr>
+  <td>Virtual private cloud</td>
+  <td>the default VPC</td>
+</tr>
+<tr>
+  <td>DB subnet group</td>
+  <td><code>default</code></td>
+</tr>
+<tr>
+  <td><strong>Public access</strong></td>
+  <td><strong>No</strong></td>
+</tr>
+<tr>
+  <td>VPC security group</td>
+  <td><strong>Choose existing</strong>: <code>tini-dl-pg-sg</code> only (remove <code>default</code>)</td>
+</tr>
+<tr>
+  <td>Availability Zone</td>
+  <td>the zone from Lab 1.1</td>
+</tr>
+<tr>
+  <td>Database authentication</td>
+  <td>Password authentication</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../images/screenshot/postgres/lab2-02-rds-connectivity.svg" alt="RDS Create database, Connectivity: default VPC, Public access No, the existing security group tini-dl-pg-sg, the Availability Zone" loading="lazy">
+<em>Figure 2.2: Connectivity: ① no public access, ② only <code>tini-dl-pg-sg</code>. Illustration.</em></p>
+<p>Expand <strong>Additional configuration</strong>:</p>
+<ul>
+<li><strong>Initial database name:</strong> <code>amerimed</code>. Without it RDS creates only the <code>postgres</code> database.</li>
+<li><strong>Backup retention period:</strong> 1 day.</li>
+<li><strong>Enable deletion protection:</strong> unticked, so Lab 9 can delete it.</li>
+</ul>
+<p>Choose <strong>Create database</strong>. Creating takes about 10 minutes. When <strong>Status</strong> is <em>Available</em>, open <code>tini-dl-pg</code>; on the <strong>Connectivity &amp; security</strong> tab copy the <strong>Endpoint</strong> ①, for example <code>tini-dl-pg.abc123xyz.us-east-1.rds.amazonaws.com</code>. That is <code>&lt;PG_ENDPOINT&gt;</code> from now on. Check that <strong>Publicly accessible</strong> says <em>No</em> ② and the security group is <code>tini-dl-pg-sg</code> ③.</p>
+<p><img src="../images/screenshot/postgres/lab2-03-rds-endpoint.svg" alt="RDS database tini-dl-pg, Connectivity &amp;amp; security tab: the endpoint with its copy button, port 5432, Publicly accessible No, security group tini-dl-pg-sg" loading="lazy">
+<em>Figure 2.3: the instance's Connectivity &amp; security tab. Illustration.</em></p>
+<blockquote class="note">
+<p><strong>Teaching points</strong></p>
+<ul>
+<li><em>Single-AZ</em> and <code>db.t4g.micro</code> are for class. Production Gold usually runs <strong>Multi-AZ</strong> (a standby in a second zone with automatic failover) and a larger class, and often a read replica for BI.</li>
+<li>RDS PostgreSQL 15 and later sets <code>rds.force_ssl = 1</code>: every connection is encrypted. <code>psql</code> and the JDBC driver both use TLS without extra settings.</li>
+</ul>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> <code>tini-dl-pg</code> is <em>Available</em>, not publicly accessible, and you have <code>&lt;PG_ENDPOINT&gt;</code>.</p>
+<hr />
+<h2 id="lab-3-connect-with-psql-and-create-the-gold-schema">Lab 3: Connect with psql and create the Gold schema</h2>
+<p>You run <code>psql</code> from the official <code>postgres</code> Docker image on the foundation's Lab 3 host, which already has Docker and is allowed through <code>tini-dl-pg-sg</code>.</p>
+<p><strong>Get the master password.</strong> In RDS open <code>tini-dl-pg</code> → <strong>Configuration</strong> tab → <strong>Master credentials ARN</strong> → <strong>Manage in Secrets Manager</strong>. In the secret (named <code>rds!db-…</code>) choose <strong>Retrieve secret value</strong> and copy <strong>password</strong>.</p>
+<p><strong>Open the terminal.</strong> In <strong>EC2 → Instances</strong>, select <code>tini-dl-sqlserver</code> → <strong>Connect</strong> → <strong>EC2 Instance Connect</strong> → <strong>Connect</strong> (foundation Lab 3.1). Then:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">mkdir -p ~/pg &amp;&amp; cd ~/pg
+export PGHOST=&lt;PG_ENDPOINT&gt;
+alias pg='docker run --rm -it -v &quot;$PWD&quot;:/work -w /work -e PGHOST -e PGSSLMODE=require postgres:17 psql -d amerimed'
+</code></pre></div>
+<p>The alias runs <code>psql</code> in a throwaway container. <code>-v &quot;$PWD&quot;:/work</code> lets it read the SQL files in <code>~/pg</code>. The first run downloads the image (about 150 MB).</p>
+<p><strong>Create the files.</strong> Create <code>01_setup.sql</code> and <code>02_gold_tables.sql</code> in <code>~/pg</code> with <code>cat &gt; file</code>, paste, Enter, <strong>Ctrl+D</strong>, exactly as in the foundation's Lab 3. In <code>01_setup.sql</code>, replace <code>&lt;GLUE_WRITER_PASSWORD&gt;</code> with a password of your own (letters and digits are easiest). Keep it for Lab 4.</p>
+<p><strong>Download:</strong> <a download href="lab-files/postgres/01_setup.sql">01_setup.sql</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 01_setup.sql: run once in psql as the master user (postgres), connected to the amerimed database.
+-- Replace &lt;GLUE_WRITER_PASSWORD&gt; first. Use the same value in the Secrets Manager secret (Lab 4.1).
+
+-- The login the Glue job uses. It may load and publish Gold, nothing else.
+CREATE ROLE glue_writer LOGIN PASSWORD '&lt;GLUE_WRITER_PASSWORD&gt;';
+
+-- Only roles that are granted CONNECT may open the database.
+REVOKE ALL ON DATABASE amerimed FROM PUBLIC;
+GRANT CONNECT ON DATABASE amerimed TO glue_writer;
+
+CREATE SCHEMA gold;    -- what reports and BI tools read
+CREATE SCHEMA stage;   -- where the Glue job loads each run before publishing it to gold
+
+GRANT USAGE ON SCHEMA gold, stage TO glue_writer;
+
+SELECT current_database(), current_user, version();
+</code></pre></div>
+<p><strong>Download:</strong> <a download href="lab-files/postgres/02_gold_tables.sql">02_gold_tables.sql</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 02_gold_tables.sql: the Gold star schema, its staging copies and the publish procedure.
+-- Run once in psql as the master user (postgres), connected to amerimed, after 01_setup.sql.
+
+-- ---------- dimensions: one row per patient, doctor, medication ----------
+CREATE TABLE gold.dim_patient (
+    patient_id      integer PRIMARY KEY,
+    patient_name    text    NOT NULL,
+    patient_number  text,
+    region          text
+);
+
+CREATE TABLE gold.dim_doctor (
+    doctor_id       integer PRIMARY KEY,
+    doctor_name     text    NOT NULL,
+    license_number  text,
+    specialty       text
+);
+
+CREATE TABLE gold.dim_medication (
+    medication_id   integer PRIMARY KEY,
+    medication_name text,
+    medication_code text,
+    unit_cost       numeric(12,2)
+);
+
+-- ---------- facts ----------
+-- One row per prescription.
+CREATE TABLE gold.fact_prescriptions (
+    prescription_id integer PRIMARY KEY,
+    encounter_id    integer NOT NULL,
+    medication_id   integer NOT NULL,
+    encounter_month text,
+    quantity        integer,
+    unit_cost       numeric(12,2),
+    medication_cost numeric(12,2)
+);
+
+-- One row per encounter: the primary key makes a repeated charge impossible.
+CREATE TABLE gold.fact_encounters (
+    encounter_id        integer PRIMARY KEY,
+    patient_id          integer NOT NULL,
+    doctor_id           integer NOT NULL,
+    encounter_reference text,
+    encounter_date      date,
+    encounter_month     text,
+    encounter_type      text,
+    encounter_type_name text,
+    status              text,
+    charge              numeric(12,2),
+    service_units       integer,
+    patient_region      text,
+    doctor_specialty    text,
+    prescription_count  bigint,
+    medication_cost     numeric(12,2),
+    has_prescription    boolean
+);
+CREATE INDEX ON gold.fact_encounters (encounter_month);
+CREATE INDEX ON gold.fact_encounters (patient_region);
+
+-- For dashboards: month x region x encounter type.
+CREATE TABLE gold.agg_monthly_encounters (
+    encounter_month       text,
+    patient_region        text,
+    encounter_type_name   text,
+    encounters            bigint,
+    known_charges         numeric(14,2),
+    unknown_charges       bigint,
+    medication_cost       numeric(14,2),
+    encounters_without_rx bigint
+);
+
+-- ---------- staging: same columns, no keys; the Glue job truncates and reloads these ----------
+CREATE TABLE stage.dim_patient            (LIKE gold.dim_patient);
+CREATE TABLE stage.dim_doctor             (LIKE gold.dim_doctor);
+CREATE TABLE stage.dim_medication         (LIKE gold.dim_medication);
+CREATE TABLE stage.fact_prescriptions     (LIKE gold.fact_prescriptions);
+CREATE TABLE stage.fact_encounters        (LIKE gold.fact_encounters);
+CREATE TABLE stage.agg_monthly_encounters (LIKE gold.agg_monthly_encounters);
+
+-- One row per publish, so you can see when Gold last changed.
+CREATE TABLE gold.load_log (
+    published_at   timestamptz NOT NULL DEFAULT now(),
+    published_by   text        NOT NULL DEFAULT session_user,
+    rows_published bigint
+);
+
+-- ---------- publish: replace all of Gold in ONE transaction ----------
+-- Readers see the old Gold or the new Gold, never a half-loaded one.
+-- If any insert fails (for example a duplicate key), nothing changes.
+-- SECURITY DEFINER: the procedure runs with its owner's rights, so glue_writer
+-- can change Gold only through this procedure, never directly.
+CREATE PROCEDURE gold.publish()
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = pg_catalog, pg_temp
+AS $$
+BEGIN
+    TRUNCATE gold.dim_patient, gold.dim_doctor, gold.dim_medication,
+             gold.fact_prescriptions, gold.fact_encounters, gold.agg_monthly_encounters;
+    INSERT INTO gold.dim_patient            SELECT * FROM stage.dim_patient;
+    INSERT INTO gold.dim_doctor             SELECT * FROM stage.dim_doctor;
+    INSERT INTO gold.dim_medication         SELECT * FROM stage.dim_medication;
+    INSERT INTO gold.fact_prescriptions     SELECT * FROM stage.fact_prescriptions;
+    INSERT INTO gold.fact_encounters        SELECT * FROM stage.fact_encounters;
+    INSERT INTO gold.agg_monthly_encounters SELECT * FROM stage.agg_monthly_encounters;
+    INSERT INTO gold.load_log (rows_published)
+    SELECT (SELECT count(*) FROM gold.fact_encounters);
+END $$;
+
+-- ---------- what the Glue job may do ----------
+-- Load the staging tables (Spark truncates them, then inserts).
+GRANT SELECT, INSERT, TRUNCATE ON ALL TABLES IN SCHEMA stage TO glue_writer;
+-- Publish them. No privilege on the gold tables themselves.
+REVOKE EXECUTE ON PROCEDURE gold.publish() FROM PUBLIC;
+GRANT EXECUTE ON PROCEDURE gold.publish() TO glue_writer;
+
+\dt gold.*
+\dt stage.*
+</code></pre></div>
+<p><strong>Run them.</strong> Connect as the master user and paste the password from Secrets Manager when asked:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pg -U postgres
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">amerimed=&gt; \i 01_setup.sql
+amerimed=&gt; \i 02_gold_tables.sql
+amerimed=&gt; \q
+</code></pre></div>
+<p><code>\i</code> runs a file. <code>01_setup.sql</code> ends by printing the database, your user and the PostgreSQL version; <code>02_gold_tables.sql</code> ends by listing seven tables in <code>gold</code> (six plus <code>load_log</code>) and six in <code>stage</code>.</p>
+<p><img src="../images/screenshot/postgres/lab3-01-terminal-psql-setup.svg" alt="Instance Connect terminal: the pg alias, psql connected to amerimed as postgres, \i 01_setup.sql printing CREATE ROLE and CREATE SCHEMA, and \i 02_gold_tables.sql listing the gold tables" loading="lazy">
+<em>Figure 3.1: <code>psql</code> in Docker on the Lab 3 host: ① connect, ② run the setup file, ③ the Gold tables. Illustration.</em></p>
+<blockquote class="note">
+<p><strong>Teaching points</strong></p>
+<ul>
+<li>Iceberg in the lake doesn't enforce primary keys; Postgres does. If a bug ever produced two rows for encounter 1, <code>gold.publish()</code> would fail on the key and leave the old Gold in place. That is the opposite of a silent double count.</li>
+<li><code>stage</code> and <code>gold</code> have the same columns (<code>LIKE</code>). Spark only ever writes to <code>stage</code>. <code>glue_writer</code> has no privilege on the <code>gold</code> tables at all: it can change them only by calling <code>gold.publish()</code>, which runs as its owner (<code>SECURITY DEFINER</code>).</li>
+</ul>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> <code>\dt gold.*</code> lists <code>agg_monthly_encounters</code>, <code>dim_doctor</code>, <code>dim_medication</code>, <code>dim_patient</code>, <code>fact_encounters</code>, <code>fact_prescriptions</code> and <code>load_log</code>.</p>
+<hr />
+<h2 id="lab-4-the-secret-the-role-and-the-glue-connection">Lab 4: The secret, the role and the Glue connection</h2>
+<h3 id="4-1-store-the-job-s-login-in-secrets-manager">4.1 Store the job's login in Secrets Manager</h3>
+<p>Open <strong>Secrets Manager</strong> → <strong>Store a new secret</strong>:</p>
+<ol>
+<li><p><strong>Secret type: Other type of secret.</strong> Under <strong>Key/value pairs</strong> choose <strong>Plaintext</strong> and paste the JSON below, with your endpoint and the <code>glue_writer</code> password from Lab 3.</p>
+<p><strong>Download:</strong> <a download href="lab-files/postgres/secret.json">secret.json</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;username&quot;: &quot;glue_writer&quot;,
+  &quot;password&quot;: &quot;&lt;GLUE_WRITER_PASSWORD&gt;&quot;,
+  &quot;engine&quot;: &quot;postgres&quot;,
+  &quot;host&quot;: &quot;&lt;PG_ENDPOINT&gt;&quot;,
+  &quot;port&quot;: 5432,
+  &quot;dbname&quot;: &quot;amerimed&quot;
+}
+</code></pre></div>
+</li>
+<li><p><strong>Encryption key:</strong> <code>aws/secretsmanager</code>. Choose <strong>Next</strong>.</p>
+</li>
+<li><p><strong>Secret name:</strong> <code>tini-dl-pg-glue-writer</code>. Choose <strong>Next</strong>, leave rotation off, <strong>Next</strong>, <strong>Store</strong>.</p>
+</li>
+</ol>
+<p><img src="../images/screenshot/postgres/lab4-01-secret-key-values.svg" alt="Secrets Manager: secret tini-dl-pg-glue-writer, Retrieve secret value showing the keys username, password, engine, host, port and dbname" loading="lazy">
+<em>Figure 4.1: the stored secret ①, its key/value pairs ②. Illustration.</em></p>
+<p>The Glue connection uses <code>username</code> and <code>password</code>; the job also reads <code>host</code>, <code>port</code> and <code>dbname</code>, so the job code holds no address and no password.</p>
+<h3 id="4-2-let-the-glue-role-read-that-secret">4.2 Let the Glue role read that secret</h3>
+<p>In <strong>IAM → Roles</strong>, open <code>tini-dl-glue-role</code> → <strong>Add permissions → Create inline policy</strong> → <strong>JSON</strong>. Paste the policy, replacing <code>&lt;REGION&gt;</code> and <code>&lt;ACCOUNT_ID&gt;</code>, then name it <code>tini-dl-glue-pg-secret</code> and choose <strong>Create policy</strong>.</p>
+<p><strong>Download:</strong> <a download href="lab-files/iam/tini-dl-glue-pg-secret-policy.json">tini-dl-glue-pg-secret-policy.json</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;ReadThePostgresLogin&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [&quot;secretsmanager:GetSecretValue&quot;, &quot;secretsmanager:DescribeSecret&quot;],
+      &quot;Resource&quot;: &quot;arn:aws:secretsmanager:&lt;REGION&gt;:&lt;ACCOUNT_ID&gt;:secret:tini-dl-pg-glue-writer-*&quot;
+    }
+  ]
+}
+</code></pre></div>
+<blockquote class="note">
+<p>Secrets Manager adds six random characters to every secret's ARN (<code>tini-dl-pg-glue-writer-AbC123</code>), hence the <code>-*</code>. The role can read this one secret and not the RDS master secret. Its managed policy <code>AWSGlueServiceRole</code> already allows the network interfaces a job needs in a VPC.</p>
+</blockquote>
+<h3 id="4-3-create-the-glue-connection">4.3 Create the Glue connection</h3>
+<p>In <strong>AWS Glue → Data connections</strong> choose <strong>Create connection</strong>:</p>
+<ol>
+<li><strong>Data source: JDBC</strong>. Choose <strong>Next</strong>.</li>
+<li><strong>JDBC URL:</strong> <code>jdbc:postgresql://&lt;PG_ENDPOINT&gt;:5432/amerimed</code></li>
+<li><strong>Credential type: AWS Secrets Manager</strong>, secret <code>tini-dl-pg-glue-writer</code>.</li>
+<li><strong>Network options:</strong> <strong>VPC</strong> the default VPC, <strong>Subnet</strong> the subnet from Lab 1.1, <strong>Security groups</strong> <code>tini-dl-glue-sg</code>.</li>
+<li>Choose <strong>Next</strong>, name it <code>tini-dl-pg</code>, <strong>Next</strong>, <strong>Create connection</strong>.</li>
+</ol>
+<p>Then select <code>tini-dl-pg</code> → <strong>Actions → Test connection</strong>, choose the role <code>tini-dl-glue-role</code> and <strong>Confirm</strong>. The test takes a minute or two and must end with <em>successfully connected</em>.</p>
+<p><img src="../images/screenshot/postgres/lab4-02-glue-connection.svg" alt="Glue Create connection: JDBC URL to tini-dl-pg on port 5432, AWS Secrets Manager secret tini-dl-pg-glue-writer, the default VPC, the subnet and tini-dl-glue-sg; Test connection succeeded" loading="lazy">
+<em>Figure 4.2: the connection: ① the JDBC URL, ② the secret, ③ the network, ④ the test result. Illustration.</em></p>
+<blockquote class="note">
+<p>If the test times out, check in this order: the self-referencing rule on <code>tini-dl-glue-sg</code> (Lab 1.1), the 5432 rule from <code>tini-dl-glue-sg</code> on <code>tini-dl-pg-sg</code>, the subnet (the same zone as the endpoints), then the inline policy. <em>password authentication failed</em> means the secret's password differs from the one in <code>01_setup.sql</code>.</p>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> the connection test succeeds.</p>
+<hr />
+<h2 id="lab-5-silver-gold-in-postgres-with-a-glue-job">Lab 5: Silver → Gold in Postgres with a Glue job</h2>
+<p>The job builds Gold exactly as the foundation's Lab 8 does: the same three dimensions, the two facts and the dashboard table, with prescriptions summed <strong>per encounter first</strong> so no charge is repeated. Only the last step changes. Instead of Parquet files in <code>gold/</code>, it loads the <code>stage</code> tables over JDBC and then calls <code>gold.publish()</code>.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">silver_db (Iceberg) ──read via catalog──▶ Spark builds Gold ──JDBC──▶ stage.* ──CALL gold.publish()──▶ gold.*
+</code></pre></div>
+<p>The job's script:</p>
+<p><strong>Download:</strong> <a download href="lab-files/glue/silver_to_pg_gold.py">silver_to_pg_gold.py</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import json
+import sys
+
+import boto3
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from awsglue.utils import getResolvedOptions
+from pyspark.context import SparkContext
+from pyspark.sql import functions as F
+
+args = getResolvedOptions(sys.argv, [&quot;JOB_NAME&quot;, &quot;PG_SECRET&quot;])
+glue = GlueContext(SparkContext.getOrCreate())
+spark = glue.spark_session
+job = Job(glue)
+job.init(args[&quot;JOB_NAME&quot;], args)
+
+# ---------- where Gold goes: the secret holds the login and the address ----------
+secret = json.loads(boto3.client(&quot;secretsmanager&quot;).get_secret_value(SecretId=args[&quot;PG_SECRET&quot;])[&quot;SecretString&quot;])
+PG = {
+    &quot;url&quot;: f&quot;jdbc:postgresql://{secret['host']}:{secret.get('port', 5432)}/{secret['dbname']}&quot;,
+    &quot;user&quot;: secret[&quot;username&quot;],
+    &quot;password&quot;: secret[&quot;password&quot;],
+    &quot;driver&quot;: &quot;org.postgresql.Driver&quot;,
+}
+
+
+def read(table):
+    &quot;&quot;&quot;Read Silver through the Data Catalog, so Lake Formation permissions apply.&quot;&quot;&quot;
+    return glue.create_dynamic_frame.from_catalog(database=&quot;silver_db&quot;, table_name=table).toDF()
+
+
+def load_stage(df, table):
+    &quot;&quot;&quot;Empty stage.&lt;table&gt; and load it. 'truncate' keeps the table's definition and grants.&quot;&quot;&quot;
+    (df.write.format(&quot;jdbc&quot;).options(**PG)
+       .option(&quot;dbtable&quot;, f&quot;stage.{table}&quot;)
+       .option(&quot;truncate&quot;, &quot;true&quot;)
+       .mode(&quot;overwrite&quot;)
+       .save())
+    print(f&quot;stage.{table}: {df.count()} rows&quot;)
+
+
+def run_sql(statement):
+    &quot;&quot;&quot;Run one SQL statement in Postgres from the Spark driver, in its own transaction.&quot;&quot;&quot;
+    jvm = spark.sparkContext._jvm
+    props = jvm.java.util.Properties()
+    props.setProperty(&quot;user&quot;, PG[&quot;user&quot;])
+    props.setProperty(&quot;password&quot;, PG[&quot;password&quot;])
+    conn = jvm.org.postgresql.Driver().connect(PG[&quot;url&quot;], props)
+    try:
+        conn.setAutoCommit(False)
+        conn.createStatement().execute(statement)
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    print(f&quot;ran: {statement}&quot;)
+
+
+patients, doctors, medications, encounters, prescriptions, encounter_types = (
+    read(t) for t in [&quot;patients&quot;, &quot;doctors&quot;, &quot;medications&quot;, &quot;encounters&quot;,
+                      &quot;prescriptions&quot;, &quot;encounter_types&quot;])
+
+# ---------- dimensions ----------
+dim_patient = patients.select(&quot;patient_id&quot;, &quot;patient_name&quot;, &quot;patient_number&quot;, &quot;region&quot;)
+dim_doctor = doctors.select(&quot;doctor_id&quot;, &quot;doctor_name&quot;, &quot;license_number&quot;, &quot;specialty&quot;)
+dim_medication = medications.select(&quot;medication_id&quot;, &quot;medication_name&quot;, &quot;medication_code&quot;, &quot;unit_cost&quot;)
+
+# ---------- fact_prescriptions: one row per prescription ----------
+fact_prescriptions = (prescriptions
+    .join(medications.select(&quot;medication_id&quot;, &quot;unit_cost&quot;), &quot;medication_id&quot;, &quot;left&quot;)
+    .join(encounters.select(&quot;encounter_id&quot;, &quot;encounter_month&quot;), &quot;encounter_id&quot;, &quot;left&quot;)
+    .withColumn(&quot;medication_cost&quot;, (F.col(&quot;quantity&quot;) * F.col(&quot;unit_cost&quot;)).cast(&quot;decimal(12,2)&quot;))
+    .select(&quot;prescription_id&quot;, &quot;encounter_id&quot;, &quot;medication_id&quot;, &quot;encounter_month&quot;,
+            &quot;quantity&quot;, &quot;unit_cost&quot;, &quot;medication_cost&quot;))
+
+# ---------- fact_encounters: one row per encounter ----------
+# Sum prescriptions per encounter FIRST, so joining never repeats a charge.
+rx_per_encounter = (fact_prescriptions.groupBy(&quot;encounter_id&quot;)
+                    .agg(F.count(&quot;*&quot;).alias(&quot;prescription_count&quot;),
+                         F.sum(&quot;medication_cost&quot;).cast(&quot;decimal(12,2)&quot;).alias(&quot;medication_cost&quot;)))
+
+fact_encounters = (encounters
+    .join(patients.select(&quot;patient_id&quot;, F.col(&quot;region&quot;).alias(&quot;patient_region&quot;)), &quot;patient_id&quot;, &quot;left&quot;)
+    .join(doctors.select(&quot;doctor_id&quot;, F.col(&quot;specialty&quot;).alias(&quot;doctor_specialty&quot;)), &quot;doctor_id&quot;, &quot;left&quot;)
+    .join(encounter_types.select(&quot;encounter_type&quot;, F.col(&quot;description&quot;).alias(&quot;encounter_type_name&quot;)),
+          &quot;encounter_type&quot;, &quot;left&quot;)
+    .join(rx_per_encounter, &quot;encounter_id&quot;, &quot;left&quot;)
+    .withColumn(&quot;patient_region&quot;, F.coalesce(&quot;patient_region&quot;, F.lit(&quot;Unknown&quot;)))
+    .withColumn(&quot;prescription_count&quot;, F.coalesce(&quot;prescription_count&quot;, F.lit(0)))
+    .withColumn(&quot;medication_cost&quot;, F.coalesce(&quot;medication_cost&quot;, F.lit(0).cast(&quot;decimal(12,2)&quot;)))
+    .withColumn(&quot;has_prescription&quot;, F.col(&quot;prescription_count&quot;) &gt; 0)
+    .select(&quot;encounter_id&quot;, &quot;patient_id&quot;, &quot;doctor_id&quot;, &quot;encounter_reference&quot;, &quot;encounter_date&quot;,
+            &quot;encounter_month&quot;, &quot;encounter_type&quot;, &quot;encounter_type_name&quot;, &quot;status&quot;, &quot;charge&quot;,
+            &quot;service_units&quot;, &quot;patient_region&quot;, &quot;doctor_specialty&quot;, &quot;prescription_count&quot;,
+            &quot;medication_cost&quot;, &quot;has_prescription&quot;))
+
+# ---------- agg_monthly_encounters: for dashboards ----------
+agg = (fact_encounters
+       .groupBy(&quot;encounter_month&quot;, &quot;patient_region&quot;, &quot;encounter_type_name&quot;)
+       .agg(F.count(&quot;*&quot;).alias(&quot;encounters&quot;),
+            F.sum(&quot;charge&quot;).cast(&quot;decimal(14,2)&quot;).alias(&quot;known_charges&quot;),
+            F.sum(F.when(F.col(&quot;charge&quot;).isNull(), 1).otherwise(0)).cast(&quot;long&quot;).alias(&quot;unknown_charges&quot;),
+            F.sum(&quot;medication_cost&quot;).cast(&quot;decimal(14,2)&quot;).alias(&quot;medication_cost&quot;),
+            F.sum(F.when(~F.col(&quot;has_prescription&quot;), 1).otherwise(0)).cast(&quot;long&quot;)
+             .alias(&quot;encounters_without_rx&quot;)))
+
+# ---------- load stage.*, then publish all of Gold in one transaction ----------
+for df, table in [(dim_patient, &quot;dim_patient&quot;), (dim_doctor, &quot;dim_doctor&quot;),
+                  (dim_medication, &quot;dim_medication&quot;), (fact_prescriptions, &quot;fact_prescriptions&quot;),
+                  (fact_encounters, &quot;fact_encounters&quot;), (agg, &quot;agg_monthly_encounters&quot;)]:
+    load_stage(df, table)
+
+run_sql(&quot;CALL gold.publish()&quot;)
+
+job.commit()
+</code></pre></div>
+<p>Create the job like the foundation's Lab 4B.2 (<strong>ETL jobs → Script editor → Spark → Start fresh</strong>), paste the script, and set the <strong>Job details</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Name</td>
+  <td><code>dl-silver-to-pg-gold</code></td>
+</tr>
+<tr>
+  <td>IAM Role</td>
+  <td><code>tini-dl-glue-role</code></td>
+</tr>
+<tr>
+  <td>Glue version / Language</td>
+  <td>Glue 5.0 / Python 3</td>
+</tr>
+<tr>
+  <td>Worker type / workers</td>
+  <td>G 1X / <code>2</code></td>
+</tr>
+<tr>
+  <td>Job bookmark</td>
+  <td><strong>Disable</strong></td>
+</tr>
+<tr>
+  <td>Advanced properties → <strong>Connections</strong></td>
+  <td><code>tini-dl-pg</code> ①</td>
+</tr>
+<tr>
+  <td>Advanced properties → <strong>Job parameters</strong></td>
+  <td><code>--PG_SECRET</code> = <code>tini-dl-pg-glue-writer</code> ②</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../images/screenshot/postgres/gold-lab5-01-job-details.svg" alt="Glue job details for dl-silver-to-pg-gold: the role, Glue 5.0, the connection tini-dl-pg and the job parameter --PG_SECRET" loading="lazy">
+<em>Figure 5.1: Job details: ① the connection puts the job in your VPC, ② the secret's name. Illustration.</em></p>
+<p>Choose <strong>Save</strong>, then <strong>Run</strong>. On the <strong>Runs</strong> tab, wait for <em>Succeeded</em> (2–4 minutes; a job in a VPC takes a little longer to start). Open <strong>Output logs</strong>: the six <code>stage.*</code> row counts, then <code>ran: CALL gold.publish()</code>.</p>
+<p><img src="../images/screenshot/postgres/gold-lab5-02-run-output.svg" alt="Glue Runs tab: dl-silver-to-pg-gold Succeeded; Output logs list stage.dim_patient 5 rows through stage.agg_monthly_encounters and ran: CALL gold.publish()" loading="lazy">
+<em>Figure 5.2: ① the run, ② the staged row counts, ③ the publish. Illustration.</em></p>
+<blockquote class="note">
+<p><strong>Teaching points</strong></p>
+<ul>
+<li><strong>Why stage, then publish?</strong> Spark writes over JDBC in many small batches, and on several connections at once. Writing straight into <code>gold</code> would show a dashboard an empty or half-full table for the length of the load. Writing to <code>stage</code> and swapping in one transaction gives Postgres what Iceberg's snapshot gives Silver: readers see the old version or the new one, never a mix.</li>
+<li><code>TRUNCATE</code> inside <code>gold.publish()</code> holds a lock until the transaction commits, so a report that starts mid-publish waits a second, then reads the new Gold. <code>DELETE</code> would let it read the old rows instead, at the cost of dead rows to vacuum.</li>
+<li><code>.option(&quot;truncate&quot;, &quot;true&quot;)</code> with <code>mode(&quot;overwrite&quot;)</code> empties <code>stage.*</code> but keeps the tables. Without it Spark <strong>drops and recreates</strong> them with its own column types and no grants.</li>
+<li>The job reads Silver through the Data Catalog, so Lake Formation still decides what it may read. Postgres decides what it may write.</li>
+</ul>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> the run <em>Succeeded</em> and printed <code>ran: CALL gold.publish()</code>.</p>
+<hr />
+<h2 id="lab-6-query-gold-in-postgres">Lab 6: Query Gold in Postgres</h2>
+<p>Connect as the master user on the Lab 3 host (<code>cd ~/pg</code>, <code>export PGHOST=&lt;PG_ENDPOINT&gt;</code> and the alias again if it is a new terminal) and run the checks.</p>
+<p><strong>Download:</strong> <a download href="lab-files/postgres/04_verify.sql">04_verify.sql</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 04_verify.sql: the Gold checks (Labs 6 and 8). Run in psql as postgres, connected to amerimed.
+-- Expected values are in the comments: before the foundation's Lab 10 changes / after them.
+
+-- Row counts                                    -- before: 5 5 5 5 12 | after: 5 6 5 5 13
+SELECT 'dim_patient' AS table_name, count(*) FROM gold.dim_patient
+UNION ALL SELECT 'dim_doctor', count(*) FROM gold.dim_doctor
+UNION ALL SELECT 'dim_medication', count(*) FROM gold.dim_medication
+UNION ALL SELECT 'fact_prescriptions', count(*) FROM gold.fact_prescriptions
+UNION ALL SELECT 'fact_encounters', count(*) FROM gold.fact_encounters;
+
+-- Encounters and charges by patient region
+SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges,
+       count(*) - count(charge) AS unknown_charges
+FROM gold.fact_encounters GROUP BY patient_region ORDER BY patient_region;
+-- before: North 5 770 0 / South 3 400 1 / West 4 530 0                (total 1700)
+-- after:  East 1 90 0 / North 3 420 0 / South 5 925 0 / West 4 530 0  (total 1965)
+
+-- Encounters without prescriptions                                     -- before: 8 rows
+SELECT encounter_id, encounter_type_name, status
+FROM gold.fact_encounters WHERE NOT has_prescription ORDER BY encounter_id;
+
+-- Medication cost                                                      -- before: 145.00 | after: 102.50
+SELECT sum(medication_cost) AS medication_cost FROM gold.fact_prescriptions;
+
+-- The dashboard table agrees with the fact table
+SELECT sum(encounters) AS encounters, sum(known_charges) AS charges
+FROM gold.agg_monthly_encounters;                                       -- before: 12 1700 | after: 13 1965
+
+-- When was Gold last published, and by whom?
+SELECT * FROM gold.load_log ORDER BY published_at DESC LIMIT 5;
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pg -U postgres -f 04_verify.sql
+</code></pre></div>
+<p>If you already ran the foundation's Lab 10, expect the <em>after</em> values now; otherwise the <em>before</em> values. <code>load_log</code> shows one publish by <code>glue_writer</code>.</p>
+<p><img src="../images/screenshot/postgres/gold-lab6-01-psql-verify.svg" alt="psql output of 04_verify.sql: the row counts, the region totals North 5 770, South 3 400 with 1 unknown, West 4 530, and the load_log row published by glue_writer" loading="lazy">
+<em>Figure 6.1: ① the row counts, ② the region totals, ③ the publish log. Illustration.</em></p>
+<p><strong>The repeated-charge trap, in Postgres.</strong> Gold's key keeps one row per encounter; joining facts at the wrong grain still double counts:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT sum(e.charge) AS wrong_total
+FROM gold.fact_encounters e
+LEFT JOIN gold.fact_prescriptions p USING (encounter_id);  -- 1800 (2065 after Lab 10): encounter 1 counted twice
+
+SELECT sum(charge) AS right_total FROM gold.fact_encounters;  -- 1700 (1965 after Lab 10)
+</code></pre></div>
+<p><strong>Compare with the lake's Gold (if you did foundation Lab 8).</strong> In Athena:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT patient_region, count(*), sum(charge) FROM gold_db.fact_encounters
+GROUP BY patient_region ORDER BY patient_region;
+</code></pre></div>
+<p>The numbers must match Postgres row for row: both are built from the same Silver snapshot by the same logic. If they differ, one of the two jobs ran on an older Silver.</p>
+<p><strong>See the index work.</strong> Postgres uses the index on <code>patient_region</code> once the table is large; on 12 rows it may still choose a scan. Ask it anyway:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">EXPLAIN SELECT count(*) FROM gold.fact_encounters WHERE patient_region = 'South';
+</code></pre></div>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> Athena reads Gold by scanning Parquet in S3: a second or two per query and billed by data scanned. Postgres keeps Gold in memory and indexes, so a dashboard's hundred small queries cost milliseconds each and nothing extra. That is the reason to serve Gold from a database.</p>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> the region totals match the comments, and <code>load_log</code> has a row.</p>
+<hr />
+<h2 id="lab-7-who-may-read-gold-tables-columns-and-rows">Lab 7: Who may read Gold: tables, columns and rows</h2>
+<p>In the lake, Lake Formation granted tables, excluded PII columns and filtered rows (foundation Labs 6 and 9). Postgres has the same three levels, as <code>GRANT</code> on tables, <code>GRANT</code> on columns and row-level security.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Level</th>
+  <th>Lake Formation (foundation)</th>
+  <th>PostgreSQL (this lab)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Table</td>
+  <td>grant <code>SELECT</code> on a table</td>
+  <td><code>GRANT SELECT ON gold.fact_encounters</code></td>
+</tr>
+<tr>
+  <td>Column</td>
+  <td>grant with excluded columns</td>
+  <td><code>GRANT SELECT (patient_id, region) ON gold.dim_patient</code></td>
+</tr>
+<tr>
+  <td>Row</td>
+  <td>data filter <code>patient_region = 'South'</code></td>
+  <td><code>CREATE POLICY … USING (patient_region = 'South')</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Create <code>03_governance.sql</code> in <code>~/pg</code>, replace the two passwords, and run it as <code>postgres</code>.</p>
+<p><strong>Download:</strong> <a download href="lab-files/postgres/03_governance.sql">03_governance.sql</a>, or copy it from the box below.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- 03_governance.sql (Lab 7): who may read Gold, and which columns and rows.
+-- Run in psql as the master user (postgres), connected to amerimed.
+-- Replace &lt;BI_READER_PASSWORD&gt; and &lt;BI_SOUTH_PASSWORD&gt; first.
+
+CREATE ROLE bi_reader LOGIN PASSWORD '&lt;BI_READER_PASSWORD&gt;';   -- the clinic's reporting tool
+CREATE ROLE bi_south  LOGIN PASSWORD '&lt;BI_SOUTH_PASSWORD&gt;';    -- the South region's analyst
+GRANT CONNECT ON DATABASE amerimed TO bi_reader, bi_south;
+GRANT USAGE ON SCHEMA gold TO bi_reader, bi_south;             -- no USAGE on stage
+
+-- Table level: the Gold tables, except the patient dimension ...
+GRANT SELECT ON gold.dim_doctor, gold.dim_medication, gold.fact_prescriptions,
+                gold.fact_encounters, gold.agg_monthly_encounters, gold.load_log
+    TO bi_reader, bi_south;
+
+-- ... column level: the patient dimension without its PII (patient_name, patient_number).
+GRANT SELECT (patient_id, region) ON gold.dim_patient TO bi_reader, bi_south;
+
+-- Row level: bi_south sees only encounters of South patients.
+ALTER TABLE gold.fact_encounters ENABLE ROW LEVEL SECURITY;
+CREATE POLICY all_regions ON gold.fact_encounters FOR SELECT TO bi_reader USING (true);
+CREATE POLICY south_only  ON gold.fact_encounters FOR SELECT TO bi_south  USING (patient_region = 'South');
+-- The owner (postgres, and so gold.publish) is not subject to these policies.
+
+\dp gold.*
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pg -U postgres -f 03_governance.sql
+</code></pre></div>
+<p><strong>Test as the users, not as the administrator.</strong> Connect as <code>bi_south</code>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pg -U bi_south
+</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT patient_region, count(*), sum(charge) FROM gold.fact_encounters GROUP BY 1;
+-- South 3 400   (South 5 925 after Lab 10): only South rows
+SELECT patient_id, region FROM gold.dim_patient;            -- works: allowed columns
+SELECT patient_name FROM gold.dim_patient;                  -- ERROR: permission denied for table dim_patient
+SELECT * FROM stage.fact_encounters;                        -- ERROR: permission denied for schema stage
+</code></pre></div>
+<p>Then connect as <code>bi_reader</code>: the first query returns every region.</p>
+<p><img src="../images/screenshot/postgres/lab7-01-psql-row-column-security.svg" alt="psql as bi_south: the region query returns only South, the allowed columns of dim_patient work, and patient_name and the stage schema are denied" loading="lazy">
+<em>Figure 7.1: as <code>bi_south</code>: ① only South rows, ② allowed columns, ③ PII denied, ④ no access to <code>stage</code>. Illustration.</em></p>
+<p>Rerun the Glue job: it still succeeds. <code>gold.publish()</code> runs as the tables' owner, and the owner is not subject to row-level security.</p>
+<blockquote class="note">
+<p><strong>Teaching points</strong></p>
+<ul>
+<li><code>SELECT *</code> on <code>dim_patient</code> fails for <code>bi_south</code> rather than quietly dropping the PII columns. Lake Formation behaves the same way in Athena. BI tools must list the columns they may read.</li>
+<li>Postgres grants live in the database, not in IAM or Lake Formation. Lake Formation governs the lake up to Silver; once Gold leaves the lake, the database's own grants govern it. Keep both in your access reviews.</li>
+<li>For many regions, put the region in a mapping table (<code>login → region</code>) and write one policy, <code>USING (patient_region IN (SELECT region FROM gold.user_regions WHERE login = current_user))</code>. That is the Postgres equivalent of Lab 9's LF-Tags: one rule, many users.</li>
+</ul>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> <code>bi_south</code> sees only South encounters and cannot read <code>patient_name</code> or <code>stage</code>.</p>
+<hr />
+<h2 id="lab-8-changes-end-to-end">Lab 8: Changes end to end</h2>
+<p>Source changes now flow SQL Server → DMS → Bronze → Silver (the lake) → Gold (Postgres).</p>
+<h3 id="8-1-add-the-postgres-job-to-the-workflow">8.1 Add the Postgres job to the workflow</h3>
+<p>If you built the foundation's <code>dl-medallion</code> workflow (Lab 10.2), add the new job after Silver:</p>
+<ol>
+<li><strong>AWS Glue → Workflows (orchestration)</strong> → <code>dl-medallion</code>.</li>
+<li>In the graph choose the trigger <code>dl-after-silver</code> (it starts <code>dl-silver-to-gold</code> when <code>dl-bronze-to-silver</code> succeeds), then <strong>Add node</strong> → <strong>Jobs</strong> tab → tick <code>dl-silver-to-pg-gold</code> → <strong>Add</strong>.</li>
+</ol>
+<p>A trigger can start several jobs: both Golds now refresh after every Silver run, in parallel.</p>
+<p><img src="../images/screenshot/postgres/gold-lab8-01-workflow.svg" alt="Glue workflow dl-medallion: the trigger dl-after-silver starts both dl-silver-to-gold and dl-silver-to-pg-gold" loading="lazy">
+<em>Figure 8.1: <code>dl-after-silver</code> ① now starts both Gold jobs ②. Illustration.</em></p>
+<p>No workflow? Run the jobs by hand in order: <code>dl-bronze-to-silver</code>, then <code>dl-silver-to-pg-gold</code>.</p>
+<h3 id="8-2-change-the-source-and-run">8.2 Change the source and run</h3>
+<p>If you haven't run the foundation's Lab 10.1 yet, run its <code>changes.sql</code> now (patient 3 moves South, encounter 4 is closed at 175, encounter 13 is added, and so on). Wait a minute for DMS to write the CDC files, then <strong>Actions → Run workflow</strong> on <code>dl-medallion</code>.</p>
+<p>If you already ran Lab 10.1 earlier, Gold in Postgres already shows the changes; run the workflow anyway to see the publish happen again.</p>
+<h3 id="8-3-verify">8.3 Verify</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">pg -U postgres -f 04_verify.sql
+</code></pre></div>
+<p>Compare with the <em>after</em> values: East 1 90 / North 3 420 / South 5 925 / West 4 530, total 1965, medication cost 102.50, and a new row in <code>load_log</code>. As <code>bi_south</code>, the South query now returns <code>South 5 925</code>: nobody changed the policy; patient 3 moved to the South.</p>
+<p><strong>Watch a publish without a half state (optional).</strong> In a second Instance Connect tab, connect as <code>bi_reader</code> and run <code>SELECT count(*), sum(charge) FROM gold.fact_encounters;</code> again and again while the job runs. Every answer is either the old total or the new one.</p>
+<blockquote class="note">
+<p><strong>Teaching point:</strong> this course still rebuilds Gold completely on every run, which is right for small Gold tables. For large facts, load only the changed keys into <code>stage</code> and publish with <code>INSERT … ON CONFLICT (encounter_id) DO UPDATE</code> plus a <code>DELETE</code> for removed keys, still in one transaction.</p>
+</blockquote>
+<p>✅ <strong>Checkpoint:</strong> the totals match the <em>after</em> values and <code>load_log</code> has a second row.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>Likely cause</th>
+  <th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Test connection or job times out</td>
+  <td>missing self-referencing rule, or <code>tini-dl-pg-sg</code> lacks the 5432 rule from <code>tini-dl-glue-sg</code></td>
+  <td>Lab 1.1</td>
+</tr>
+<tr>
+  <td>Job hangs, then fails reading S3 or the catalog</td>
+  <td>no S3 gateway endpoint, or an interface endpoint missing or not <em>Available</em></td>
+  <td>Lab 1.2</td>
+</tr>
+<tr>
+  <td><code>AccessDeniedException … secretsmanager:GetSecretValue</code></td>
+  <td>inline policy missing, or its ARN has the wrong region or account</td>
+  <td>Lab 4.2</td>
+</tr>
+<tr>
+  <td><code>password authentication failed for user &quot;glue_writer&quot;</code></td>
+  <td>the secret's password differs from <code>01_setup.sql</code></td>
+  <td><code>ALTER ROLE glue_writer PASSWORD '…';</code> as <code>postgres</code>, or edit the secret</td>
+</tr>
+<tr>
+  <td><code>permission denied for schema stage</code> / <code>for table …</code></td>
+  <td><code>02_gold_tables.sql</code> grants not run</td>
+  <td>rerun the grants at its end</td>
+</tr>
+<tr>
+  <td><code>duplicate key value violates unique constraint</code> in <code>gold.publish</code></td>
+  <td>Silver has two rows for one key</td>
+  <td><code>SELECT encounter_id, count(*) FROM silver_db.encounters GROUP BY 1 HAVING count(*) &gt; 1</code> in Athena; Gold keeps the previous version until it is fixed</td>
+</tr>
+<tr>
+  <td><code>psql: could not translate host name</code></td>
+  <td><code>PGHOST</code> not set in a new terminal</td>
+  <td><code>export PGHOST=&lt;PG_ENDPOINT&gt;</code></td>
+</tr>
+<tr>
+  <td><code>psql</code> connection timeout from the Lab 3 host</td>
+  <td><code>tini-dl-pg-sg</code> lacks the rule from <code>tini-dl-sqlserver-sg</code></td>
+  <td>Lab 1.1</td>
+</tr>
+<tr>
+  <td><code>Insufficient Lake Formation permission(s)</code> reading Silver</td>
+  <td>the Glue role's Silver grants from foundation Lab 2.4 were removed</td>
+  <td>grant them again</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lab-9-cleanup">Lab 9: Cleanup</h2>
+<blockquote class="note">
+<p><strong>Doing the companion course next?</strong> It reuses this course's network, database instance, secret and connection (Labs 1–4). Skip steps 4–9 below and delete only this course's job and schemas (steps 1–3).</p>
+</blockquote>
+<p>Delete the billing resources first.</p>
+<ol>
+<li><p><strong>Glue → Workflows:</strong> in <code>dl-medallion</code>, remove the <code>dl-silver-to-pg-gold</code> node (if you added it). → <strong>ETL jobs:</strong> delete <code>dl-silver-to-pg-gold</code>.</p>
+</li>
+<li><p><strong>psql</strong> (as <code>postgres</code>), only if you keep the instance for the companion course:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">DROP SCHEMA gold, stage CASCADE;
+DROP ROLE bi_reader, bi_south;
+</code></pre></div>
+</li>
+<li><p><strong>Glue → Data connections:</strong> delete <code>tini-dl-pg</code> (unless you continue with the companion course).</p>
+</li>
+<li><p><strong>RDS → Databases:</strong> select <code>tini-dl-pg</code> → <strong>Actions → Delete</strong>. Untick <strong>Create final snapshot</strong>, untick <strong>Retain automated backups</strong>, tick the acknowledgement, type <code>delete me</code>, <strong>Delete</strong>. RDS also deletes its master secret <code>rds!db-…</code>.</p>
+<p><img src="../images/screenshot/postgres/lab9-01-rds-delete.svg" alt="RDS Delete tini-dl-pg: Create final snapshot unticked, Retain automated backups unticked, the acknowledgement ticked and delete me typed" loading="lazy">
+<em>Figure 9.1: delete the instance: ① no final snapshot, ② no retained backups, ③ confirm. Illustration.</em></p>
+</li>
+<li><p><strong>VPC → Endpoints:</strong> select the six interface endpoints and <code>tini-dl-s3</code> → <strong>Actions → Delete VPC endpoints</strong>.</p>
+</li>
+<li><p><strong>Secrets Manager:</strong> <code>tini-dl-pg-glue-writer</code> → <strong>Actions → Delete secret</strong>, waiting period 7 days (the minimum).</p>
+</li>
+<li><p><strong>EC2 → Security Groups:</strong> after the database and endpoints are gone, delete <code>tini-dl-pg-sg</code>, then <code>tini-dl-glue-sg</code>. (Delete the 5432 rule that references <code>tini-dl-glue-sg</code> first if the console refuses.)</p>
+</li>
+<li><p><strong>IAM → Roles → <code>tini-dl-glue-role</code>:</strong> remove the inline policy <code>tini-dl-glue-pg-secret</code>.</p>
+</li>
+<li><p><strong>The foundation lake:</strong> keep it, or run the foundation's <a href="../index.html#lab-11-cleanup">Lab 11 cleanup</a>, which also terminates the Lab 3 host.</p>
+</li>
+</ol>
+<p>✅ <strong>Checkpoint:</strong> RDS → Databases is empty and VPC → Endpoints lists none of the <code>tini-dl-*</code> endpoints.</p>
+<hr />
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>The job's connection puts it in your VPC. Name two things that break if the VPC has no S3 gateway endpoint and no NAT gateway.</li>
+<li>Why does the job write to <code>stage</code> and call <code>gold.publish()</code> instead of writing straight into <code>gold</code>?</li>
+<li><code>glue_writer</code> has no privilege on <code>gold.fact_encounters</code>. How does the job still replace it?</li>
+<li>A BI tool runs <code>SELECT * FROM gold.dim_patient</code> as <code>bi_reader</code> and fails. Is that a bug? What should the tool do?</li>
+<li>What would you change to make <code>fact_encounters</code> incremental instead of rebuilt every run?</li>
+<li>Gold in Postgres and Gold in S3 disagree after a run. What is the first thing you check?</li>
+</ol></article>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap"><img src="../images/tinitiate-logo-reversed.png" alt="Tinitiate AI" width="520" height="75"><p><b>Learn. Build. Lead the future.</b><br>Tinitiate AI Academy · Data Engineering Track. Run the labs in a sandbox AWS account and finish with the cleanup lab to stop charges.</p><p>© 2026 Tinitiate AI</p></div></footer>
+
+<script>document.querySelectorAll('article img').forEach(i=>{i.title='Open full size';i.addEventListener('click',()=>window.open(i.src,'_blank'))});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  try { hljs.highlightAll(); } catch (e) {}
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+  const toc = document.getElementById('toc');
+  if (toc) {
+    const narrow = matchMedia('(max-width:900px)');
+    const setToc = () => { toc.open = !narrow.matches; };
+    setToc(); narrow.addEventListener('change', setToc);
+    const links = [...document.querySelectorAll('.rail a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(a => a.classList.remove('on'));
+          const a = byId.get(en.target.id); if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('article h2[id]').forEach(h => spy.observe(h));
+  }
+}
+</script>
+<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,theme:"neutral"});</script>
+</body>
+</html>
