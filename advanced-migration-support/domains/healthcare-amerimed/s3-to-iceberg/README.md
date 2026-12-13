@@ -83,7 +83,7 @@ key of `MERGE`, and the duplicate and orphan checks in `04_verify.sql`.
    and choose **Upload**. For example `encounters.csv` goes to
    `landing/healthcare-amerimed/encounters/`.
 
-![S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions](../../../../images/screenshot/s3iceberg-01-s3-landing-folders.svg)
+![S3 folder landing/healthcare-amerimed/ with the five table folders patients, doctors, medications, encounters and prescriptions](../../../../images/screenshot/advanced/s3iceberg-01-s3-landing-folders.svg)
 *Figure 1: S3 → `<LAKE_BUCKET>` → `landing/` → `healthcare-amerimed/`, one folder per table. Illustration.*
 
 Each table gets its own **folder**, because an Athena table's `LOCATION` is a
@@ -99,7 +99,7 @@ workgroup **primary**:
    find-and-replace (Ctrl+H) does it in one go.
 3. Run one statement at a time: highlight it and choose **Run**.
 
-![Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button](../../../../images/screenshot/s3iceberg-02-athena-replace-run.svg)
+![Athena query editor with the find-and-replace bar changing ${LAKE_BUCKET} to the bucket name, one CREATE TABLE statement highlighted, and the Run button](../../../../images/screenshot/advanced/s3iceberg-02-athena-replace-run.svg)
 *Figure 2: replace the bucket placeholder, highlight one statement, choose Run. Illustration.*
 
 What to point out:

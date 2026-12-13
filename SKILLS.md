@@ -37,7 +37,7 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    1–4, 6, 9, 10) and `scripts/make_lab5_figures.py` (Lab 5), with shared helpers in `scripts/console_svg.py`. Yellow
    numbered callouts match the numbered steps. To use a real screenshot, save a PNG and change that link in the
    Markdown, then re-sync. After changing a figure, render it with headless Edge and check that no callout covers a label.
-   The advanced course's figures are in `images/screenshot/`: the lab figures are drawn by the same script, the AmeriMed page figures by `scripts/make_amerimed_figures.py`.
+   The advanced course's figures are in `images/screenshot/advanced/`: the lab figures are drawn by the same script, the AmeriMed page figures by `scripts/make_amerimed_figures.py`.
 6. Lab 1.3's IAM screenshots in `images/screenshot/iam/` are real console captures copied from the Tinitiate AWS Glue course
    (github.com/tinitiateprime/tinitate-aws-glue, `markdown/images/`). The account bar was cropped off two of them so no
    console user name shows; crop any new screenshot the same way. They show that course's example names, so the
