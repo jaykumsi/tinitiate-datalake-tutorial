@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon EC2</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">EC2  &gt;  Instances  &gt;  i-0123456789abcdef0  &gt;  Connect to instance</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Connect to instance</text>
+<text x="40" y="155" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Instance tini-dl-sqlserver (i-0123456789abcdef0)</text>
+<rect x="40" y="196" width="190" height="3" fill="#0972d3"/>
+<text x="50" y="188" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">EC2 Instance Connect</text>
+<text x="290" y="188" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Session Manager</text>
+<text x="490" y="188" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">SSH client</text>
+<text x="650" y="188" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">EC2 serial console</text>
+<circle cx="255" cy="180" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="255" y="185" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<line x1="40" y1="199" x2="1060" y2="199" stroke="#d1d5db"/>
+<circle cx="47" cy="235" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="47" cy="235" r="4" fill="#0972d3"/>
+<text x="62" y="240" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connect using EC2 Instance Connect</text>
+<circle cx="47" cy="265" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="62" y="270" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connect using EC2 Instance Connect Endpoint</text>
+<text x="40" y="305" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Public IPv4 address</text>
+<rect x="40" y="315" width="300" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="337" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">3.91.x.x</text>
+<text x="40" y="375" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Username</text>
+<rect x="40" y="385" width="300" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="407" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">ec2-user</text>
+<circle cx="365" cy="402" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="365" y="407" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="880" y="560" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="920.0" y="581" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Cancel</text>
+<rect x="975" y="560" width="90" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1020.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Connect</text>
+<circle cx="1062" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1062" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+</svg>

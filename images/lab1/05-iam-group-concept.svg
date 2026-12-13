@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">IAM</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">How an IAM user group gives its members access</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Permissions follow the group, not the person</text>
+<rect x="40" y="150" width="590" height="230" rx="12" fill="#f2f8fd" stroke="#0972d3" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="60" y="178" fill="#0972d3" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">User group  tini-dl-engineers</text>
+<rect x="60" y="200" width="170" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="88" cy="226" r="9" fill="#5f6b7a"/>
+<path d="M72 256 a16 14 0 0 1 32 0 z" fill="#5f6b7a"/>
+<text x="114" y="232" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-engineer-1</text>
+<text x="114" y="252" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" xml:space="preserve">member</text>
+<rect x="250" y="200" width="170" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="278" cy="226" r="9" fill="#5f6b7a"/>
+<path d="M262 256 a16 14 0 0 1 32 0 z" fill="#5f6b7a"/>
+<text x="304" y="232" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-engineer-2</text>
+<text x="304" y="252" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" xml:space="preserve">member</text>
+<rect x="440" y="200" width="170" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="468" cy="226" r="9" fill="#5f6b7a"/>
+<path d="M452 256 a16 14 0 0 1 32 0 z" fill="#5f6b7a"/>
+<text x="494" y="232" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-engineer-3</text>
+<text x="494" y="252" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" xml:space="preserve">member</text>
+<rect x="60" y="295" width="550" height="64" rx="8" fill="#fff" stroke="#8c96a3" />
+<text x="76" y="320" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Permissions policy attached to the group:</text>
+<text x="76" y="344" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-browse-policy</text>
+<line x1="630" y1="265" x2="700" y2="265" stroke="#037f0c" stroke-width="2"/>
+<polygon points="700,265 690,259 690,271" fill="#037f0c"/>
+<rect x="710" y="195" width="350" height="140" rx="8" fill="#f2fbf3" stroke="#037f0c" />
+<text x="730" y="225" fill="#037f0c" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✓  Each member inherits it</text>
+<text x="730" y="255" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">S3: list the buckets</text>
+<text x="730" y="280" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">S3: browse the folders of the lake bucket</text>
+<text x="730" y="310" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Add a person to the group: access at once.</text>
+<rect x="60" y="430" width="200" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="88" cy="456" r="9" fill="#5f6b7a"/>
+<path d="M72 486 a16 14 0 0 1 32 0 z" fill="#5f6b7a"/>
+<text x="114" y="462" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-analyst</text>
+<text x="114" y="482" fill="#5f6b7a" font-size="11" font-weight="400" text-anchor="start" xml:space="preserve">not in any group</text>
+<text x="280" y="455" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Own policy only:</text>
+<text x="280" y="478" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">athena-analyst (inline)</text>
+<line x1="470" y1="465" x2="700" y2="465" stroke="#d91515" stroke-width="2"/>
+<polygon points="700,465 690,459 690,471" fill="#d91515"/>
+<text x="585.0" y="457" fill="#d91515" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">no group, no group policy</text>
+<rect x="710" y="400" width="350" height="130" rx="8" fill="#fff5f5" stroke="#d91515" />
+<text x="730" y="430" fill="#d91515" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">✗  No S3 access</text>
+<text x="730" y="460" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Nothing allows s3:ListAllMyBuckets,</text>
+<text x="730" y="482" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">so IAM denies it (implicit deny).</text>
+<text x="730" y="512" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Remove a person from the group: access is gone.</text>
+<text x="40" y="580" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Attach a policy once, to the group; every member gets it. Users outside the group get nothing from it.</text>
+</svg>

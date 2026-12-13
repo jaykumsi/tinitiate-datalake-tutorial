@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">IAM</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">IAM  &gt;  User groups  &gt;  Create user group</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Create user group</text>
+<text x="40" y="150" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">User group name</text>
+<rect x="40" y="160" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="182" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-engineers</text>
+<circle cx="485" cy="177" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="485" y="182" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="225" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Add users to the group - optional (4)</text>
+<rect x="40" y="238" width="690" height="170" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="239" width="688" height="33" fill="#f2f3f5"/>
+<text x="52" y="260" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="260" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">User name</text>
+<text x="432" y="260" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Groups</text>
+<text x="582" y="260" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Created</text>
+<line x1="40" y1="272" x2="730" y2="272" stroke="#d1d5db"/>
+<text x="52" y="294" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="294" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dl-analyst</text>
+<text x="432" y="294" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">0</text>
+<text x="582" y="294" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Today</text>
+<line x1="40" y1="306" x2="730" y2="306" stroke="#d1d5db"/>
+<text x="52" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dl-engineer-1</text>
+<text x="432" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">0</text>
+<text x="582" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Today</text>
+<line x1="40" y1="340" x2="730" y2="340" stroke="#d1d5db"/>
+<text x="52" y="362" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="362" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dl-engineer-2</text>
+<text x="432" y="362" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">0</text>
+<text x="582" y="362" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Today</text>
+<line x1="40" y1="374" x2="730" y2="374" stroke="#d1d5db"/>
+<text x="52" y="396" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="396" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dl-engineer-3</text>
+<text x="432" y="396" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">0</text>
+<text x="582" y="396" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Today</text>
+<rect x="57" y="283" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="81" y="296" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<rect x="57" y="317" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="59" y="330" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="81" y="330" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<rect x="57" y="351" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="59" y="364" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="81" y="364" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<rect x="57" y="385" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="59" y="398" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="81" y="398" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<rect x="40" y="301" width="50" height="110" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="765" cy="295" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="765" y="300" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790" y="300" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Tick the three engineers.</text>
+<text x="790" y="322" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Leave dl-analyst unticked:</text>
+<text x="790" y="344" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">it stays outside the group.</text>
+<text x="40" y="440" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Attach permissions policies - optional</text>
+<rect x="40" y="453" width="690" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="454" width="688" height="33" fill="#f2f3f5"/>
+<text x="52" y="475" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="475" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Policy name</text>
+<text x="432" y="475" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<line x1="40" y1="487" x2="730" y2="487" stroke="#d1d5db"/>
+<text x="52" y="509" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="509" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-lake-browse-policy</text>
+<text x="432" y="509" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Customer managed</text>
+<rect x="57" y="498" width="15" height="15" rx="3" fill="#fff" stroke="#5f6b7a" />
+<text x="59" y="511" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓</text>
+<text x="81" y="511" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<circle cx="755" cy="504" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="755" y="509" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="880" y="560" width="170" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="965.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Create user group</text>
+<circle cx="1050" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1050" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+</svg>

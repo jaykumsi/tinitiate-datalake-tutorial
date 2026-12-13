@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon S3</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon S3  &gt;  Buckets   (the same page, two different users)</text>
+<rect x="20" y="90" width="520" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<rect x="40" y="105" width="480" height="34" rx="17" fill="#f2fbf3" stroke="#037f0c" />
+<text x="60" y="127" fill="#037f0c" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Signed in as dl-engineer-1  ·  member of tini-dl-engineers</text>
+<text x="40" y="172" fill="#16191f" font-size="16" font-weight="700" text-anchor="start" xml:space="preserve">General purpose buckets (2)</text>
+<circle cx="515" cy="167" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="515" y="172" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="560" y="90" width="520" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<rect x="580" y="105" width="480" height="34" rx="17" fill="#fff5f5" stroke="#d91515" />
+<text x="600" y="127" fill="#d91515" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Signed in as dl-analyst  ·  no group</text>
+<text x="580" y="172" fill="#16191f" font-size="16" font-weight="700" text-anchor="start" xml:space="preserve">General purpose buckets</text>
+<circle cx="1055" cy="167" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1055" y="172" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="40" y="190" width="480" height="102" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="191" width="478" height="33" fill="#f2f3f5"/>
+<text x="52" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<text x="352" y="212" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">AWS Region</text>
+<line x1="40" y1="224" x2="520" y2="224" stroke="#d1d5db"/>
+<text x="52" y="246" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-athena-123456789012</text>
+<text x="352" y="246" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">us-east-1</text>
+<line x1="40" y1="258" x2="520" y2="258" stroke="#d1d5db"/>
+<text x="52" y="280" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-lake-123456789012</text>
+<text x="352" y="280" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">us-east-1</text>
+<text x="40" y="315" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Open the lake bucket:</text>
+<text x="60" y="342" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">▸ bronze/</text>
+<text x="60" y="366" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">▸ gold/</text>
+<text x="60" y="390" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">▸ landing/</text>
+<text x="60" y="414" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">▸ scripts/</text>
+<text x="60" y="438" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">▸ silver/</text>
+<text x="40" y="480" fill="#037f0c" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">✓ Listing works (s3:ListAllMyBuckets, s3:ListBucket).</text>
+<text x="40" y="505" fill="#d91515" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">✗ Create folder and Upload fail with Access Denied:</text>
+<text x="58" y="527" fill="#d91515" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">the group may look, not change.</text>
+<rect x="580" y="190" width="480" height="150" rx="8" fill="#fff5f5" stroke="#d91515" />
+<text x="600" y="222" fill="#d91515" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">⊗  You don&#x27;t have permissions to list buckets</text>
+<text x="600" y="252" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">After you or your AWS administrator have updated your</text>
+<text x="600" y="274" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">permissions to allow the s3:ListAllMyBuckets action,</text>
+<text x="600" y="296" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">refresh the page.</text>
+<text x="580" y="380" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dl-analyst has only its inline athena-analyst policy.</text>
+<text x="580" y="404" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">No policy allows S3 listing, so it is denied.</text>
+<text x="580" y="450" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Add dl-analyst to tini-dl-engineers and refresh:</text>
+<text x="580" y="474" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">the buckets appear. Remove it: the error returns.</text>
+</svg>

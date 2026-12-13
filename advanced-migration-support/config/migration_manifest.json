@@ -1,0 +1,104 @@
+{
+  "warehouse": "s3://REPLACE_LAKE_BUCKET/silver/",
+  "domain": "healthcare-amerimed",
+  "description": "AmeriMed Bronze DMS history to Silver Iceberg. Tables run in list order: masters before transactions. Column values are Spark SQL expressions over the Bronze (lower-case Glue Catalog) columns and must produce the same Silver schema as the foundation Lab 7 job.",
+  "tables": [
+    {
+      "source": "bronze_db.patients",
+      "target": "silver_db.patients",
+      "primary_key": ["patient_id"],
+      "sequence_column": "dms_commit_ts",
+      "operation_column": "op",
+      "columns": {
+        "patient_id": "CAST(patientid AS int)",
+        "patient_name": "trim(patientname)",
+        "patient_number": "upper(trim(patientnumber))",
+        "region": "initcap(trim(region))"
+      },
+      "quality_rules": ["patient_id IS NOT NULL", "length(patient_name) > 0"]
+    },
+    {
+      "source": "bronze_db.doctors",
+      "target": "silver_db.doctors",
+      "primary_key": ["doctor_id"],
+      "sequence_column": "dms_commit_ts",
+      "operation_column": "op",
+      "columns": {
+        "doctor_id": "CAST(doctorid AS int)",
+        "doctor_name": "trim(doctorname)",
+        "license_number": "upper(trim(licensenumber))",
+        "specialty": "initcap(trim(specialty))"
+      },
+      "quality_rules": ["doctor_id IS NOT NULL", "length(doctor_name) > 0"]
+    },
+    {
+      "source": "bronze_db.medications",
+      "target": "silver_db.medications",
+      "primary_key": ["medication_id"],
+      "sequence_column": "dms_commit_ts",
+      "operation_column": "op",
+      "columns": {
+        "medication_id": "CAST(medicationid AS int)",
+        "medication_name": "trim(medicationname)",
+        "medication_code": "upper(trim(medicationcode))",
+        "unit_cost": "CAST(unitcost AS decimal(12,2))"
+      },
+      "quality_rules": ["medication_id IS NOT NULL", "unit_cost >= 0"]
+    },
+    {
+      "source": "bronze_db.encounters",
+      "target": "silver_db.encounters",
+      "primary_key": ["encounter_id"],
+      "sequence_column": "dms_commit_ts",
+      "operation_column": "op",
+      "partition_columns": ["encounter_month"],
+      "columns": {
+        "encounter_id": "CAST(encounterid AS int)",
+        "patient_id": "CAST(patientid AS int)",
+        "encounter_reference": "trim(encounterreference)",
+        "encounter_type": "upper(trim(encountertype))",
+        "status": "initcap(trim(status))",
+        "charge": "CAST(charge AS decimal(12,2))",
+        "service_units": "CAST(serviceunits AS int)",
+        "encounter_date": "to_date(encounterdate)",
+        "started_at": "CAST(startedat AS timestamp)",
+        "recorded_at": "to_timestamp(regexp_replace(regexp_replace(trim(CAST(recordedat AS string)), '([.][0-9]{3})[0-9]*', '$1'), '[ ]+([+-][0-9]{2}:[0-9]{2})$', '$1'))",
+        "note": "trim(note)",
+        "backup_note": "trim(backupnote)",
+        "parent_encounter_id": "CAST(parentencounterid AS int)",
+        "doctor_id": "CAST(doctorid AS int)",
+        "encounter_month": "date_format(to_date(encounterdate), 'yyyy-MM')"
+      },
+      "quality_rules": [
+        "encounter_id IS NOT NULL",
+        "patient_id IS NOT NULL",
+        "doctor_id IS NOT NULL",
+        "length(encounter_reference) > 0",
+        "encounter_type IN ('A', 'B', 'C')",
+        "status IN ('Open', 'Closed', 'Pending')",
+        "(charge IS NULL OR charge >= 0)",
+        "service_units > 0"
+      ]
+    },
+    {
+      "source": "bronze_db.prescriptions",
+      "target": "silver_db.prescriptions",
+      "primary_key": ["prescription_id"],
+      "sequence_column": "dms_commit_ts",
+      "operation_column": "op",
+      "columns": {
+        "prescription_id": "CAST(prescriptionid AS int)",
+        "encounter_id": "CAST(encounterid AS int)",
+        "medication_id": "CAST(medicationid AS int)",
+        "prescription_reference": "upper(trim(prescriptionreference))",
+        "quantity": "CAST(quantity AS int)"
+      },
+      "quality_rules": [
+        "prescription_id IS NOT NULL",
+        "encounter_id IS NOT NULL",
+        "medication_id IS NOT NULL",
+        "quantity > 0"
+      ]
+    }
+  ]
+}

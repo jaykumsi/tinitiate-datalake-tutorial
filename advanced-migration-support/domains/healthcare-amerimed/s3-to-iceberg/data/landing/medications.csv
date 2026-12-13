@@ -1,0 +1,6 @@
+MedicationID,MedicationName,MedicationCode,UnitCost
+1,Training medication 1,MED-1,5
+2,Training medication 2,MED-2,10
+3,Training medication 3,MED-3,15
+4,Training medication 4,MED-4,20
+5,Training medication 5,MED-5,25

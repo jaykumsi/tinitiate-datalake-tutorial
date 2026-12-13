@@ -1,0 +1,5 @@
+# Raw landing files must keep LF endings: a CR would end up inside the last CSV column.
+*.csv text eol=lf
+*.sh  text eol=lf
+*.py  text eol=lf
+*.sql text eol=lf

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon EC2</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">EC2  &gt;  Instances  &gt;  Launch an instance  &gt;  Network settings</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Network settings</text>
+<text x="40" y="155" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">VPC</text>
+<rect x="40" y="165" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="187" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">vpc-0abc1234 (default)</text>
+<text x="438" y="187" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="500" y="155" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Auto-assign public IP</text>
+<rect x="500" y="165" width="200" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="512" y="187" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Enable</text>
+<text x="678" y="187" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="40" y="240" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Firewall (security groups)</text>
+<circle cx="47" cy="259" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="47" cy="259" r="4" fill="#0972d3"/>
+<text x="62" y="264" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Create security group</text>
+<circle cx="247" cy="259" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="262" y="264" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Select existing security group</text>
+<text x="40" y="285" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Security group name</text>
+<rect x="40" y="295" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="317" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-sqlserver-sg</text>
+<text x="40" y="370" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Inbound Security Group Rules</text>
+<rect x="40" y="385" width="1010" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="386" width="1008" height="33" fill="#f2f3f5"/>
+<text x="52" y="407" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<text x="162" y="407" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Protocol</text>
+<text x="262" y="407" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Port range</text>
+<text x="372" y="407" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Source type</text>
+<text x="502" y="407" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Source</text>
+<line x1="40" y1="419" x2="1050" y2="419" stroke="#d1d5db"/>
+<text x="52" y="441" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">ssh</text>
+<text x="162" y="441" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">TCP</text>
+<text x="262" y="441" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">22</text>
+<text x="372" y="441" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Custom</text>
+<text x="502" y="441" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">pl-xxxx  com.amazonaws.us-east-1.ec2-instance-connect</text>
+<rect x="490" y="415" width="530" height="44" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="1045" cy="437" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1045" y="442" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="475" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">No rule for 1433: DMS gets its own rule in Lab 4A.1, from the DMS security group.</text>
+</svg>

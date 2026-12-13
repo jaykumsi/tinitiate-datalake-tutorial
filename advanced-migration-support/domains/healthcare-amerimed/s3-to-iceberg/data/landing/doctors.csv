@@ -1,0 +1,6 @@
+DoctorID,DoctorName,LicenseNumber,Specialty
+1,Doctor 1,LIC-1,General
+2,Doctor 2,LIC-2,Cardiology
+3,Doctor 3,LIC-3,General
+4,Doctor 4,LIC-4,Dermatology
+5,Doctor 5,LIC-5,Neurology

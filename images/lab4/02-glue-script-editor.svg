@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  ETL jobs  &gt;  Untitled job</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Catalog</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Databases</text>
+<text x="28" y="170" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Tables</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawlers</text>
+<text x="20" y="230" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">ETL</text>
+<rect x="8" y="243" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="260" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">ETL jobs</text>
+<text x="28" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Workflows (orchestration)</text>
+<text x="20" y="320" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data Integration</text>
+<text x="28" y="350" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Connections</text>
+<circle cx="150" cy="255" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="150" y="260" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="125" fill="#16191f" font-size="18" font-weight="700" text-anchor="start" xml:space="preserve">Untitled job</text>
+<rect x="870" y="105" width="80" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="910.0" y="126" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Save</text>
+<circle cx="860" cy="100" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="860" y="105" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="965" y="105" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1005.0" y="126" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+<circle cx="1060" cy="100" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1060" y="105" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="250" y="168" width="72" height="3" fill="#0972d3"/>
+<text x="258" y="160" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Script</text>
+<text x="338" y="160" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Job details</text>
+<rect x="325" y="137" width="122" height="36" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="386.0" cy="132" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="386.0" y="137" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="458" y="160" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Runs</text>
+<text x="522" y="160" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Data quality</text>
+<text x="650" y="160" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Schedules</text>
+<text x="754" y="160" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Version Control</text>
+<line x1="250" y1="171" x2="1060" y2="171" stroke="#d1d5db"/>
+<rect x="250" y="185" width="810" height="405" rx="6" fill="#1e2329" stroke="#1e2329" />
+<text x="265" y="212" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 1</text>
+<text x="300" y="212" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">import sys</text>
+<text x="265" y="239" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 2</text>
+<text x="300" y="239" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">from awsglue.utils import getResolvedOptions</text>
+<text x="265" y="266" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 3</text>
+<text x="300" y="266" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">from awsglue.context import GlueContext</text>
+<text x="265" y="293" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 4</text>
+<text x="300" y="293" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">from awsglue.job import Job</text>
+<text x="265" y="320" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 5</text>
+<text x="300" y="320" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">from pyspark.context import SparkContext</text>
+<text x="265" y="347" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 6</text>
+<text x="300" y="347" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">from pyspark.sql import functions as F</text>
+<text x="265" y="374" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 7</text>
+<text x="300" y="374" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"></text>
+<text x="265" y="401" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 8</text>
+<text x="300" y="401" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">args = getResolvedOptions(sys.argv, [&quot;JOB_NAME&quot;, &quot;LAKE_BUCKET&quot;])</text>
+<text x="265" y="428" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"> 9</text>
+<text x="300" y="428" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">glue = GlueContext(SparkContext.getOrCreate())</text>
+<text x="265" y="455" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">10</text>
+<text x="300" y="455" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">...</text>
+<text x="265" y="482" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">11</text>
+<text x="300" y="482" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">df.write.mode(&quot;overwrite&quot;).parquet(f&quot;s3://{bucket}/bronze/files/encounter_types/&quot;)</text>
+<text x="265" y="509" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">12</text>
+<text x="300" y="509" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">print(f&quot;rows written: {df.count()}&quot;)</text>
+<text x="265" y="536" fill="#7d8590" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">13</text>
+<text x="300" y="536" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">job.commit()</text>
+<circle cx="1040" cy="215" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1040" y="220" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+</svg>

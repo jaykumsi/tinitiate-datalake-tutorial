@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  Crawlers  &gt;  Add crawler</text>
+<rect x="0" y="84" width="260" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="24" y="110" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 1</text>
+<text x="24" y="130" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Set crawler properties</text>
+<text x="24" y="166" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Step 2</text>
+<text x="24" y="186" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Choose data sources and classifiers</text>
+<text x="24" y="222" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 3</text>
+<text x="24" y="242" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Configure security settings</text>
+<text x="24" y="278" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 4</text>
+<text x="24" y="298" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Set output and scheduling</text>
+<text x="24" y="334" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 5</text>
+<text x="24" y="354" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Review and create</text>
+<rect x="280" y="90" width="470" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="300" y="128" fill="#16191f" font-size="18" font-weight="700" text-anchor="start" xml:space="preserve">Choose data sources and classifiers</text>
+<text x="300" y="165" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Is your data already mapped to Glue tables?</text>
+<circle cx="307" cy="187" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="307" cy="187" r="4" fill="#0972d3"/>
+<text x="322" y="192" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Not yet</text>
+<circle cx="407" cy="187" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="422" y="192" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Yes</text>
+<circle cx="480" cy="186" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="480" y="191" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="300" y="235" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Data sources (2)</text>
+<rect x="300" y="248" width="430" height="102" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="301" y="249" width="428" height="33" fill="#f2f3f5"/>
+<text x="312" y="270" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<text x="372" y="270" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Data source</text>
+<line x1="300" y1="282" x2="730" y2="282" stroke="#d1d5db"/>
+<text x="312" y="304" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">S3</text>
+<text x="372" y="304" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">s3://&lt;LAKE_BUCKET&gt;/bronze/dms/dbo/</text>
+<line x1="300" y1="316" x2="730" y2="316" stroke="#d1d5db"/>
+<text x="312" y="338" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">S3</text>
+<text x="372" y="338" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">s3://&lt;LAKE_BUCKET&gt;/bronze/files/</text>
+<rect x="300" y="370" width="160" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="380.0" y="391" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Add a data source</text>
+<circle cx="455" cy="386" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="455" y="391" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="300" y="440" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Custom classifiers - optional</text>
+<text x="300" y="462" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">None. The built-in classifiers recognise Parquet.</text>
+<rect x="560" y="560" width="88" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="604.0" y="581" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Previous</text>
+<rect x="670" y="560" width="70" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="705.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="765" y="90" width="320" height="520" rx="8" fill="#fff" stroke="#0b0b0c" />
+<text x="785" y="125" fill="#16191f" font-size="17" font-weight="700" text-anchor="start" xml:space="preserve">Add data source</text>
+<text x="785" y="160" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Data source</text>
+<rect x="785" y="170" width="280" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="797" y="192" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">S3</text>
+<text x="1043" y="192" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="785" y="238" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Location of S3 data</text>
+<circle cx="792" cy="258" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="792" cy="258" r="4" fill="#0972d3"/>
+<text x="807" y="263" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">In this account</text>
+<circle cx="792" cy="285" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="807" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">In a different account</text>
+<text x="785" y="325" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">S3 path</text>
+<rect x="785" y="335" width="280" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="797" y="357" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">s3://&lt;LAKE_BUCKET&gt;/bronze/dms/dbo/</text>
+<circle cx="1070" cy="352" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1070" y="357" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="785" y="405" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Subsequent crawler runs</text>
+<circle cx="792" cy="425" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="792" cy="425" r="4" fill="#0972d3"/>
+<text x="807" y="430" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawl all sub-folders</text>
+<circle cx="792" cy="452" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="807" y="457" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Crawl new sub-folders only</text>
+<rect x="785" y="560" width="72" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="821.0" y="581" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Cancel</text>
+<rect x="870" y="560" width="200" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="970.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Add an S3 data source</text>
+<circle cx="1070" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1070" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">4</text>
+</svg>

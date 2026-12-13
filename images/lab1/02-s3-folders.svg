@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon S3</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon S3  &gt;  Buckets  &gt;  tini-dl-lake-123456789012</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">tini-dl-lake-123456789012</text>
+<text x="40" y="165" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Objects (5)</text>
+<rect x="500" y="145" width="112" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="556.0" y="166" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Copy S3 URI</text>
+<rect x="622" y="145" width="72" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="658.0" y="166" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Delete</text>
+<rect x="704" y="145" width="96" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="752.0" y="166" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Actions ▾</text>
+<rect x="810" y="145" width="130" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="875.0" y="166" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Create folder</text>
+<rect x="805" y="140" width="140" height="42" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="875" cy="120" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="875" y="125" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="955" y="145" width="90" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1000.0" y="166" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Upload</text>
+<rect x="40" y="200" width="1020" height="204" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="201" width="1018" height="33" fill="#f2f3f5"/>
+<text x="52" y="222" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="222" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<text x="522" y="222" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<text x="772" y="222" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Last modified</text>
+<line x1="40" y1="234" x2="1060" y2="234" stroke="#d1d5db"/>
+<text x="52" y="256" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="256" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">bronze/</text>
+<text x="522" y="256" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<text x="772" y="256" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">-</text>
+<line x1="40" y1="268" x2="1060" y2="268" stroke="#d1d5db"/>
+<text x="52" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">gold/</text>
+<text x="522" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<text x="772" y="290" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">-</text>
+<line x1="40" y1="302" x2="1060" y2="302" stroke="#d1d5db"/>
+<text x="52" y="324" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="324" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">landing/</text>
+<text x="522" y="324" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<text x="772" y="324" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">-</text>
+<line x1="40" y1="336" x2="1060" y2="336" stroke="#d1d5db"/>
+<text x="52" y="358" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="358" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">scripts/</text>
+<text x="522" y="358" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<text x="772" y="358" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">-</text>
+<line x1="40" y1="370" x2="1060" y2="370" stroke="#d1d5db"/>
+<text x="52" y="392" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="392" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">silver/</text>
+<text x="522" y="392" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<text x="772" y="392" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">-</text>
+<circle cx="250" cy="320" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="250" y="325" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="450" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">A folder is a key prefix. DMS and the Glue jobs create the folders below these.</text>
+</svg>

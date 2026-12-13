@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS Glue</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS Glue  &gt;  Crawlers  &gt;  Add crawler</text>
+<rect x="0" y="84" width="260" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="24" y="110" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Step 1</text>
+<text x="24" y="130" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Set crawler properties</text>
+<text x="24" y="166" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 2</text>
+<text x="24" y="186" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Choose data sources and classifiers</text>
+<text x="24" y="222" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 3</text>
+<text x="24" y="242" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Configure security settings</text>
+<text x="24" y="278" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 4</text>
+<text x="24" y="298" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Set output and scheduling</text>
+<text x="24" y="334" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Step 5</text>
+<text x="24" y="354" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Review and create</text>
+<rect x="280" y="90" width="800" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="300" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Set crawler properties</text>
+<text x="300" y="170" fill="#16191f" font-size="16" font-weight="700" text-anchor="start" xml:space="preserve">Crawler details</text>
+<text x="300" y="205" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<rect x="300" y="215" width="520" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="312" y="237" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dl-bronze-crawler</text>
+<rect x="295" y="210" width="530" height="44" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="845" cy="232" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="845" y="237" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="300" y="285" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Description - optional</text>
+<rect x="300" y="295" width="700" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="312" y="317" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Catalogs AmeriMed Bronze: 5 DMS tables + encounter_types file feed</text>
+<text x="300" y="380" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Tags - optional</text>
+<text x="300" y="402" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">No tags associated with the resource.</text>
+<rect x="880" y="560" width="72" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="916.0" y="581" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Cancel</text>
+<rect x="975" y="560" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1015.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Next</text>
+<circle cx="1035" cy="540" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1035" y="545" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+</svg>
