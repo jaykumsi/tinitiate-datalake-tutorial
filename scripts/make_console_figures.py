@@ -1080,4 +1080,524 @@ s.text(40, 530, "A different message (AccessDenied) also means the grant works. 
        13, MUTED)
 s.save("screenshot/lab6/03-analyst-results.svg")
 
+# ================================================================ Every remaining foundation step
+B = "tini-dl-lake-123456789012"
+IAM_NAV = ["#Access management", "User groups", "Users", "Roles", "Policies", "Identity providers"]
+DMS_NAV = ["#Migrate data", "Database migration tasks", "#Resource management", "Replication instances",
+           "Endpoints"]
+TERM_BG = "#0f1419"
+
+
+def terminal(s, lines, top=122, step=25):
+    """A browser terminal. Lines starting with '$' are commands (green); '#' lines are notes (grey)."""
+    s.box(20, 90, 1060, 530, fill=TERM_BG, stroke=TERM_BG, r=6)
+    for i, line in enumerate(lines):
+        color = "#7ee787" if line.startswith(("$", "  ")) and not line.startswith("  #") else "#e6edf3"
+        if line.lstrip().startswith("#"):
+            color = "#8b949e"
+        s.text(40, top + i * step, line, 13, color, mono=True)
+
+
+def yellow_ring(s, x, y, w, h):
+    s.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" stroke="#ffe500" '
+          'stroke-width="2" stroke-dasharray="6 4"/>')
+
+
+def trust_cards(s, active):
+    section(s, 40, 165, "Trusted entity type")
+    for i, (name, note) in enumerate([("AWS service", "EC2, Lambda, DMS and others"),
+                                      ("AWS account", "Principals in this or another account"),
+                                      ("Web identity", "Users federated by a web provider")]):
+        x = 40 + i * 340
+        on = name == active
+        s.box(x, 180, 320, 70, fill="#f2f8fd" if on else "#fff", stroke=BLUE if on else LINE)
+        s.radio(x + 16, 210, name, on)
+        s.text(x + 38, 232, note, 12, MUTED)
+
+
+def athena_result(s, query, cols, rows, widths, top=138, note=None):
+    s.text(40, 122, "Data source  AwsDataCatalog     Workgroup  primary", 13, MUTED)
+    code_box(s, 40, top, 1020, query, size=12)
+    y = top + 24 + 22 * len(query) + 20
+    s.button(40, y, "Run", primary=True, w=80)
+    s.text(140, y + 21, "highlight one statement first", 12, MUTED)
+    y += 60
+    s.text(40, y, "Query results", 15, INK, 700)
+    s.box(170, y - 17, 110, 26, fill="#f2fbf3", stroke=GREEN, r=13)
+    s.text(225, y + 1, "✓ Completed", 12, GREEN, 700, "middle")
+    s.table(40, y + 18, cols, rows, widths, mono_cols=tuple(range(len(cols))))
+    return y + 18
+
+
+# ---------------------------------------------------------------- Lab 1.4: DMS roles
+s = Svg("IAM", "IAM  >  Roles  >  Create role  >  Select trusted entity")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Select trusted entity")
+trust_cards(s, "AWS service")
+s.callout(372, 195, 1)
+section(s, 40, 295, "Use case")
+s.field(40, 325, "Service or use case", "DMS", w=420, dropdown=True); s.callout(485, 352, 2)
+s.radio(40, 410, "DMS", True)
+s.text(62, 431, "Allows Database Migration Service to call AWS services on your behalf.", 12, MUTED)
+s.text(620, 330, "Trust policy the console writes:", 13, INK, 700)
+code_box(s, 620, 345, 440, ['"Principal": {', '  "Service": "dms.amazonaws.com"', '},', '"Action": "sts:AssumeRole"'])
+s.text(40, 490, "Next page, Add permissions:", 13, INK, 700)
+s.text(40, 514, "dms-vpc-role → AmazonDMSVPCManagementRole    tini-dl-dms-s3-role → tini-dl-dms-bronze-policy", 13,
+       INK, mono=True)
+s.button(960, 560, "Next", primary=True, w=90); s.callout(1050, 545, 3)
+s.save("screenshot/lab1/08-iam-dms-trust.svg")
+
+s = Svg("IAM", "IAM  >  Roles  >  tini-dl-dms-s3-role")
+s.nav(IAM_NAV, "Roles")
+panel(s)
+title(s, 250, 128, "tini-dl-dms-s3-role")
+section(s, 250, 170, "Summary")
+s.text(250, 200, "ARN", 12, MUTED)
+s.box(250, 210, 600, 34, r=6, fill="#fafafa")
+s.text(262, 232, "arn:aws:iam::123456789012:role/tini-dl-dms-s3-role", 13, INK, mono=True)
+s.text(830, 232, "⧉", 16, BLUE, 700); s.callout(875, 227, 1)
+s.text(250, 275, "Created  today", 13, MUTED); s.text(500, 275, "Maximum session duration  1 hour", 13, MUTED)
+tabs(s, 250, 320, ["Permissions", "Trust relationships", "Tags"], "Permissions")
+s.table(250, 345, ["Policy name", "Type", "Attached entities"],
+        [["tini-dl-dms-bronze-policy", "Customer managed", "1"]], [330, 220, 180])
+s.callout(1000, 396, 2)
+s.text(250, 430, "Trust relationships tab: the trusted entity is dms.amazonaws.com.", 13)
+s.text(250, 470, "Copy the ARN with ⧉ and keep it for Lab 4A.3, the DMS target endpoint.", 13, INK, 700)
+s.save("screenshot/lab1/09-iam-role-arn.svg")
+
+# ---------------------------------------------------------------- Lab 1.7 steps 1, 2, 4, 6
+s = Svg("IAM", "IAM  >  Policies  >  Create policy  >  Review and create")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Review and create")
+s.field(40, 150, "Policy name", "tini-dl-lake-browse-policy", w=460, mono=True); s.callout(525, 177, 1)
+s.field(40, 225, "Description - optional", "Engineers can list the buckets and the lake folders", w=700)
+section(s, 40, 305, "Permissions defined in this policy")
+s.table(40, 320, ["Service", "Access level", "Resource", "Request condition"],
+        [["S3", "Limited: List", "Multiple", "None"]], [200, 260, 260, 300])
+s.callout(1050, 371, 2)
+s.text(40, 410, "Actions allowed: s3:ListAllMyBuckets, s3:GetBucketLocation, s3:ListBucket on the lake bucket.", 13,
+       INK, mono=False)
+s.text(40, 434, "No GetObject, PutObject or DeleteObject: the engineers see names but cannot open files.", 13, MUTED)
+s.button(830, 560, "Previous", w=100); s.button(940, 560, "Create policy", primary=True, w=130)
+s.callout(1072, 545, 3)
+s.save("screenshot/lab1/10-iam-policy-browse.svg")
+
+s = Svg("IAM", "IAM  >  Users")
+s.nav(IAM_NAV, "Users")
+panel(s)
+title(s, 250, 128, "Users (4)")
+s.button(940, 106, "Create user", primary=True, w=120); s.callout(1060, 92, 1)
+s.table(250, 160, ["User name", "Groups", "Console access", "Permissions policies"],
+        [["dl-analyst", "None", "Enabled", "athena-analyst (inline)"],
+         ["dl-engineer-1", "None", "Enabled", "None"],
+         ["dl-engineer-2", "None", "Enabled", "None"],
+         ["dl-engineer-3", "None", "Enabled", "None"]], [200, 140, 160, 300])
+s.ring(250, 228, 800, 102); s.callout(1062, 280, 2)
+s.text(250, 380, "Step 2 ends here: three engineers with console access and no permissions at all,", 13, INK, 700)
+s.text(250, 404, "like a new employee on day one. On Set permissions, add nothing.", 13)
+s.text(250, 450, "Create user, for each engineer:", 13, INK, 700)
+s.text(250, 474, "✓ Provide user access to the AWS Management Console    • Custom password", 13)
+s.text(250, 498, "☐ Users must create a new password at next sign-in   (unticked, to save time in class)", 13)
+s.save("screenshot/lab1/11-iam-engineer-users.svg")
+
+s = Svg("IAM", "IAM  >  Users  >  dl-engineer-1  >  Permissions")
+s.nav(IAM_NAV, "Users")
+panel(s)
+title(s, 250, 128, "dl-engineer-1")
+tabs(s, 250, 170, ["Permissions", "Groups", "Tags", "Security credentials"], "Permissions")
+s.callout(440, 210, 1)
+s.text(250, 215, "Permissions policies (1)", 15, INK, 700)
+s.table(250, 230, ["Policy name", "Type", "Attached via"],
+        [["tini-dl-lake-browse-policy", "Customer managed", "Group tini-dl-engineers"]], [320, 200, 290])
+s.ring(770, 264, 290, 34); s.callout(1062, 310, 2)
+s.text(250, 340, "Compare with dl-analyst:", 13, INK, 700)
+s.table(250, 355, ["Policy name", "Type", "Attached via"], [["athena-analyst", "Customer inline", "Inline"]],
+        [320, 200, 290])
+s.text(250, 460, "The engineer has no policy of its own: it comes from the group.", 13)
+s.text(250, 484, "Groups tab: dl-engineer-1 lists tini-dl-engineers; dl-analyst lists none.", 13, MUTED)
+s.save("screenshot/lab1/12-iam-attached-via-group.svg")
+
+s = Svg("IAM", "IAM  >  User groups  >  tini-dl-engineers  >  Users")
+s.nav(IAM_NAV, "User groups")
+panel(s)
+title(s, 250, 128, "tini-dl-engineers")
+tabs(s, 250, 170, ["Users", "Permissions", "Access Advisor"], "Users")
+s.text(250, 215, "Users in this group (4)", 15, INK, 700)
+x = s.button(830, 195, "Remove", w=90) + 10; s.callout(875, 180, 3)
+s.button(x, 195, "Add users", primary=True, w=110); s.callout(1040, 180, 1)
+s.table(250, 240, ["", "User name", "Groups"],
+        [["☐", "dl-engineer-1", "1"], ["☐", "dl-engineer-2", "1"], ["☐", "dl-engineer-3", "1"],
+         ["☑", "dl-analyst", "1"]], [50, 300, 120])
+s.ring(250, 376, 470, 34); s.callout(745, 393, 2)
+s.text(250, 450, "1  Add users: tick dl-analyst. Refreshed as dl-analyst, S3 now lists the buckets.", 13)
+s.text(250, 474, "2  The new member inherits the group's policy at once.", 13)
+s.text(250, 498, "3  Tick dl-analyst and choose Remove: the access is gone again.", 13)
+s.text(250, 540, "Leave dl-analyst out of the group: Labs 6 and 9 rely on it.", 13, RED, 700)
+s.save("screenshot/lab1/13-iam-group-membership.svg")
+
+# ---------------------------------------------------------------- Lab 2.3 and 2.5
+s = Svg("AWS Lake Formation", "Lake Formation  >  Data Catalog  >  Databases  >  Create database")
+s.nav(LF_NAV, "Databases")
+panel(s)
+title(s, 250, 128, "Create database")
+section(s, 250, 165, "Database details")
+s.field(250, 190, "Name", "bronze_db", w=420, mono=True); s.callout(695, 217, 1)
+s.field(250, 265, "Location - optional", f"s3://{B}/bronze/", w=520, mono=True); s.callout(795, 292, 2)
+s.text(250, 365, "Default permissions for newly created tables", 13, INK, 700)
+s.check(250, 393, "Use only IAM access control for new tables in this database", False); s.callout(720, 388, 3)
+s.text(274, 415, "Unticked, because 2.1 switched IAM-only mode off.", 12, MUTED)
+s.table(250, 440, ["Name", "Location"], [["silver_db", f"s3://{B}/silver/"], ["gold_db", f"s3://{B}/gold/"]],
+        [180, 440], mono_cols=(0, 1))
+s.text(250, 560, "Then the same for these two.", 12, MUTED)
+s.button(940, 560, "Create database", primary=True, w=130); s.callout(1060, 545, 4)
+s.save("screenshot/lab2/05-lf-create-database.svg")
+
+s = Svg("AWS Lake Formation", "Lake Formation  >  Data lake permissions  >  Grant permissions")
+s.nav(LF_NAV, "Data lake permissions")
+panel(s)
+title(s, 250, 128, "Grant data lake permissions")
+lf_principal(s, 250, 160, "your admin user or role", 1)
+section(s, 250, 285, "LF-Tags or catalog resources")
+s.radio(250, 312, "Resources matched by LF-Tags"); s.radio(500, 312, "Named Data Catalog resources", True)
+s.field(250, 345, "Databases", "bronze_db  ×   silver_db  ×   gold_db  ×", w=400, dropdown=True, mono=True)
+s.field(675, 345, "Tables - optional", "All tables", w=230, dropdown=True); s.callout(930, 372, 2)
+section(s, 250, 430, "Table permissions")
+for i, (p, on) in enumerate([("Select", True), ("Insert", False), ("Delete", False), ("Describe", True),
+                             ("Alter", False), ("Drop", False)]):
+    s.check(250 + i * 110, 458, p, on)
+s.callout(900, 453, 3)
+s.text(250, 490, "Read-only: enough to check each lab's output in Athena.", 12, MUTED)
+s.button(960, 560, "Grant", primary=True, w=90); s.callout(1062, 545, 4)
+s.save("screenshot/lab2/06-lf-grant-yourself.svg")
+
+# ---------------------------------------------------------------- Lab 3.2 and 3.4: terminal
+s = Svg("EC2 Instance Connect", "EC2  >  Instances  >  tini-dl-sqlserver  >  Connect  >  EC2 Instance Connect")
+terminal(s, ["$ cat > compose.yaml",
+             "   # paste the file, change both passwords, press Enter, then Ctrl+D",
+             "$ docker compose up -d",
+             "[+] Running 3/3   ✔ Volume sqlserver-data  ✔ Container tini-dl-sqlserver  Started",
+             "$ docker compose ps",
+             "NAME                IMAGE                                        STATUS",
+             "tini-dl-sqlserver   mcr.microsoft.com/mssql/server:2022-latest   Up 2 minutes (healthy)",
+             "$ docker logs tini-dl-sqlserver --tail 30",
+             "…",
+             "2026-12-12 10:14:03.21 spid24s     Recovery is complete.",
+             "2026-12-12 10:14:03.40 spid29s     SQL Server is now ready for client connections.",
+             "$ "])
+s.callout(270, 117, 1); s.callout(330, 167, 2)
+yellow_ring(s, 30, 252, 790, 30); s.callout(840, 267, 3)
+yellow_ring(s, 30, 352, 830, 30); s.callout(880, 367, 4)
+s.box(640, 430, 420, 150, fill="#1b2330", stroke="#30363d", r=6)
+s.text(660, 460, "What to check", 14, "#ffe500", 700)
+s.text(660, 490, "③ STATUS says (healthy)", 13, "#e6edf3")
+s.text(660, 516, "④ the log says ready for client connections", 13, "#e6edf3")
+s.text(660, 548, "(starting) for up to a minute is normal", 13, "#8b949e")
+s.save("screenshot/lab3/04-terminal-compose-up.svg")
+
+s = Svg("EC2 Instance Connect", "EC2  >  Instances  >  tini-dl-sqlserver  >  Connect  >  EC2 Instance Connect")
+terminal(s, ["$ cat > enable-cdc.sql",
+             "   # paste the script, replace the passwords, press Enter, then Ctrl+D",
+             "$ docker cp enable-cdc.sql tini-dl-sqlserver:/tmp/enable-cdc.sql",
+             "$ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \\",
+             "    -S localhost -U sa -P '<Strong-SA-password>' -C -b -i /tmp/enable-cdc.sql",
+             "Processed 512 pages for database 'amerimed', file 'amerimed' on file 1.",
+             "BACKUP DATABASE successfully processed 514 pages in 0.081 seconds (49.5 MB/sec).",
+             "Changed database context to 'msdb'.",
+             "installed distribution server      distribution db installed is distribution publisher",
+             "--------- ------------------------ ------------------------- --------------------------",
+             "        1 tini-dl-sqlserver                                1                          1",
+             "$ "])
+s.callout(300, 117, 1); s.callout(860, 217, 2)
+yellow_ring(s, 30, 302, 830, 30); s.callout(880, 317, 3)
+yellow_ring(s, 30, 352, 1000, 30); s.callout(1050, 367, 4)
+s.box(40, 430, 620, 150, fill="#1b2330", stroke="#30363d", r=6)
+s.text(60, 460, "What to check", 14, "#ffe500", 700)
+s.text(60, 490, "③ the full backup ran (it starts the log chain DMS reads)", 13, "#e6edf3")
+s.text(60, 516, "④ sp_get_distributor: installed 1, server tini-dl-sqlserver", 13, "#e6edf3")
+s.text(60, 548, "Agent not running? Check MSSQL_AGENT_ENABLED in compose.yaml", 13, "#8b949e")
+s.save("screenshot/lab3/05-terminal-enable-cdc.svg")
+
+# ---------------------------------------------------------------- Lab 4A: DMS
+s = Svg("AWS DMS", "AWS DMS  >  Replication instances  >  Create replication instance")
+s.nav(DMS_NAV, "Replication instances")
+panel(s)
+title(s, 250, 128, "Create replication instance")
+s.field(250, 150, "Name", "tini-dl-dms", w=300, mono=True); s.callout(575, 177, 1)
+s.field(620, 150, "Instance class", "dms.t3.medium", w=300, dropdown=True, mono=True); s.callout(945, 177, 2)
+s.field(250, 225, "Engine version", "latest (default)", w=300, dropdown=True)
+s.field(620, 225, "High availability", "Dev or test workload (Single-AZ)", w=300, dropdown=True)
+s.field(250, 300, "Allocated storage (GiB)", "20", w=300)
+section(s, 250, 385, "Connectivity and security")
+s.field(250, 400, "Virtual private cloud (VPC)", "the SQL Server host's VPC (default VPC)", w=420, dropdown=True)
+s.callout(695, 427, 3)
+s.check(250, 485, "Public accessible", False); s.callout(440, 480, 4)
+s.text(274, 507, "Unticked: DMS reaches SQL Server on the private IP.", 12, MUTED)
+s.button(960, 560, "Create", primary=True, w=90); s.callout(1062, 545, 5)
+s.save("screenshot/lab4/04-dms-replication-instance.svg")
+
+s = Svg("Amazon EC2", "EC2  >  Security groups  >  tini-dl-sqlserver-sg  >  Edit inbound rules")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Edit inbound rules")
+s.table(40, 150, ["Type", "Protocol", "Port range", "Source", "Description"],
+        [["SSH", "TCP", "22", "pl-0e4bcff02b13bef1e (EC2 Instance Connect)", "Lab 3.1"],
+         ["MS SQL", "TCP", "1433", "sg-0a1b2c3d4e5f (DMS replication instance)", "DMS only"]],
+        [130, 110, 120, 460, 200])
+s.ring(40, 218, 1020, 34); s.callout(1062, 200, 1)
+s.button(40, 270, "Add rule", w=100)
+s.text(40, 330, "Source: choose Custom, then pick the replication instance's security group (shown on", 13)
+s.text(40, 354, "the instance's details page in DMS). Never 0.0.0.0/0: port 1433 stays private.", 13)
+s.button(940, 560, "Save rules", primary=True, w=120); s.callout(1062, 545, 2)
+s.save("screenshot/lab4/05-ec2-sg-1433-from-dms.svg")
+
+s = Svg("AWS DMS", "AWS DMS  >  Endpoints  >  Create endpoint  >  Source")
+s.nav(DMS_NAV, "Endpoints")
+panel(s)
+title(s, 250, 128, "Create endpoint")
+s.radio(250, 160, "Source endpoint", True); s.radio(430, 160, "Target endpoint"); s.callout(398, 155, 1)
+s.field(250, 180, "Endpoint identifier", "tini-dl-sqlserver-source", w=300, mono=True)
+s.field(580, 180, "Source engine", "Microsoft SQL Server", w=300, dropdown=True)
+s.field(250, 255, "Server name", "172.31.20.14  (private IPv4)", w=280, mono=True); s.callout(556, 282, 2)
+s.field(580, 255, "Port", "1433", w=120, mono=True)
+s.field(720, 255, "SSL mode", "none", w=160, dropdown=True)
+s.field(250, 330, "User name", "dms_user", w=200, mono=True)
+s.field(470, 330, "Password", "••••••••••", w=200)
+s.field(690, 330, "Database name", "amerimed", w=190, mono=True)
+s.field(250, 405, "Extra connection attributes", "SetUpMsCdcForTables=true", w=420, mono=True)
+s.callout(695, 432, 3)
+s.box(250, 480, 630, 60, fill="#f2fbf3", stroke=GREEN, r=6)
+s.text(266, 505, "Test endpoint connection:  tini-dl-dms   →   ✓ successful", 13, GREEN, 700)
+s.text(266, 527, "Status failed? Check the 1433 rule from the DMS security group (4A.1).", 12, MUTED)
+s.button(900, 494, "Run test", w=100); s.callout(1015, 510, 4)
+s.button(940, 560, "Create endpoint", primary=True, w=130)
+s.save("screenshot/lab4/06-dms-source-endpoint.svg")
+
+s = Svg("AWS DMS", "AWS DMS  >  Database migration tasks  >  Create task")
+s.nav(DMS_NAV, "Database migration tasks")
+panel(s)
+title(s, 250, 128, "Create database migration task")
+s.field(250, 150, "Task identifier", "tini-dl-amerimed-to-bronze", w=300, mono=True)
+s.field(580, 150, "Replication instance", "tini-dl-dms", w=220, dropdown=True, mono=True)
+s.field(250, 225, "Source database endpoint", "tini-dl-sqlserver-source", w=300, dropdown=True, mono=True)
+s.field(580, 225, "Target database endpoint", "tini-dl-bronze", w=220, dropdown=True, mono=True)
+s.field(250, 300, "Migration type", "Migrate existing data and replicate ongoing changes", w=550, dropdown=True)
+s.callout(825, 327, 1)
+section(s, 250, 385, "Table mappings  ›  Selection rules")
+s.table(250, 400, ["Schema", "Source name", "Table name", "Action"],
+        [["Enter a schema", "dbo", "%", "Include"]], [180, 160, 160, 140], mono_cols=(1, 2))
+s.callout(915, 451, 2)
+s.field(250, 485, "Migration task startup configuration", "Automatically on create", w=300, dropdown=True)
+s.callout(575, 512, 3)
+s.button(940, 560, "Create task", primary=True, w=120); s.callout(1062, 545, 4)
+s.save("screenshot/lab4/07-dms-create-task.svg")
+
+s = Svg("AWS DMS", "AWS DMS  >  Database migration tasks  >  tini-dl-amerimed-to-bronze  >  Table statistics")
+s.nav(DMS_NAV, "Database migration tasks")
+panel(s)
+title(s, 250, 128, "tini-dl-amerimed-to-bronze")
+s.box(250, 145, 330, 28, fill="#f2fbf3", stroke=GREEN, r=14)
+s.text(415, 164, "✓ Load complete, replication ongoing", 13, GREEN, 700, "middle"); s.callout(600, 159, 1)
+tabs(s, 250, 228, ["Overview details", "Table statistics", "Monitoring", "Logs"], "Table statistics")
+s.callout(470, 198, 2)
+s.table(250, 255, ["Schema", "Table name", "Load state", "Full load rows", "Inserts", "Updates", "Deletes"],
+        [["dbo", "Doctors", "Table completed", "5", "0", "0", "0"],
+         ["dbo", "Encounters", "Table completed", "12", "0", "0", "0"],
+         ["dbo", "Medications", "Table completed", "5", "0", "0", "0"],
+         ["dbo", "Patients", "Table completed", "5", "0", "0", "0"],
+         ["dbo", "Prescriptions", "Table completed", "5", "0", "0", "0"]],
+        [80, 150, 160, 130, 90, 90, 90], mono_cols=(3, 4, 5, 6))
+s.callout(1062, 345, 3)
+s.text(250, 490, "Full load rows: 5, 12, 5, 5, 5. Inserts, Updates and Deletes count CDC changes (Lab 10).", 13)
+s.text(250, 514, "Leave the task running. S3 now has bronze/dms/dbo/<Table>/LOAD00000001.parquet.", 13, MUTED)
+s.save("screenshot/lab4/08-dms-table-statistics.svg")
+
+# ---------------------------------------------------------------- Lab 4B.1
+s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {B}  >  landing/  >  encounter_types/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "encounter_types/")
+s.text(40, 165, "Objects (1)", 15, INK, 700)
+x = s.button(760, 145, "Create folder", w=130) + 10
+s.button(x, 145, "Upload", primary=True, w=90); s.callout(x + 110, 160, 1)
+s.table(40, 195, ["", "Name", "Type", "Size", "Last modified"],
+        [["", "encounter_types.csv", "csv", "96 B", "Today"]], [50, 450, 150, 150, 220])
+s.callout(330, 246, 2)
+s.text(40, 310, "S3 URI", 13, INK, 700)
+code_box(s, 40, 322, 1020, [f"s3://{B}/landing/encounter_types/encounter_types.csv"], size=13)
+s.text(40, 410, "The file as uploaded, messy on purpose (Silver cleans it in Lab 7):", 13, INK, 700)
+code_box(s, 40, 424, 500, ["encounter_type,description", "a ,office visit", "B,Follow-up", "b,follow-up",
+                           "c,TELEHEALTH", "D ,Home visit"], size=12, step=20)
+s.text(570, 450, "Mixed case, trailing spaces, a duplicate (B/b)", 13)
+s.text(570, 474, "and a code the database doesn't allow (D).", 13)
+s.save("screenshot/lab4/09-s3-landing-encounter-types.svg")
+
+# ---------------------------------------------------------------- Lab 9.1
+s = Svg("AWS Lake Formation", "Lake Formation  >  Permissions  >  Data lake permissions")
+s.nav(LF_NAV, "Data lake permissions")
+panel(s)
+title(s, 250, 128, "Data permissions (7)")
+s.box(250, 145, 380, 32, r=6, stroke="#8c96a3"); s.text(262, 166, "Principal = dl-analyst", 13, INK)
+s.callout(655, 161, 1)
+x = s.button(860, 106, "Grant", w=80) + 10
+s.button(x, 106, "Revoke", primary=True, w=90); s.callout(1040, 92, 3)
+s.table(250, 195, ["", "Principal", "Resource", "Permissions"],
+        [["☑", "dl-analyst", "bronze_db", "Describe"],
+         ["☑", "dl-analyst", "bronze_db.doctors", "Select"],
+         ["☑", "dl-analyst", "bronze_db.encounters", "Select"],
+         ["☑", "dl-analyst", "bronze_db.patients (columns)", "Select"],
+         ["☑", "dl-analyst", "…  3 more table grants", ""]], [50, 180, 360, 200])
+s.ring(250, 229, 790, 170); s.callout(1062, 315, 2)
+s.text(250, 460, "Revoke asks you to confirm. After it, filtering on dl-analyst shows nothing:", 13)
+s.text(250, 484, "the analyst's access comes only from the LF-Tag grant in 9.3.", 13)
+s.save("screenshot/lab9/04-lf-revoke-named-grants.svg")
+
+# ---------------------------------------------------------------- Lab 10.1 and 10.3
+s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {B}  >  bronze/  >  dms/  >  dbo/  >  Medications/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Medications/")
+s.table(40, 150, ["", "Name", "Size", "Last modified"],
+        [["", "LOAD00000001.parquet", "4.2 KB", "Lab 4 (full load)"],
+         ["", "20261212-101503123.parquet", "3.9 KB", "1 minute ago (CDC)"]], [50, 450, 150, 360])
+s.ring(40, 218, 1010, 34); s.callout(1062, 235, 1)
+s.text(40, 300, "Then in Athena, as the administrator:", 13, INK, 700)
+code_box(s, 40, 312, 640, ["SELECT medicationid, op, unitcost, dms_commit_ts",
+                           "FROM bronze_db.medications WHERE medicationid IN (2, 5, 6)",
+                           "ORDER BY medicationid, dms_commit_ts;"], size=12)
+s.table(700, 300, ["medicationid", "op", "unitcost"],
+        [["2", "I", "10.00"], ["2", "U", "12.50"], ["5", "I", "25.00"], ["5", "D", ""], ["6", "I", "30.00"]],
+        [130, 80, 120], mono_cols=(0, 1, 2))
+s.callout(1050, 400, 2)
+s.text(40, 450, "Bronze keeps history: every change is a new row with its op.", 13)
+s.text(40, 474, "Silver (Lab 7's latest_state) keeps only the newest row per key.", 13)
+s.text(40, 530, "No CDC file after a few minutes? Check that the DMS task still says replication ongoing.", 13, MUTED)
+s.save("screenshot/lab10/02-bronze-cdc-history.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     after the workflow run")
+panel(s, 20, 90, 1060, 520)
+y = athena_result(s, ["SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges",
+                      "FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;"],
+                  ["patient_region", "encounters", "known_charges"],
+                  [["East", "1", "90"], ["North", "3", "420"], ["South", "5", "925"], ["West", "4", "530"]],
+                  [200, 160, 180])
+s.callout(560, y + 15, 1)
+s.text(620, y + 40, "Before Lab 10: North 5 / 770, South 3 / 400,", 13)
+s.text(620, y + 64, "West 4 / 530 (total 1700).", 13)
+s.text(620, y + 98, "Now: total 1965. Patient 3 moved North → South,", 13, INK, 700)
+s.text(620, y + 122, "and encounter 13 adds the East.", 13, INK, 700)
+s.save("screenshot/lab10/03-athena-gold-after-cdc.svg")
+
+# ---------------------------------------------------------------- Bonus B.2 to B.6, B.8
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     B.2 external tables")
+panel(s, 20, 90, 1060, 520)
+y = athena_result(s, ["SELECT encounter_id, '[' || encounter_reference || ']' AS raw_reference, encounter_date, charge",
+                      "FROM landing_healthcare_db.encounters ORDER BY CAST(encounter_id AS int);"],
+                  ["encounter_id", "raw_reference", "encounter_date", "charge"],
+                  [["1", "[  Alpha-One  ]", "20240101", "100"], ["2", "[beta-Two]", "20240102", "200"],
+                   ["3", "[Gamma-Three ]", "20240102", "200"], ["4", "[ Delta-Four]", "20240103", ""]],
+                  [150, 230, 180, 120])
+s.callout(700, y + 50, 1)
+s.text(740, y + 40, "Every column is a string, exactly", 13)
+s.text(740, y + 64, "as in the CSV: spaces kept, dates", 13)
+s.text(740, y + 88, "as text, an empty charge.", 13)
+s.text(740, y + 122, "Nothing has been copied yet.", 13, INK, 700)
+s.save("screenshot/bonus/02-athena-external-raw.svg")
+
+s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {B}  >  silver/  >  healthcare-amerimed/  >  encounters/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "encounters/   after B.3")
+s.table(40, 150, ["", "Name", "Type"], [["", "metadata/", "Folder"]], [50, 400, 150])
+s.callout(620, 201, 1)
+s.text(40, 260, "metadata/", 13, INK, 700)
+s.table(40, 272, ["Name", "Size"], [["00000-3f9c…-a41e.metadata.json", "2.1 KB"]], [450, 150], mono_cols=(0,))
+s.callout(620, 323, 2)
+s.text(40, 390, "Only metadata: the schema and the partition spec, no snapshot and no data/ folder yet.", 13, INK, 700)
+s.text(40, 414, "After B.4's INSERT the same folder has data/encounter_month=…/ Parquet files, a second", 13)
+s.text(40, 438, "metadata.json, a manifest list (snap-*.avro) and manifests (*-m0.avro).", 13)
+s.text(40, 490, "Never edit or delete these files by hand: change an Iceberg table only with SQL.", 13, RED, 700)
+s.save("screenshot/bonus/03-s3-iceberg-metadata-only.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     B.4 checkpoint")
+panel(s, 20, 90, 1060, 520)
+y = athena_result(s, ["SELECT encounter_id, '[' || encounter_reference || ']' AS clean_reference, encounter_date,",
+                      "       charge, encounter_month FROM silver_healthcare_db.encounters ORDER BY encounter_id;"],
+                  ["encounter_id", "clean_reference", "encounter_date", "charge", "encounter_month"],
+                  [["1", "[Alpha-One]", "2024-01-01", "100.00", "2024-01"],
+                   ["2", "[beta-Two]", "2024-01-02", "200.00", "2024-01"],
+                   ["3", "[Gamma-Three]", "2024-01-02", "200.00", "2024-01"],
+                   ["4", "[Delta-Four]", "2024-01-03", "", "2024-01"]],
+                  [140, 200, 160, 120, 170])
+s.callout(820, y + 50, 1)
+s.text(850, y + 40, "Trimmed, typed:", 13, INK, 700)
+s.text(850, y + 64, "dates are dates,", 13)
+s.text(850, y + 88, "charge a decimal,", 13)
+s.text(850, y + 112, "NULL stays NULL.", 13)
+s.save("screenshot/bonus/04-athena-iceberg-loaded.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     B.5 verify")
+panel(s, 20, 90, 1060, 520)
+y = athena_result(s, ["SELECT 'patients' AS table_name, count(*) AS row_count FROM silver_healthcare_db.patients",
+                      "UNION ALL SELECT 'doctors', count(*) FROM silver_healthcare_db.doctors  …  ;"],
+                  ["table_name", "row_count"],
+                  [["patients", "5"], ["doctors", "5"], ["medications", "5"], ["encounters", "12"],
+                   ["prescriptions", "5"]], [220, 140])
+s.callout(390, y + 15, 1)
+s.box(450, y, 610, 190, fill="#fafafa")
+s.text(470, y + 30, "The other B.5 checks, expected after B.4:", 13, INK, 700)
+for i, (k, v) in enumerate([("known encounter charges", "1700"), ("encounters without prescriptions", "8"),
+                            ("duplicate keys", "none"), ("orphan foreign keys", "all 0")]):
+    s.text(470, y + 62 + i * 28, k, 13); s.text(1040, y + 62 + i * 28, v, 13, INK, 700, "end", mono=True)
+s.callout(1060, y, 2)
+s.save("screenshot/bonus/05-athena-verify.svg")
+
+s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {B}  >  landing/  >  healthcare-amerimed/  >  cdc/")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "cdc/")
+x = s.button(760, 110, "Create folder", w=130) + 10; s.callout(825, 96, 1)
+s.button(x, 110, "Upload", primary=True, w=90)
+s.table(40, 160, ["", "Name", "Holds"],
+        [["", "patients/", "patients_cdc_20250115.csv"], ["", "doctors/", "doctors_cdc_20250115.csv"],
+         ["", "medications/", "medications_cdc_20250115.csv"], ["", "encounters/", "encounters_cdc_20250115.csv"],
+         ["", "prescriptions/", "prescriptions_cdc_20250115.csv"]], [50, 300, 450], mono_cols=(2,))
+s.callout(830, 245, 2)
+s.text(40, 410, "Each change file follows the DMS layout: Op (I, U or D), the change time, then the full row.", 13)
+code_box(s, 40, 425, 1020, ["Op,ChangeTs,EncounterID,PatientID,EncounterReference,…",
+                            "U,2025-01-15 08:00:00.000,4,2, Delta-Four,A,Pending,160,…",
+                            "U,2025-01-15 09:00:00.000,4,2, Delta-Four,A,closed,175,…"], size=12)
+s.save("screenshot/bonus/06-s3-cdc-folders.svg")
+
+s = Svg("Amazon Athena", "Amazon Athena  >  Query editor     B.6 before and after MERGE")
+panel(s, 20, 90, 1060, 520)
+code_box(s, 40, 110, 1020, ["SELECT encounter_id, status, charge, note FROM silver_healthcare_db.encounters",
+                            "WHERE encounter_id IN (4, 13) ORDER BY encounter_id;"], size=12)
+s.text(40, 205, "Before the MERGE statements", 14, INK, 700)
+s.table(40, 220, ["encounter_id", "status", "charge"], [["4", "Open", ""]], [150, 140, 140], mono_cols=(0, 1, 2))
+s.callout(490, 271, 1)
+s.text(560, 205, "After them", 14, INK, 700)
+s.table(560, 220, ["encounter_id", "status", "charge"], [["4", "Closed", "175.00"], ["13", "Open", "90.00"]],
+        [150, 140, 140], mono_cols=(0, 1, 2))
+s.callout(1050, 271, 2)
+s.text(40, 360, "Encounter 4 changed twice (08:00 Pending 160, 09:00 closed 175): the latest change wins.", 13)
+s.text(40, 384, "Encounter 13 is new. Run each MERGE on its own, parents first, then run B.5 again:", 13)
+s.text(40, 408, "doctors 6, encounters 13, known charges 1965, 9 encounters without prescriptions.", 13, INK, 700)
+s.text(40, 460, "MERGE fails if two source rows match one target row: the row_number() = 1 filter prevents it.", 13,
+       MUTED)
+s.save("screenshot/bonus/07-athena-merge-before-after.svg")
+
+s = Svg("Amazon S3", f"Amazon S3  >  Buckets  >  {B}  >  landing/  >  Delete objects")
+panel(s, 20, 90, 1060, 520)
+title(s, 40, 128, "Delete objects")
+s.box(40, 150, 1020, 60, fill="#fff7e6", stroke="#f0a000", r=6)
+s.text(60, 186, "⚠ Deleting a folder deletes every object in it. This can't be undone.", 14, INK, 700)
+s.table(40, 230, ["Name", "Type"], [["healthcare-amerimed/", "Folder"]], [500, 200], mono_cols=(0,))
+s.callout(760, 281, 1)
+s.field(40, 320, "To confirm deletion, type permanently delete in the text input field.", "permanently delete",
+        w=460)
+s.callout(525, 362, 2)
+s.button(40, 410, "Cancel", w=90); s.button(145, 410, "Delete objects", primary=True, w=140)
+s.callout(305, 426, 3)
+s.text(600, 340, "First run the DROP statements in Athena.", 13)
+s.text(600, 364, "DROP TABLE on an Iceberg table also deletes", 13)
+s.text(600, 388, "its files in silver/; on an external table it", 13)
+s.text(600, 412, "removes only the catalog entry, so the", 13)
+s.text(600, 436, "landing files are deleted here.", 13)
+s.save("screenshot/bonus/08-s3-delete-landing.svg")
+
 print("wrote the console figures to images/screenshot/lab1-lab11/, bonus/ and advanced/")

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">IAM</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">IAM  &gt;  Policies  &gt;  Create policy  &gt;  Review and create</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Review and create</text>
+<text x="40" y="150" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Policy name</text>
+<rect x="40" y="160" width="460" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="182" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">tini-dl-lake-browse-policy</text>
+<circle cx="525" cy="177" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="525" y="182" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="225" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Description - optional</text>
+<rect x="40" y="235" width="700" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="257" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Engineers can list the buckets and the lake folders</text>
+<text x="40" y="305" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Permissions defined in this policy</text>
+<rect x="40" y="320" width="1020" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="321" width="1018" height="33" fill="#f2f3f5"/>
+<text x="52" y="342" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Service</text>
+<text x="252" y="342" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Access level</text>
+<text x="512" y="342" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Resource</text>
+<text x="772" y="342" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Request condition</text>
+<line x1="40" y1="354" x2="1060" y2="354" stroke="#d1d5db"/>
+<text x="52" y="376" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">S3</text>
+<text x="252" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Limited: List</text>
+<text x="512" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Multiple</text>
+<text x="772" y="376" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">None</text>
+<circle cx="1050" cy="371" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1050" y="376" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Actions allowed: s3:ListAllMyBuckets, s3:GetBucketLocation, s3:ListBucket on the lake bucket.</text>
+<text x="40" y="434" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">No GetObject, PutObject or DeleteObject: the engineers see names but cannot open files.</text>
+<rect x="830" y="560" width="100" height="32" rx="16" fill="#fff" stroke="#0972d3" />
+<text x="880.0" y="581" fill="#0972d3" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Previous</text>
+<rect x="940" y="560" width="130" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1005.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Create policy</text>
+<circle cx="1072" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1072" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+</svg>

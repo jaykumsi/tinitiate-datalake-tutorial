@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon S3</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon S3  &gt;  Buckets  &gt;  tini-dl-lake-123456789012  &gt;  silver/  &gt;  healthcare-amerimed/  &gt;  encounters/</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">encounters/   after B.3</text>
+<rect x="40" y="150" width="600" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="151" width="598" height="33" fill="#f2f3f5"/>
+<text x="52" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<text x="502" y="172" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<line x1="40" y1="184" x2="640" y2="184" stroke="#d1d5db"/>
+<text x="52" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="102" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">metadata/</text>
+<text x="502" y="206" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Folder</text>
+<circle cx="620" cy="201" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="620" y="206" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="260" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">metadata/</text>
+<rect x="40" y="272" width="600" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="273" width="598" height="33" fill="#f2f3f5"/>
+<text x="52" y="294" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Name</text>
+<text x="502" y="294" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Size</text>
+<line x1="40" y1="306" x2="640" y2="306" stroke="#d1d5db"/>
+<text x="52" y="328" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">00000-3f9c…-a41e.metadata.json</text>
+<text x="502" y="328" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">2.1 KB</text>
+<circle cx="620" cy="323" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="620" y="328" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="390" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Only metadata: the schema and the partition spec, no snapshot and no data/ folder yet.</text>
+<text x="40" y="414" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">After B.4&#x27;s INSERT the same folder has data/encounter_month=…/ Parquet files, a second</text>
+<text x="40" y="438" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">metadata.json, a manifest list (snap-*.avro) and manifests (*-m0.avro).</text>
+<text x="40" y="490" fill="#d91515" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Never edit or delete these files by hand: change an Iceberg table only with SQL.</text>
+</svg>

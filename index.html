@@ -765,6 +765,8 @@ footer b{color:#fff;font-weight:600}
 <li>Search for and tick the AWS managed policy <code>AmazonDMSVPCManagementRole</code>. Choose <strong>Next</strong>.</li>
 <li>For <strong>Role name</strong> enter exactly <code>dms-vpc-role</code> and choose <strong>Create role</strong>.</li>
 </ol>
+<p><img src="images/screenshot/lab1/08-iam-dms-trust.svg" alt="IAM Create role: AWS service, the use case DMS, and the trust policy for dms.amazonaws.com" />
+<em>Figure 1.10: IAM → Roles → Create role, trusted by DMS. Both DMS roles start here. Illustration.</em></p>
 <h4 id="tini-dl-dms-s3-role"><code>tini-dl-dms-s3-role</code></h4>
 <ol>
 <li><p>In <strong>IAM → Policies</strong> choose <strong>Create policy</strong>, switch to <strong>JSON</strong> and paste the policy below. Replace <code>&lt;LAKE_BUCKET&gt;</code> in both places.</p>
@@ -796,6 +798,8 @@ footer b{color:#fff;font-weight:600}
 <li><p>Open the new role and copy its <strong>ARN</strong> (<code>arn:aws:iam::&lt;ACCOUNT_ID&gt;:role/tini-dl-dms-s3-role</code>). Lab 4 pastes it into the DMS target endpoint.</p>
 </li>
 </ol>
+<p><img src="images/screenshot/lab1/09-iam-role-arn.svg" alt="IAM role tini-dl-dms-s3-role: the ARN with its copy button, and the attached policy tini-dl-dms-bronze-policy" />
+<em>Figure 1.11: the role's ARN ① and its policy ②. Illustration.</em></p>
 <blockquote class="note">
 <p><strong>Teaching point:</strong> compare the two lake policies. DMS may write only under <code>bronze/dms/</code>, and it cannot read anything. The Glue role can read and write the whole lake bucket, because the jobs move data between layers. Give each service the smallest prefix it needs.</p>
 </blockquote>
@@ -808,7 +812,7 @@ footer b{color:#fff;font-weight:600}
 </li>
 <li><p>Choose <strong>Custom password</strong> and enter a lab password, for example <code>ChangeMe-Analyst-2026!</code> ③. Leave <strong>Users must create a new password at next sign-in</strong> ticked ④. Choose <strong>Next</strong>.</p>
 <p><img src="images/screenshot/lab1/03-iam-create-user.svg" alt="IAM Create user: the user name dl-analyst, console access ticked, a custom password and the new-password-at-next-sign-in box" />
-<em>Figure 1.10: IAM → Users → Create user. Illustration.</em></p>
+<em>Figure 1.12: IAM → Users → Create user. Illustration.</em></p>
 </li>
 <li><p>On <strong>Set permissions</strong> keep <strong>Add user to group</strong> and don't choose a group, or choose <strong>Attach policies directly</strong> and tick nothing. Choose <strong>Next</strong>, then <strong>Create user</strong>. On the last page, copy the <strong>Console sign-in URL</strong> and keep it with the password.</p>
 </li>
@@ -870,14 +874,14 @@ footer b{color:#fff;font-weight:600}
 </li>
 <li><p>Tick <strong>Override client-side settings</strong> ③, so users of this workgroup cannot send results anywhere else. Choose <strong>Create workgroup</strong> ④.</p>
 <p><img src="images/screenshot/lab1/04-athena-workgroup.svg" alt="Athena Create workgroup: the name dl-analysts, the query result location in the Athena bucket, Override client-side settings ticked" />
-<em>Figure 1.11: Athena → Workgroups → Create workgroup. Illustration.</em></p>
+<em>Figure 1.13: Athena → Workgroups → Create workgroup. Illustration.</em></p>
 </li>
 </ol>
 <h3 id="1-7-iam-user-groups-access-follows-the-group">1.7 IAM user groups: access follows the group</h3>
 <p>So far each permission was given to one role or one user. With 30 data engineers that would mean 30 copies of the same policy. An <strong>IAM user group</strong> fixes that: you attach the policy <strong>once, to the group</strong>, and every user in the group gets it. A user who isn't in the group gets nothing from that policy.</p>
 <p>In this exercise three data engineers join the group <code>tini-dl-engineers</code>, which is allowed to browse the lake bucket in the S3 console. <code>dl-analyst</code> from 1.5 stays outside the group. Then you sign in as both and compare.</p>
 <p><img src="images/screenshot/lab1/05-iam-group-concept.svg" alt="Diagram: the group tini-dl-engineers holds dl-engineer-1, 2 and 3 and has tini-dl-lake-browse-policy attached, so each member can list buckets and browse the lake folders; dl-analyst is in no group, has only its inline athena-analyst policy, and gets no S3 access" />
-<em>Figure 1.12: one policy on the group; three members inherit it, the user outside does not.</em></p>
+<em>Figure 1.14: one policy on the group; three members inherit it, the user outside does not.</em></p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -925,6 +929,8 @@ footer b{color:#fff;font-weight:600}
 <li><p>Choose <strong>Next</strong>, name the policy <code>tini-dl-lake-browse-policy</code> and choose <strong>Create policy</strong>.</p>
 </li>
 </ol>
+<p><img src="images/screenshot/lab1/10-iam-policy-browse.svg" alt="IAM Review and create: the policy name tini-dl-lake-browse-policy and S3 Limited: List access" />
+<em>Figure 1.15: Create policy → Review and create: ① the name, ② S3 list access only, ③ Create policy. Illustration.</em></p>
 <p>The policy lets a user see the folder and file names, but not open, upload or delete files (there is no <code>s3:GetObject</code>, <code>s3:PutObject</code> or <code>s3:DeleteObject</code>). Reading the data stays with Lake Formation.</p>
 <h4 id="step-2-create-the-three-engineer-users">Step 2: Create the three engineer users</h4>
 <ol>
@@ -934,6 +940,8 @@ footer b{color:#fff;font-weight:600}
 <li>Repeat for <code>dl-engineer-2</code> and <code>dl-engineer-3</code>.</li>
 </ol>
 <p>Right now the three engineers have no permissions at all, exactly like a new employee on day one.</p>
+<p><img src="images/screenshot/lab1/11-iam-engineer-users.svg" alt="IAM Users: dl-analyst and dl-engineer-1, 2 and 3, the engineers with no groups and no policies" />
+<em>Figure 1.16: IAM → Users after step 2: ① Create user, ② three engineers with no permissions. Illustration.</em></p>
 <h4 id="step-3-create-the-group-add-the-members-attach-the-policy">Step 3: Create the group, add the members, attach the policy</h4>
 <ol>
 <li>In the left menu choose <strong>User groups</strong>, then <strong>Create user group</strong>.</li>
@@ -942,7 +950,7 @@ footer b{color:#fff;font-weight:600}
 <li>Under <strong>Attach permissions policies</strong>, search for <code>tini-dl-lake</code> and tick <code>tini-dl-lake-browse-policy</code> ③. Choose <strong>Create user group</strong> ④.</li>
 </ol>
 <p><img src="images/screenshot/lab1/06-iam-create-group.svg" alt="IAM Create user group: the name tini-dl-engineers, three engineer users ticked and dl-analyst unticked, the policy tini-dl-lake-browse-policy ticked, and the Create user group button" />
-<em>Figure 1.13: IAM → User groups → Create user group. Illustration.</em></p>
+<em>Figure 1.17: IAM → User groups → Create user group. Illustration.</em></p>
 <h4 id="step-4-see-where-each-user-s-permissions-come-from">Step 4: See where each user's permissions come from</h4>
 <p>As the administrator, open each user's <strong>Permissions</strong> tab in <strong>IAM → Users</strong>:</p>
 <div class="scroll"><table>
@@ -967,6 +975,8 @@ footer b{color:#fff;font-weight:600}
 </tbody>
 </table></div>
 <p>The engineer has no policy of its own; it comes from the group. The <strong>Groups</strong> tab confirms it: <code>dl-engineer-1</code> lists <code>tini-dl-engineers</code>, and <code>dl-analyst</code> lists no groups.</p>
+<p><img src="images/screenshot/lab1/12-iam-attached-via-group.svg" alt="dl-engineer-1 Permissions tab: tini-dl-lake-browse-policy attached via the group tini-dl-engineers; dl-analyst's policy is inline" />
+<em>Figure 1.18: a user's Permissions tab: ① its policies, ② Attached via the group. Illustration.</em></p>
 <h4 id="step-5-test-it-by-signing-in-as-each-user">Step 5: Test it by signing in as each user</h4>
 <p>Use a <strong>private (incognito) browser window</strong>, so you stay signed in as the administrator in your normal window. The sign-in page is the <strong>Console sign-in URL</strong> from 1.5: <code>https://&lt;ACCOUNT_ID&gt;.signin.aws.amazon.com/console</code>.</p>
 <ol>
@@ -974,13 +984,15 @@ footer b{color:#fff;font-weight:600}
 <li>Sign out, then sign in as <code>dl-analyst</code> in the private window and open <strong>S3</strong> ②. The page shows <strong>&quot;You don't have permissions to list buckets&quot;</strong>. Nothing in its own policy allows S3 listing, and it isn't in the group.</li>
 </ol>
 <p><img src="images/screenshot/lab1/07-s3-member-vs-solo.svg" alt="Two S3 Buckets pages side by side: dl-engineer-1, a member of tini-dl-engineers, sees the two buckets and the lake folders; dl-analyst, in no group, sees You don't have permissions to list buckets" />
-<em>Figure 1.14: the same S3 page for a group member (left) and the user outside the group (right). Illustration.</em></p>
+<em>Figure 1.19: the same S3 page for a group member (left) and the user outside the group (right). Illustration.</em></p>
 <h4 id="step-6-change-the-membership-not-the-policy">Step 6: Change the membership, not the policy</h4>
 <ol>
 <li>In your administrator window open <strong>IAM → User groups → <code>tini-dl-engineers</code></strong>. On the <strong>Users</strong> tab choose <strong>Add users</strong>, tick <code>dl-analyst</code> and choose <strong>Add users</strong>.</li>
 <li>In the private window, still signed in as <code>dl-analyst</code>, refresh the S3 page. The buckets now appear: <code>dl-analyst</code> inherited the group's policy the moment it joined.</li>
 <li>Back in the administrator window, on the group's <strong>Users</strong> tab tick <code>dl-analyst</code> and choose <strong>Remove</strong>. Refresh the S3 page as <code>dl-analyst</code>: the error is back.</li>
 </ol>
+<p><img src="images/screenshot/lab1/13-iam-group-membership.svg" alt="User group tini-dl-engineers, Users tab: Add users and Remove, with dl-analyst ticked" />
+<em>Figure 1.20: the group's Users tab: ① Add users, ② the added user, ③ Remove. Illustration.</em></p>
 <p><strong>Leave <code>dl-analyst</code> out of the group.</strong> Labs 6 and 9 depend on the analyst having no access to the lake bucket except through Lake Formation.</p>
 <blockquote class="note">
 <p><strong>Teaching points:</strong></p>
@@ -1039,6 +1051,8 @@ footer b{color:#fff;font-weight:600}
 <li>Check that <strong>Use only IAM access control for new tables in this database</strong> is <strong>unticked</strong> (it follows the 2.1 setting). Choose <strong>Create database</strong>.</li>
 <li>Repeat for <code>silver_db</code> (location <code>s3://&lt;LAKE_BUCKET&gt;/silver/</code>) and <code>gold_db</code> (location <code>s3://&lt;LAKE_BUCKET&gt;/gold/</code>).</li>
 </ol>
+<p><img src="images/screenshot/lab2/05-lf-create-database.svg" alt="Lake Formation Create database: name bronze_db, location in the bronze folder, the IAM-only box unticked" />
+<em>Figure 2.3: Data Catalog → Databases → Create database. Illustration.</em></p>
 <h3 id="2-4-grant-the-glue-role-what-it-needs">2.4 Grant the Glue role what it needs</h3>
 <p>The Glue role needs three kinds of Lake Formation permission on each layer. You give them in three grants; each grant covers all three layers at once.</p>
 <p><strong>Grant 1: data location access</strong> (create tables that point at the layer's S3 path)</p>
@@ -1047,7 +1061,7 @@ footer b{color:#fff;font-weight:600}
 <li><strong>IAM users and roles:</strong> <code>tini-dl-glue-role</code> ①. <strong>Storage locations:</strong> add <code>s3://&lt;LAKE_BUCKET&gt;/bronze</code>, <code>s3://&lt;LAKE_BUCKET&gt;/silver</code> and <code>s3://&lt;LAKE_BUCKET&gt;/gold</code> ②. Choose <strong>Grant</strong> ③.</li>
 </ol>
 <p><img src="images/screenshot/lab2/03-lf-grant-data-location.svg" alt="Grant data location access: the principal tini-dl-glue-role and three storage locations" />
-<em>Figure 2.3: Permissions → Data locations → Grant. Illustration.</em></p>
+<em>Figure 2.4: Permissions → Data locations → Grant. Illustration.</em></p>
 <p><strong>Grant 2: the databases</strong> (create and alter tables)</p>
 <ol>
 <li>In the left menu choose <strong>Permissions → Data lake permissions</strong>, then <strong>Grant</strong>.</li>
@@ -1056,7 +1070,7 @@ footer b{color:#fff;font-weight:600}
 <li><strong>Database permissions:</strong> tick <strong>Super</strong> ④ (all permissions on the database). Leave <strong>Grantable permissions</strong> empty. Choose <strong>Grant</strong> ⑤.</li>
 </ol>
 <p><img src="images/screenshot/lab2/04-lf-grant-permissions.svg" alt="Grant data lake permissions: the Glue role, named resources, three databases, and the Super permission" />
-<em>Figure 2.4: Permissions → Data lake permissions → Grant. The same form is used for every grant in the course. Illustration.</em></p>
+<em>Figure 2.5: Permissions → Data lake permissions → Grant. The same form is used for every grant in the course. Illustration.</em></p>
 <p><strong>Grant 3: every table in the databases</strong> (read and write, current and future tables)</p>
 <ol>
 <li><strong>Data lake permissions → Grant</strong> again, principal <code>tini-dl-glue-role</code>, <strong>Named Data Catalog resources</strong>, databases <code>bronze_db</code>, <code>silver_db</code> and <code>gold_db</code>.</li>
@@ -1071,6 +1085,8 @@ footer b{color:#fff;font-weight:600}
 <li><strong>Named Data Catalog resources:</strong> databases <code>bronze_db</code>, <code>silver_db</code> and <code>gold_db</code>; <strong>Tables: All tables</strong>.</li>
 <li><strong>Table permissions:</strong> tick <strong>Select</strong> and <strong>Describe</strong>. Choose <strong>Grant</strong>.</li>
 </ol>
+<p><img src="images/screenshot/lab2/06-lf-grant-yourself.svg" alt="Lake Formation Grant: your own user or role, the three databases, All tables, Select and Describe" />
+<em>Figure 2.6: granting yourself read access: ① you, ② all tables, ③ Select and Describe, ④ Grant. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> <strong>Permissions → Data lake permissions</strong> lists <code>tini-dl-glue-role</code> on the three databases and on their tables, and your own principal with Select and Describe. <strong>Administration → Data lake locations</strong> lists three paths.</p>
 <hr />
 <h2 id="lab-3-sql-server-2022-in-docker-on-ec2">Lab 3: SQL Server 2022 in Docker on EC2</h2>
@@ -1173,6 +1189,8 @@ volumes:
 docker compose ps
 docker logs tini-dl-sqlserver --tail 30
 </code></pre></div>
+<p><img src="images/screenshot/lab3/04-terminal-compose-up.svg" alt="Instance Connect terminal: cat &gt; compose.yaml, docker compose up -d, docker compose ps showing healthy, and the log line SQL Server is now ready for client connections" />
+<em>Figure 3.3: starting SQL Server: ① create the file, ② start it, ③ healthy, ④ ready. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> <code>docker compose ps</code> reports <code>healthy</code>, and the log contains <code>SQL Server is now ready for client connections</code>.</p>
 <h3 id="3-3-create-and-seed-amerimed">3.3 Create and seed <code>amerimed</code></h3>
 <p>The source is the <strong>AmeriMed healthcare</strong> clinic database: five related tables in which patients see doctors in encounters, and encounters lead to prescriptions for medications.</p>
@@ -1354,7 +1372,7 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 </code></pre></div>
 <p>The terminal shows the copy ② and the <code>sqlcmd</code> run ③, then the two result sets at the end of the script ④ ⑤:</p>
 <p><img src="images/screenshot/lab3/03-terminal-seed.svg" alt="EC2 Instance Connect terminal: cat &gt; seed.sql, docker cp, the sqlcmd command, and the output with row counts 5, 5, 5, 12, 5 and known charges 1700.00" />
-<em>Figure 3.3: creating <code>seed.sql</code> ① and running it in the Instance Connect terminal. Illustration.</em></p>
+<em>Figure 3.4: creating <code>seed.sql</code> ① and running it in the Instance Connect terminal. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> counts are 5, 5, 5, 12 and 5, and the known encounter charges total <strong>1700</strong> (encounter 4's charge is unknown).</p>
 <h3 id="3-4-prepare-sql-server-for-ongoing-replication">3.4 Prepare SQL Server for ongoing replication</h3>
 <p>DMS uses SQL Server replication for these primary-key tables. A self-managed SQL Server source needs full recovery, a full backup, SQL Server Agent and a local distribution database. Run:</p>
@@ -1385,6 +1403,8 @@ GO
 docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
   -S localhost -U sa -P '&lt;Strong-SA-password&gt;' -C -b -i /tmp/enable-cdc.sql
 </code></pre></div>
+<p><img src="images/screenshot/lab3/05-terminal-enable-cdc.svg" alt="Instance Connect terminal: running enable-cdc.sql, the full backup messages, and sp_get_distributor returning installed 1 and tini-dl-sqlserver" />
+<em>Figure 3.5: running <code>enable-cdc.sql</code>: ③ the backup, ④ the distributor. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> <code>sp_get_distributor</code> returns <code>tini-dl-sqlserver</code>, and SQL Server Agent is running.</p>
 <blockquote class="note">
 <p><strong>Teaching point:</strong> the initial backup establishes a recoverable log chain. DMS then reads transaction-log changes through SQL Server replication; primary keys identify the row affected by an update or delete.</p>
@@ -1432,7 +1452,11 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 </tr>
 </tbody>
 </table></div>
+<p><img src="images/screenshot/lab4/04-dms-replication-instance.svg" alt="DMS Create replication instance: name tini-dl-dms, dms.t3.medium, Single-AZ, 20 GiB, the SQL Server host's VPC, not publicly accessible" />
+<em>Figure 4.1: DMS → Replication instances → Create. Illustration.</em></p>
 <p>After DMS creates the replication instance, note its security group. Edit the <strong>SQL Server EC2 security group</strong> and add one inbound rule: TCP 1433 with the <strong>DMS replication instance's security group</strong> as the source. Do not use <code>0.0.0.0/0</code>.</p>
+<p><img src="images/screenshot/lab4/05-ec2-sg-1433-from-dms.svg" alt="EC2 security group inbound rules: SSH from the Instance Connect prefix list, and MS SQL 1433 from the DMS replication instance's security group" />
+<em>Figure 4.2: the SQL Server security group: ① the 1433 rule from DMS, ② Save rules. Illustration.</em></p>
 <h4 id="4a-2-source-endpoint-sql-server">4A.2 Source endpoint (SQL Server)</h4>
 <p>In <strong>EC2 → Instances</strong>, copy the <strong>private IPv4 address</strong> of <code>tini-dl-sqlserver</code>.</p>
 <p><strong>DMS → Endpoints → Create endpoint → Source</strong>:</p>
@@ -1475,6 +1499,8 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 </tbody>
 </table></div>
 <p>Click <strong>Run test</strong> against <code>tini-dl-dms</code> → it must show <em>successful</em>.</p>
+<p><img src="images/screenshot/lab4/06-dms-source-endpoint.svg" alt="DMS Create endpoint, Source: SQL Server on the private IP, port 1433, dms_user, database amerimed, SetUpMsCdcForTables=true, and a successful test" />
+<em>Figure 4.3: the source endpoint: ① Source, ② the private IP, ③ the extra attribute, ④ Run test. Illustration.</em></p>
 <h4 id="4a-3-target-endpoint-s3-bronze">4A.3 Target endpoint (S3 Bronze)</h4>
 <p><strong>DMS → Endpoints → Create endpoint</strong>:</p>
 <ol>
@@ -1492,7 +1518,7 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 </li>
 </ol>
 <p><img src="images/screenshot/lab4/01-dms-s3-endpoint.svg" alt="DMS Create endpoint for S3: the service access role ARN, bucket name and folder, the extra connection attributes, and Run test" />
-<em>Figure 4.1: DMS → Endpoints → Create endpoint (target: Amazon S3). Illustration.</em></p>
+<em>Figure 4.4: DMS → Endpoints → Create endpoint (target: Amazon S3). Illustration.</em></p>
 <p>What the settings do:</p>
 <div class="scroll"><table>
 <thead>
@@ -1548,7 +1574,11 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 </tr>
 </tbody>
 </table></div>
+<p><img src="images/screenshot/lab4/07-dms-create-task.svg" alt="DMS Create task: the three names, Migrate existing data and replicate ongoing changes, the selection rule dbo / % / Include, start automatically" />
+<em>Figure 4.5: DMS → Database migration tasks → Create task. Illustration.</em></p>
 <p>Choose <strong>Create task</strong>. When <strong>Status</strong> shows <strong>Load complete, replication ongoing</strong>, open the <strong>Table statistics</strong> tab: five tables, with 5, 5, 5, 12 and 5 rows loaded.</p>
+<p><img src="images/screenshot/lab4/08-dms-table-statistics.svg" alt="DMS task status Load complete, replication ongoing, and the Table statistics tab with full load rows 5, 12, 5, 5, 5" />
+<em>Figure 4.6: ① the task status, ② Table statistics, ③ the loaded rows. Illustration.</em></p>
 <p>Then open the <strong>S3</strong> console and browse to <code>&lt;LAKE_BUCKET&gt;</code> → <code>bronze/</code> → <code>dms/</code> → <code>dbo/</code>. There is one folder per table, each with a <code>LOAD00000001.parquet</code> file:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">bronze/dms/dbo/Doctors/LOAD00000001.parquet
 bronze/dms/dbo/Encounters/LOAD00000001.parquet
@@ -1573,6 +1603,8 @@ D ,Home visit
 <li>Choose <strong>Upload → Add files</strong>, pick <code>encounter_types.csv</code> and choose <strong>Upload</strong>.</li>
 </ol>
 <p>The file is now at <code>s3://&lt;LAKE_BUCKET&gt;/landing/encounter_types/encounter_types.csv</code>.</p>
+<p><img src="images/screenshot/lab4/09-s3-landing-encounter-types.svg" alt="S3 folder landing/encounter_types/ with encounter_types.csv uploaded, its S3 URI, and the messy file contents" />
+<em>Figure 4.7: S3 → <code>landing/</code> → <code>encounter_types/</code> after the upload ①②. Illustration.</em></p>
 <h4 id="4b-2-the-ingest-job">4B.2 The ingest job</h4>
 <p>The job copies the file <strong>as is</strong> (no cleaning, which is Silver's job) and only adds load metadata. You create it in the Glue console's script editor; Labs 7 and 8 create their jobs the same way.</p>
 <ol>
@@ -1604,7 +1636,7 @@ print(f&quot;rows written: {df.count()}&quot;)
 job.commit()
 </code></pre></div>
 <p><img src="images/screenshot/lab4/02-glue-script-editor.svg" alt="Glue script editor: the Script tab with the pasted PySpark code, the Job details tab, and the Save and Run buttons" />
-<em>Figure 4.2: ETL jobs → Script editor. Illustration.</em></p>
+<em>Figure 4.8: ETL jobs → Script editor. Illustration.</em></p>
 <ol start="3">
 <li>Open the <strong>Job details</strong> tab ③ and set these values:</li>
 </ol>
@@ -1655,7 +1687,7 @@ job.commit()
 </tbody>
 </table></div>
 <p><img src="images/screenshot/lab4/03-glue-job-details.svg" alt="Glue Job details: name, IAM role, Glue 5.0, worker type and count, job bookmark disabled, and the --LAKE_BUCKET job parameter" />
-<em>Figure 4.3: the Job details tab. Illustration.</em></p>
+<em>Figure 4.9: the Job details tab. Illustration.</em></p>
 <ol start="4">
 <li>Choose <strong>Save</strong> ④, then <strong>Run</strong> ⑤.</li>
 <li>Open the <strong>Runs</strong> tab. After a minute or two, <strong>Run status</strong> is <em>Succeeded</em>. Choose <strong>Output logs</strong> to open CloudWatch and find the line <code>rows written: 5</code>.</li>
@@ -2346,6 +2378,8 @@ FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_
 <li>Tick the analyst's rows on <code>bronze_db</code> and its tables (the database Describe, the five table Selects and the column grant on <code>patients</code>).</li>
 <li>Choose <strong>Revoke</strong>, then confirm. The list for <code>dl-analyst</code> is now empty.</li>
 </ol>
+<p><img src="images/screenshot/lab9/04-lf-revoke-named-grants.svg" alt="Lake Formation Data lake permissions filtered on dl-analyst, the Lab 6 grants ticked, and the Revoke button" />
+<em>Figure 9.1: ① filter on the analyst, ② tick the Lab 6 grants, ③ Revoke. Illustration.</em></p>
 <h3 id="9-2-create-tags-and-label-the-lake">9.2 Create tags and label the lake</h3>
 <p><strong>Create the two tags.</strong> Choose <strong>Permissions → LF-Tags and permissions</strong> ①, then <strong>Add LF-Tag</strong>:</p>
 <div class="scroll"><table>
@@ -2368,7 +2402,7 @@ FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_
 </table></div>
 <p>Type a value and press Enter (or choose <strong>Add</strong>) after each one ②, then choose <strong>Add LF-Tag</strong> ③.</p>
 <p><img src="images/screenshot/lab9/01-lf-tags.svg" alt="LF-Tags and permissions: Add LF-Tag with the key layer and the values bronze, silver and gold" />
-<em>Figure 9.1: Permissions → LF-Tags and permissions → Add LF-Tag. Illustration.</em></p>
+<em>Figure 9.2: Permissions → LF-Tags and permissions → Add LF-Tag. Illustration.</em></p>
 <p><strong>Tag the databases.</strong> Every database gets its layer, and <code>pii=false</code> by default; tables and columns inherit both.</p>
 <ol>
 <li>Choose <strong>Data Catalog → Databases</strong> and select <code>bronze_db</code>.</li>
@@ -2397,7 +2431,7 @@ FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_
 <li><strong>Database permissions:</strong> tick <strong>Describe</strong>. <strong>Table permissions:</strong> tick <strong>Select</strong> and <strong>Describe</strong> ⑤. Choose <strong>Grant</strong> ⑥.</li>
 </ol>
 <p><img src="images/screenshot/lab9/02-lf-tag-grant.svg" alt="Grant by LF-Tags: principal dl-analyst, the expressions layer in bronze or gold and pii = false, Describe on databases, Select and Describe on tables" />
-<em>Figure 9.2: Data lake permissions → Grant, using LF-Tags. Illustration.</em></p>
+<em>Figure 9.3: Data lake permissions → Grant, using LF-Tags. Illustration.</em></p>
 <p>Values of one key are combined with <strong>OR</strong> (<code>bronze</code> or <code>gold</code>); different keys are combined with <strong>AND</strong>. A column tagged <code>pii=true</code> doesn't match <code>pii=false</code>, so it is left out of every table.</p>
 <p>Sign in as <code>dl-analyst</code> again (private window, workgroup <code>dl-analysts</code>) and check:</p>
 <div class="scroll"><table>
@@ -2436,7 +2470,7 @@ FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_
 <li><strong>Row filter expression:</strong> <code>patient_region = 'South'</code> ④. Choose <strong>Create data filter</strong> ⑤.</li>
 </ol>
 <p><img src="images/screenshot/lab9/03-data-filter.svg" alt="Create data filter: the name south_only on gold_db.fact_encounters, all columns, and the row filter patient_region = 'South'" />
-<em>Figure 9.3: Data Catalog → Data filters → Create new filter. Illustration.</em></p>
+<em>Figure 9.4: Data Catalog → Data filters → Create new filter. Illustration.</em></p>
 <p><strong>Grant it to a second user.</strong></p>
 <ol>
 <li>Create the IAM user <code>dl-analyst-south</code> exactly like <code>dl-analyst</code> in Lab 1.5 (console access and the same <code>athena-analyst</code> inline policy).</li>
@@ -2541,6 +2575,9 @@ SELECT medicationid, op, unitcost, dms_commit_ts
 FROM bronze_db.medications WHERE medicationid IN (2, 5, 6)
 ORDER BY medicationid, dms_commit_ts;
 -- 2 I 10.00 / 2 U 12.50 / 5 I 25.00 / 5 D ... / 6 I 30.00
+
+![S3 Medications folder with the load file and a new CDC file, and the Athena history of medications 2, 5 and 6](images/screenshot/lab10/02-bronze-cdc-history.svg)
+*Figure 10.1: ① the new CDC file next to the load file, ② Bronze keeps every change. Illustration.*
 </code></pre></div>
 <h3 id="10-2-build-the-workflow">10.2 Build the workflow</h3>
 <p>A <strong>Glue Workflow</strong> chains the jobs and the crawler, so one click runs the whole pipeline in order:</p>
@@ -2560,7 +2597,7 @@ ORDER BY medicationid, dms_commit_ts;
 <li>Choose <strong>Actions → Run workflow</strong>.</li>
 </ol>
 <p><img src="images/screenshot/lab10/01-glue-workflow-graph.svg" alt="Glue workflow graph: dl-start, then dl-ingest-files, dl-after-ingest, dl-bronze-crawler, dl-after-crawl, dl-bronze-to-silver, dl-after-silver and dl-silver-to-gold" />
-<em>Figure 10.1: the <code>dl-medallion</code> workflow graph. Illustration.</em></p>
+<em>Figure 10.2: the <code>dl-medallion</code> workflow graph. Illustration.</em></p>
 <p>Open the <strong>History</strong> tab, choose the run, and choose <strong>View run details</strong> to watch each node turn green. The whole run takes about 10 minutes.</p>
 <h3 id="10-3-verify-the-changes-reached-gold">10.3 Verify the changes reached Gold</h3>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">-- Master tables
@@ -2581,6 +2618,9 @@ SELECT sum(medication_cost) FROM gold_db.fact_prescriptions;                    
 SELECT patient_region, count(*) AS encounters, sum(charge) AS known_charges
 FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 -- East 1 90 / North 3 420 / South 5 925 / West 4 530   (total 1965)
+
+![Athena result after the workflow: East 1 90, North 3 420, South 5 925, West 4 530](images/screenshot/lab10/03-athena-gold-after-cdc.svg)
+*Figure 10.3: Gold after the CDC run ①: the totals moved with patient 3. Illustration.*
 </code></pre></div>
 <p>Sign in as <code>dl-analyst-south</code> again: the same query now returns <code>South 5</code>. Nobody changed the filter; patient 3 moved to the South, so encounters 5 and 6 now pass it.</p>
 <blockquote class="note">
@@ -2827,6 +2867,8 @@ ORDER BY CAST(encounter_id AS int);
 <blockquote class="note">
 <p><strong>Teaching point:</strong> the last query still shows <code>[  Alpha-One  ]</code>. Nothing has been cleaned or copied yet.</p>
 </blockquote>
+<p><img src="images/screenshot/bonus/02-athena-external-raw.svg" alt="Athena result of the external table: raw references with their spaces, dates as text and an empty charge" />
+<em>Figure B.3: the external table shows the raw text ①. Illustration.</em></p>
 <h3 id="b-3-ddl-the-iceberg-tables">B.3 DDL: the Iceberg tables</h3>
 <p><code>'table_type'='ICEBERG'</code> makes Athena create an Apache Iceberg v2 table: it writes the first <code>metadata/*.metadata.json</code> under <code>LOCATION</code> and registers the table in the Glue Data Catalog. Iceberg does <strong>not</strong> enforce <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code> or <code>CHECK</code>, so the source constraints become <code>WHERE</code> filters in the load, the <code>ON</code> key of <code>MERGE</code>, and checks in B.5.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">CREATE DATABASE IF NOT EXISTS silver_healthcare_db
@@ -2920,6 +2962,9 @@ SHOW CREATE TABLE silver_healthcare_db.encounters;
 </code></pre></div>
 <p>In the <strong>S3</strong> console, open <code>silver/healthcare-amerimed/encounters/</code>. It holds metadata only:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-text">metadata/00000-&lt;uuid&gt;.metadata.json     &lt;- schema + partition spec, no snapshot yet
+
+![S3 silver/healthcare-amerimed/encounters/ after CREATE TABLE: only a metadata folder with one metadata.json](images/screenshot/bonus/03-s3-iceberg-metadata-only.svg)
+*Figure B.4: after B.3: ① only `metadata/`, ② one metadata file. Illustration.*
 </code></pre></div>
 <blockquote class="note">
 <p>Iceberg can also partition by a hidden transform: <code>PARTITIONED BY (month(encounter_date))</code>. This lab keeps an explicit <code>encounter_month</code> column to match the Glue job in the advanced course.</p>
@@ -3043,6 +3088,8 @@ FROM silver_healthcare_db.encounters
 ORDER BY encounter_id;
 </code></pre></div>
 <p>List the folder again. There are now Parquet files under <code>data/</code>, one folder per <code>encounter_month</code>, plus a new metadata file, a manifest list (<code>snap-*.avro</code>) and manifests (<code>*-m0.avro</code>). Never edit or delete these files by hand; change an Iceberg table only with SQL.</p>
+<p><img src="images/screenshot/bonus/04-athena-iceberg-loaded.svg" alt="Athena result from the Iceberg table: trimmed references, real dates, decimal charges and encounter_month" />
+<em>Figure B.5: the B.4 checkpoint: trimmed and typed ①. Illustration.</em></p>
 <h3 id="b-5-verify">B.5 Verify</h3>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT 'patients' AS table_name,
        (SELECT count(*) FROM landing_healthcare_db.patients) AS landing_rows,
@@ -3137,6 +3184,8 @@ WHERE m.medication_id IS NULL;
 </tr>
 </tbody>
 </table></div>
+<p><img src="images/screenshot/bonus/05-athena-verify.svg" alt="Athena B.5 row counts 5, 5, 5, 12, 5 and the other expected checks: 1700, 8, no duplicates, no orphans" />
+<em>Figure B.6: B.5 after B.4: ① the row counts, ② the other checks. Illustration.</em></p>
 <h3 id="b-6-change-data-merge-into">B.6 Change data: MERGE INTO</h3>
 <p>Change files follow the DMS layout: <code>Op</code> (<code>I</code>, <code>U</code>, <code>D</code>), the change time and the full row. There is one file per table, with <strong>exactly the changes Lab 10.1 makes in SQL Server</strong>:</p>
 <div class="scroll"><table>
@@ -3218,6 +3267,8 @@ I,2025-01-15 09:02:00.000,13,5,  Mu-Thirteen,b,Open,90,1,20250115,2025-01-15T09:
 <li>In the <strong>S3</strong> console, under <code>landing/healthcare-amerimed/</code>, create a folder <code>cdc</code>, and inside it the five folders <code>patients</code>, <code>doctors</code>, <code>medications</code>, <code>encounters</code> and <code>prescriptions</code>.</li>
 <li>Upload each change file into its table's folder, as in B.1.</li>
 </ol>
+<p><img src="images/screenshot/bonus/06-s3-cdc-folders.svg" alt="S3 folder landing/healthcare-amerimed/cdc/ with five table folders and their change files, and the first lines of the encounters change file" />
+<em>Figure B.7: ① Create folder, ② one folder per table, each with its change file. Illustration.</em></p>
 <p><code>MERGE</code> applies all of a table's changes in one commit. The source query cleans the rows like B.4 and keeps only the <strong>newest change per key</strong> (<code>row_number() … = 1</code>). Without that filter, the two changes to encounter 4 would both match the same target row and <code>MERGE</code> would fail. The master tables are merged first, so encounter 13's new doctor and <code>rx-6</code>'s new medication exist before the rows that reference them.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">CREATE EXTERNAL TABLE IF NOT EXISTS landing_healthcare_db.patients_cdc (
   op              string,
@@ -3566,6 +3617,8 @@ ORDER BY prescription_id;
 </tbody>
 </table></div>
 <p>Run the B.5 queries again and compare with the right-hand column of the table.</p>
+<p><img src="images/screenshot/bonus/07-athena-merge-before-after.svg" alt="Athena: encounter 4 Open with no charge before the MERGE; after it, encounter 4 Closed 175.00 and encounter 13 Open 90.00" />
+<em>Figure B.8: ① before and ② after the MERGE statements. Illustration.</em></p>
 <h3 id="b-7-look-inside-iceberg">B.7 Look inside Iceberg</h3>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">SELECT committed_at, snapshot_id, parent_id, operation, summary
 FROM &quot;silver_healthcare_db&quot;.&quot;encounters$snapshots&quot;
@@ -3611,7 +3664,7 @@ FROM silver_healthcare_db.encounters FOR VERSION AS OF &lt;snapshot_id&gt;
 WHERE encounter_id = 4;      -- Open, NULL   (current version: Closed, 175)
 </code></pre></div>
 <p><img src="images/screenshot/bonus/01-athena-iceberg-snapshots.svg" alt="Athena: encounters$snapshots shows an append snapshot for the INSERT and an overwrite snapshot for the MERGE; time travel to the append snapshot shows encounter 4 Open with a NULL charge" />
-<em>Figure B.3: ① the INSERT snapshot, ② the MERGE snapshot, ③ time travel to ①. Illustration.</em></p>
+<em>Figure B.9: ① the INSERT snapshot, ② the MERGE snapshot, ③ time travel to ①. Illustration.</em></p>
 <blockquote class="note">
 <p><strong>Optional maintenance:</strong> <code>OPTIMIZE silver_healthcare_db.encounters REWRITE DATA USING BIN_PACK;</code> compacts files and folds the delete files back in. <code>VACUUM silver_healthcare_db.encounters;</code> expires snapshots older than 5 days and deletes the files no snapshot uses.</p>
 </blockquote>
@@ -3638,6 +3691,8 @@ DROP DATABASE IF EXISTS landing_healthcare_db;
 </code></pre></div>
 <p>Then, in the <strong>S3</strong> console, open <code>landing/</code>, tick the <code>healthcare-amerimed/</code> folder, choose <strong>Delete</strong>, type <em>permanently delete</em> and confirm.</p>
 <p><code>DROP TABLE</code> on an Athena Iceberg table also deletes its files in <code>silver/</code>. On an external table it removes only the catalog entry, so the landing files must be deleted in S3.</p>
+<p><img src="images/screenshot/bonus/08-s3-delete-landing.svg" alt="S3 Delete objects for the folder healthcare-amerimed/, with permanently delete typed and the Delete objects button" />
+<em>Figure B.10: deleting <code>landing/healthcare-amerimed/</code>: ① the folder, ② confirm, ③ Delete objects. Illustration.</em></p>
 <p>✅ <strong>Checkpoint:</strong> you can name the DDL that created each layer, explain why the external table copies nothing and the <code>INSERT</code> does, and show encounter 4 before and after the <code>MERGE</code> with time travel.</p>
 <hr />
 <h2 id="troubleshooting">Troubleshooting</h2>

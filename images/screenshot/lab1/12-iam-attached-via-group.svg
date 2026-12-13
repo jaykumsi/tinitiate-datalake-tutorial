@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">IAM</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">IAM  &gt;  Users  &gt;  dl-engineer-1  &gt;  Permissions</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Access management</text>
+<text x="28" y="140" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">User groups</text>
+<rect x="8" y="153" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="170" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Users</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Roles</text>
+<text x="28" y="230" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Policies</text>
+<text x="28" y="260" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Identity providers</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">dl-engineer-1</text>
+<text x="250" y="170" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Permissions</text>
+<rect x="250" y="178" width="88" height="3" fill="#0972d3"/>
+<text x="366" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Groups</text>
+<text x="442" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Tags</text>
+<text x="502" y="170" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Security credentials</text>
+<line x1="250" y1="182" x2="1060" y2="182" stroke="#d1d5db"/>
+<circle cx="440" cy="210" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="440" y="215" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="215" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Permissions policies (1)</text>
+<rect x="250" y="230" width="810" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="231" width="808" height="33" fill="#f2f3f5"/>
+<text x="262" y="252" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Policy name</text>
+<text x="582" y="252" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<text x="782" y="252" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Attached via</text>
+<line x1="250" y1="264" x2="1060" y2="264" stroke="#d1d5db"/>
+<text x="262" y="286" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">tini-dl-lake-browse-policy</text>
+<text x="582" y="286" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Customer managed</text>
+<text x="782" y="286" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Group tini-dl-engineers</text>
+<rect x="765" y="259" width="300" height="44" rx="10" fill="none" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="1062" cy="310" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1062" y="315" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="250" y="340" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Compare with dl-analyst:</text>
+<rect x="250" y="355" width="810" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="356" width="808" height="33" fill="#f2f3f5"/>
+<text x="262" y="377" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Policy name</text>
+<text x="582" y="377" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Type</text>
+<text x="782" y="377" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Attached via</text>
+<line x1="250" y1="389" x2="1060" y2="389" stroke="#d1d5db"/>
+<text x="262" y="411" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">athena-analyst</text>
+<text x="582" y="411" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Customer inline</text>
+<text x="782" y="411" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Inline</text>
+<text x="250" y="460" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">The engineer has no policy of its own: it comes from the group.</text>
+<text x="250" y="484" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Groups tab: dl-engineer-1 lists tini-dl-engineers; dl-analyst lists none.</text>
+</svg>

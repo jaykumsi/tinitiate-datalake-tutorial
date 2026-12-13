@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor     B.6 before and after MERGE</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<rect x="40" y="110" width="1020" height="68" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="136" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT encounter_id, status, charge, note FROM silver_healthcare_db.encounters</text>
+<text x="54" y="158" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">WHERE encounter_id IN (4, 13) ORDER BY encounter_id;</text>
+<text x="40" y="205" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Before the MERGE statements</text>
+<rect x="40" y="220" width="430" height="68" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="221" width="428" height="33" fill="#f2f3f5"/>
+<text x="52" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">encounter_id</text>
+<text x="202" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">status</text>
+<text x="342" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">charge</text>
+<line x1="40" y1="254" x2="470" y2="254" stroke="#d1d5db"/>
+<text x="52" y="276" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">4</text>
+<text x="202" y="276" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">Open</text>
+<text x="342" y="276" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"></text>
+<circle cx="490" cy="271" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="490" y="276" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="560" y="205" fill="#16191f" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">After them</text>
+<rect x="560" y="220" width="430" height="102" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="561" y="221" width="428" height="33" fill="#f2f3f5"/>
+<text x="572" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">encounter_id</text>
+<text x="722" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">status</text>
+<text x="862" y="242" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">charge</text>
+<line x1="560" y1="254" x2="990" y2="254" stroke="#d1d5db"/>
+<text x="572" y="276" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">4</text>
+<text x="722" y="276" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">Closed</text>
+<text x="862" y="276" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">175.00</text>
+<line x1="560" y1="288" x2="990" y2="288" stroke="#d1d5db"/>
+<text x="572" y="310" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">13</text>
+<text x="722" y="310" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">Open</text>
+<text x="862" y="310" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">90.00</text>
+<circle cx="1050" cy="271" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1050" y="276" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<text x="40" y="360" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Encounter 4 changed twice (08:00 Pending 160, 09:00 closed 175): the latest change wins.</text>
+<text x="40" y="384" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Encounter 13 is new. Run each MERGE on its own, parents first, then run B.5 again:</text>
+<text x="40" y="408" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">doctors 6, encounters 13, known charges 1965, 9 encounters without prescriptions.</text>
+<text x="40" y="460" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">MERGE fails if two source rows match one target row: the row_number() = 1 filter prevents it.</text>
+</svg>

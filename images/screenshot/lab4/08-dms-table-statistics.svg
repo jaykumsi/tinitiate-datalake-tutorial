@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">AWS DMS</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">AWS DMS  &gt;  Database migration tasks  &gt;  tini-dl-amerimed-to-bronze  &gt;  Table statistics</text>
+<rect x="0" y="84" width="210" height="556" rx="0" fill="#fff" stroke="#d1d5db" />
+<text x="20" y="110" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Migrate data</text>
+<rect x="8" y="123" width="194" height="26" rx="4" fill="#e9f2fd"/>
+<text x="28" y="140" fill="#0972d3" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Database migration tasks</text>
+<text x="20" y="170" fill="#5f6b7a" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Resource management</text>
+<text x="28" y="200" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Replication instances</text>
+<text x="28" y="230" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Endpoints</text>
+<rect x="230" y="90" width="850" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="250" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">tini-dl-amerimed-to-bronze</text>
+<rect x="250" y="145" width="330" height="28" rx="14" fill="#f2fbf3" stroke="#037f0c" />
+<text x="415" y="164" fill="#037f0c" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">✓ Load complete, replication ongoing</text>
+<circle cx="600" cy="159" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="600" y="164" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="250" y="228" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Overview details</text>
+<text x="406" y="228" fill="#0972d3" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Table statistics</text>
+<rect x="406" y="236" width="128" height="3" fill="#0972d3"/>
+<text x="562" y="228" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Monitoring</text>
+<text x="670" y="228" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Logs</text>
+<line x1="250" y1="240" x2="1060" y2="240" stroke="#d1d5db"/>
+<circle cx="470" cy="198" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="470" y="203" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="250" y="255" width="790" height="204" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="251" y="256" width="788" height="33" fill="#f2f3f5"/>
+<text x="262" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Schema</text>
+<text x="342" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Table name</text>
+<text x="492" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Load state</text>
+<text x="652" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Full load rows</text>
+<text x="782" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Inserts</text>
+<text x="872" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Updates</text>
+<text x="962" y="277" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">Deletes</text>
+<line x1="250" y1="289" x2="1040" y2="289" stroke="#d1d5db"/>
+<text x="262" y="311" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dbo</text>
+<text x="342" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Doctors</text>
+<text x="492" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Table completed</text>
+<text x="652" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<text x="782" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="872" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="962" y="311" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<line x1="250" y1="323" x2="1040" y2="323" stroke="#d1d5db"/>
+<text x="262" y="345" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dbo</text>
+<text x="342" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Encounters</text>
+<text x="492" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Table completed</text>
+<text x="652" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">12</text>
+<text x="782" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="872" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="962" y="345" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<line x1="250" y1="357" x2="1040" y2="357" stroke="#d1d5db"/>
+<text x="262" y="379" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dbo</text>
+<text x="342" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Medications</text>
+<text x="492" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Table completed</text>
+<text x="652" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<text x="782" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="872" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="962" y="379" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<line x1="250" y1="391" x2="1040" y2="391" stroke="#d1d5db"/>
+<text x="262" y="413" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dbo</text>
+<text x="342" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Patients</text>
+<text x="492" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Table completed</text>
+<text x="652" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<text x="782" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="872" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="962" y="413" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<line x1="250" y1="425" x2="1040" y2="425" stroke="#d1d5db"/>
+<text x="262" y="447" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">dbo</text>
+<text x="342" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Prescriptions</text>
+<text x="492" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Table completed</text>
+<text x="652" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">5</text>
+<text x="782" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="872" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<text x="962" y="447" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">0</text>
+<circle cx="1062" cy="345" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1062" y="350" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+<text x="250" y="490" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Full load rows: 5, 12, 5, 5, 5. Inserts, Updates and Deletes count CDC changes (Lab 10).</text>
+<text x="250" y="514" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Leave the task running. S3 now has bronze/dms/dbo/&lt;Table&gt;/LOAD00000001.parquet.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">IAM</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">IAM  &gt;  Roles  &gt;  Create role  &gt;  Select trusted entity</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="128" fill="#16191f" font-size="20" font-weight="700" text-anchor="start" xml:space="preserve">Select trusted entity</text>
+<text x="40" y="165" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Trusted entity type</text>
+<rect x="40" y="180" width="320" height="70" rx="8" fill="#f2f8fd" stroke="#0972d3" />
+<circle cx="63" cy="205" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="63" cy="205" r="4" fill="#0972d3"/>
+<text x="78" y="210" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">AWS service</text>
+<text x="78" y="232" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">EC2, Lambda, DMS and others</text>
+<rect x="380" y="180" width="320" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="403" cy="205" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="418" y="210" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">AWS account</text>
+<text x="418" y="232" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Principals in this or another account</text>
+<rect x="720" y="180" width="320" height="70" rx="8" fill="#fff" stroke="#d1d5db" />
+<circle cx="743" cy="205" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="758" y="210" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Web identity</text>
+<text x="758" y="232" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Users federated by a web provider</text>
+<circle cx="372" cy="195" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="372" y="200" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="40" y="295" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Use case</text>
+<text x="40" y="325" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Service or use case</text>
+<rect x="40" y="335" width="420" height="34" rx="6" fill="#fff" stroke="#8c96a3" />
+<text x="52" y="357" fill="#16191f" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">DMS</text>
+<text x="438" y="357" fill="#5f6b7a" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<circle cx="485" cy="352" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="485" y="357" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">2</text>
+<circle cx="47" cy="405" r="7" fill="#fff" stroke="#5f6b7a" stroke-width="1.5"/>
+<circle cx="47" cy="405" r="4" fill="#0972d3"/>
+<text x="62" y="410" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">DMS</text>
+<text x="62" y="431" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">Allows Database Migration Service to call AWS services on your behalf.</text>
+<text x="620" y="330" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Trust policy the console writes:</text>
+<rect x="620" y="345" width="440" height="112" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="634" y="371" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;Principal&quot;: {</text>
+<text x="634" y="393" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">  &quot;Service&quot;: &quot;dms.amazonaws.com&quot;</text>
+<text x="634" y="415" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">},</text>
+<text x="634" y="437" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">&quot;Action&quot;: &quot;sts:AssumeRole&quot;</text>
+<text x="40" y="490" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Next page, Add permissions:</text>
+<text x="40" y="514" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">dms-vpc-role → AmazonDMSVPCManagementRole    tini-dl-dms-s3-role → tini-dl-dms-bronze-policy</text>
+<rect x="960" y="560" width="90" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="1005.0" y="581" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Next</text>
+<circle cx="1050" cy="545" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="1050" y="550" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">3</text>
+</svg>

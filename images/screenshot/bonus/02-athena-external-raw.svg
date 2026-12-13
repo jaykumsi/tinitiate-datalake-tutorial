@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" role="img">
+<rect width="1100" height="640" fill="#f4f4f4"/>
+<rect width="1100" height="44" fill="#232b36"/>
+<text x="20" y="28" fill="#fff" font-weight="700" font-size="15">Amazon Athena</text>
+<text x="1080" y="28" fill="#c9ced6" font-size="12" text-anchor="end">Illustration · your console may look slightly different</text>
+<text x="20" y="70" fill="#0972d3" font-size="13">Amazon Athena  &gt;  Query editor     B.2 external tables</text>
+<rect x="20" y="90" width="1060" height="520" rx="8" fill="#fff" stroke="#d1d5db" />
+<text x="40" y="122" fill="#5f6b7a" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Data source  AwsDataCatalog     Workgroup  primary</text>
+<rect x="40" y="138" width="1020" height="68" rx="6" fill="#1b1f24" stroke="#1b1f24" />
+<text x="54" y="164" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">SELECT encounter_id, &#x27;[&#x27; || encounter_reference || &#x27;]&#x27; AS raw_reference, encounter_date, charge</text>
+<text x="54" y="186" fill="#e6edf3" font-size="12" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">FROM landing_healthcare_db.encounters ORDER BY CAST(encounter_id AS int);</text>
+<rect x="40" y="226" width="80" height="32" rx="16" fill="#0972d3" stroke="#0972d3" />
+<text x="80.0" y="247" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" xml:space="preserve">Run</text>
+<text x="140" y="247" fill="#5f6b7a" font-size="12" font-weight="400" text-anchor="start" xml:space="preserve">highlight one statement first</text>
+<text x="40" y="286" fill="#16191f" font-size="15" font-weight="700" text-anchor="start" xml:space="preserve">Query results</text>
+<rect x="170" y="269" width="110" height="26" rx="13" fill="#f2fbf3" stroke="#037f0c" />
+<text x="225" y="287" fill="#037f0c" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">✓ Completed</text>
+<rect x="40" y="304" width="680" height="170" rx="6" fill="#fff" stroke="#d1d5db" />
+<rect x="41" y="305" width="678" height="33" fill="#f2f3f5"/>
+<text x="52" y="326" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">encounter_id</text>
+<text x="202" y="326" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">raw_reference</text>
+<text x="432" y="326" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">encounter_date</text>
+<text x="612" y="326" fill="#16191f" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">charge</text>
+<line x1="40" y1="338" x2="720" y2="338" stroke="#d1d5db"/>
+<text x="52" y="360" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">1</text>
+<text x="202" y="360" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">[  Alpha-One  ]</text>
+<text x="432" y="360" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">20240101</text>
+<text x="612" y="360" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">100</text>
+<line x1="40" y1="372" x2="720" y2="372" stroke="#d1d5db"/>
+<text x="52" y="394" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">2</text>
+<text x="202" y="394" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">[beta-Two]</text>
+<text x="432" y="394" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">20240102</text>
+<text x="612" y="394" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">200</text>
+<line x1="40" y1="406" x2="720" y2="406" stroke="#d1d5db"/>
+<text x="52" y="428" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">3</text>
+<text x="202" y="428" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">[Gamma-Three ]</text>
+<text x="432" y="428" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">20240102</text>
+<text x="612" y="428" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">200</text>
+<line x1="40" y1="440" x2="720" y2="440" stroke="#d1d5db"/>
+<text x="52" y="462" fill="#0972d3" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">4</text>
+<text x="202" y="462" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">[ Delta-Four]</text>
+<text x="432" y="462" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve">20240103</text>
+<text x="612" y="462" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" font-family="Consolas, JetBrains Mono, monospace" xml:space="preserve"></text>
+<circle cx="700" cy="354" r="15" fill="#ffe500" stroke="#0b0b0c" stroke-width="2"/>
+<text x="700" y="359" fill="#0b0b0c" font-size="15" font-weight="800" text-anchor="middle" xml:space="preserve">1</text>
+<text x="740" y="344" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">Every column is a string, exactly</text>
+<text x="740" y="368" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">as in the CSV: spaces kept, dates</text>
+<text x="740" y="392" fill="#16191f" font-size="13" font-weight="400" text-anchor="start" xml:space="preserve">as text, an empty charge.</text>
+<text x="740" y="426" fill="#16191f" font-size="13" font-weight="700" text-anchor="start" xml:space="preserve">Nothing has been copied yet.</text>
+</svg>
