@@ -227,6 +227,8 @@ You will create one policy, then one role that uses it. The screenshots come fro
 
 4. Replace the editor's contents with the policy below. Replace `<LAKE_BUCKET>` in both places with your lake bucket name from Lab 1.1 (for example `tini-dl-lake-123456789012`).
 
+   **Download:** [tini-dl-glue-lake-policy.json](lab-files/iam/tini-dl-glue-lake-policy.json), or copy it from the box below.
+
    ```json
    {
      "Version": "2012-10-17",
@@ -355,6 +357,8 @@ In **IAM → Roles**, search for `dms-vpc-role`. If it exists, skip to the next 
 
 1. In **IAM → Policies** choose **Create policy**, switch to **JSON** and paste the policy below. Replace `<LAKE_BUCKET>` in both places.
 
+   **Download:** [tini-dl-dms-bronze-policy.json](lab-files/iam/tini-dl-dms-bronze-policy.json), or copy it from the box below.
+
    ```json
    {
      "Version": "2012-10-17",
@@ -396,6 +400,8 @@ The analyst is a person who signs in to the console and runs Athena queries. You
 
 4. On **Set permissions** keep **Add user to group** and don't choose a group, or choose **Attach policies directly** and tick nothing. Choose **Next**, then **Create user**. On the last page, copy the **Console sign-in URL** and keep it with the password.
 5. Open the user `dl-analyst` → **Permissions** tab → **Add permissions → Create inline policy**. Switch to **JSON** and paste the policy below; replace `<ATHENA_BUCKET>` in both places.
+
+   **Download:** [athena-analyst.json](lab-files/iam/athena-analyst.json), or copy it from the box below.
 
    ```json
    {
@@ -471,6 +477,8 @@ In this exercise three data engineers join the group `tini-dl-engineers`, which 
 #### Step 1: Create the group's policy
 
 1. In **IAM → Policies** choose **Create policy**, switch to **JSON** (as in 1.3, Figures 1.3 and 1.4) and paste the policy below. Replace `<LAKE_BUCKET>`.
+
+   **Download:** [tini-dl-lake-browse-policy.json](lab-files/iam/tini-dl-lake-browse-policy.json), or copy it from the box below.
 
    ```json
    {
@@ -674,6 +682,8 @@ Choose **Launch instance**, then **View all instances**. Wait until **Instance s
 *Figure 3.2: Connect to instance → EC2 Instance Connect. Illustration.*
 
 > **Pasting in the terminal:** to create a file such as `compose.yaml`, type `cat > compose.yaml` and press Enter, paste the file's contents (Ctrl+Shift+V, or right-click → Paste), press Enter, then press **Ctrl+D**. Check it with `cat compose.yaml`. The labs use this for every file you create on the instance.
+>
+> **Or fetch the file:** every file the labs create on the instance is also in the course's `lab-files/sqlserver/` folder (`compose.yaml`, `seed.sql`, `enable-cdc.sql`, `changes.sql`). If the course page is online, you can download one straight onto the instance, for example `curl -fO <COURSE_URL>/lab-files/sqlserver/seed.sql`, where `<COURSE_URL>` is the page's address without `index.html`. Then set the passwords in it with `nano seed.sql` (Ctrl+O, Enter, Ctrl+X to save and exit).
 
 Install Docker:
 
@@ -696,6 +706,8 @@ exit
 ### 3.2 Start SQL Server
 
 In the Instance Connect terminal, create `compose.yaml` (`cat > compose.yaml`, paste, Ctrl+D). Replace both example passwords with strong lab-only values and save them in your password manager.
+
+**Download:** [compose.yaml](lab-files/sqlserver/compose.yaml), or copy it from the box below.
 
 ```yaml
 services:
@@ -754,6 +766,8 @@ The source is the **AmeriMed healthcare** clinic database: five related tables i
 | `Prescriptions` | transaction | 5 | `PrescriptionID` | `PrescriptionReference` |
 
 In the terminal, create `seed.sql` the same way with the script below. SQL Server enforces every primary key, foreign key and CHECK rule, but the text is **messy on purpose**: encounter references carry leading and trailing spaces, one encounter charge is unknown (`NULL`) and another is a real zero, patient 5 has no encounters, and most encounters have no prescription. Bronze exploration and Silver cleaning will find all of it.
+
+**Download:** [seed.sql](lab-files/sqlserver/seed.sql), or copy it from the box below.
 
 ```sql
 USE master;
@@ -883,6 +897,8 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 ### 3.4 Prepare SQL Server for ongoing replication
 
 DMS uses SQL Server replication for these primary-key tables. A self-managed SQL Server source needs full recovery, a full backup, SQL Server Agent and a local distribution database. Run:
+
+**Download:** [enable-cdc.sql](lab-files/sqlserver/enable-cdc.sql), or copy it from the box below.
 
 ```sql
 USE master;
@@ -1036,8 +1052,10 @@ The file is now at `s3://<LAKE_BUCKET>/landing/encounter_types/encounter_types.c
 
 The job copies the file **as is** (no cleaning, which is Silver's job) and only adds load metadata. You create it in the Glue console's script editor; Labs 7 and 8 create their jobs the same way.
 
-1. Open the **AWS Glue** console. In the left menu choose **ETL jobs**, then **Script editor** ①. Keep **Engine: Spark** and **Start fresh**, and choose **Create script**.
+1. Open the **AWS Glue** console. In the left menu choose **ETL jobs**, then **Script editor** ①. Keep **Engine: Spark** and **Start fresh**, and choose **Create script**. (If you downloaded the script, you can choose **Upload script** instead of **Start fresh**, pick the `.py` file, and skip step 2.)
 2. Delete the sample code in the **Script** tab and paste the script below ②.
+
+**Download:** [ingest_files.py](lab-files/glue/ingest_files.py), or copy it from the box below.
 
 ```python
 import sys
@@ -1299,6 +1317,8 @@ Silver uses **Apache Iceberg**, an open table format that adds a metadata layer 
 
 The job's script:
 
+**Download:** [bronze_to_silver.py](lab-files/glue/bronze_to_silver.py), or copy it from the box below.
+
 ```python
 import sys
 from awsglue.utils import getResolvedOptions
@@ -1532,6 +1552,8 @@ Gold answers the clinic's business questions: *follow patients through encounter
 
 The job's script:
 
+**Download:** [silver_to_gold.py](lab-files/glue/silver_to_gold.py), or copy it from the box below.
+
 ```python
 import sys
 from awsglue.utils import getResolvedOptions
@@ -1741,6 +1763,8 @@ Sign in as `dl-analyst-south` (workgroup `dl-analysts`) and run `SELECT patient_
 ### 10.1 Change the source
 
 Change **all five tables**: the three master tables and the two transaction tables. The statements run parents before children, because SQL Server enforces the foreign keys. Open the EC2 Instance Connect terminal again (Lab 3.1) and create `changes.sql`:
+
+**Download:** [changes.sql](lab-files/sqlserver/changes.sql), or copy it from the box below.
 
 ```sql
 USE amerimed;

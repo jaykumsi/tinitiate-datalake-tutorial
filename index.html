@@ -646,6 +646,7 @@ footer b{color:#fff;font-weight:600}
 <em>Figure 1.4: choose JSON in the policy editor.</em></p>
 </li>
 <li><p>Replace the editor's contents with the policy below. Replace <code>&lt;LAKE_BUCKET&gt;</code> in both places with your lake bucket name from Lab 1.1 (for example <code>tini-dl-lake-123456789012</code>).</p>
+<p><strong>Download:</strong> <a download href="lab-files/iam/tini-dl-glue-lake-policy.json">tini-dl-glue-lake-policy.json</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -764,6 +765,7 @@ footer b{color:#fff;font-weight:600}
 <h4 id="tini-dl-dms-s3-role"><code>tini-dl-dms-s3-role</code></h4>
 <ol>
 <li><p>In <strong>IAM → Policies</strong> choose <strong>Create policy</strong>, switch to <strong>JSON</strong> and paste the policy below. Replace <code>&lt;LAKE_BUCKET&gt;</code> in both places.</p>
+<p><strong>Download:</strong> <a download href="lab-files/iam/tini-dl-dms-bronze-policy.json">tini-dl-dms-bronze-policy.json</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -808,6 +810,7 @@ footer b{color:#fff;font-weight:600}
 <li><p>On <strong>Set permissions</strong> keep <strong>Add user to group</strong> and don't choose a group, or choose <strong>Attach policies directly</strong> and tick nothing. Choose <strong>Next</strong>, then <strong>Create user</strong>. On the last page, copy the <strong>Console sign-in URL</strong> and keep it with the password.</p>
 </li>
 <li><p>Open the user <code>dl-analyst</code> → <strong>Permissions</strong> tab → <strong>Add permissions → Create inline policy</strong>. Switch to <strong>JSON</strong> and paste the policy below; replace <code>&lt;ATHENA_BUCKET&gt;</code> in both places.</p>
+<p><strong>Download:</strong> <a download href="lab-files/iam/athena-analyst.json">athena-analyst.json</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -896,6 +899,7 @@ footer b{color:#fff;font-weight:600}
 <h4 id="step-1-create-the-group-s-policy">Step 1: Create the group's policy</h4>
 <ol>
 <li><p>In <strong>IAM → Policies</strong> choose <strong>Create policy</strong>, switch to <strong>JSON</strong> (as in 1.3, Figures 1.3 and 1.4) and paste the policy below. Replace <code>&lt;LAKE_BUCKET&gt;</code>.</p>
+<p><strong>Download:</strong> <a download href="lab-files/iam/tini-dl-lake-browse-policy.json">tini-dl-lake-browse-policy.json</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [
@@ -1118,6 +1122,7 @@ footer b{color:#fff;font-weight:600}
 <em>Figure 3.2: Connect to instance → EC2 Instance Connect. Illustration.</em></p>
 <blockquote class="note">
 <p><strong>Pasting in the terminal:</strong> to create a file such as <code>compose.yaml</code>, type <code>cat &gt; compose.yaml</code> and press Enter, paste the file's contents (Ctrl+Shift+V, or right-click → Paste), press Enter, then press <strong>Ctrl+D</strong>. Check it with <code>cat compose.yaml</code>. The labs use this for every file you create on the instance.</p>
+<p><strong>Or fetch the file:</strong> every file the labs create on the instance is also in the course's <code>lab-files/sqlserver/</code> folder (<code>compose.yaml</code>, <code>seed.sql</code>, <code>enable-cdc.sql</code>, <code>changes.sql</code>). If the course page is online, you can download one straight onto the instance, for example <code>curl -fO &lt;COURSE_URL&gt;/lab-files/sqlserver/seed.sql</code>, where <code>&lt;COURSE_URL&gt;</code> is the page's address without <code>index.html</code>. Then set the passwords in it with <code>nano seed.sql</code> (Ctrl+O, Enter, Ctrl+X to save and exit).</p>
 </blockquote>
 <p>Install Docker:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sudo dnf update -y
@@ -1136,6 +1141,7 @@ exit
 </blockquote>
 <h3 id="3-2-start-sql-server">3.2 Start SQL Server</h3>
 <p>In the Instance Connect terminal, create <code>compose.yaml</code> (<code>cat &gt; compose.yaml</code>, paste, Ctrl+D). Replace both example passwords with strong lab-only values and save them in your password manager.</p>
+<p><strong>Download:</strong> <a download href="lab-files/sqlserver/compose.yaml">compose.yaml</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-yaml">services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -1224,6 +1230,7 @@ docker logs tini-dl-sqlserver --tail 30
 </tbody>
 </table></div>
 <p>In the terminal, create <code>seed.sql</code> the same way with the script below. SQL Server enforces every primary key, foreign key and CHECK rule, but the text is <strong>messy on purpose</strong>: encounter references carry leading and trailing spaces, one encounter charge is unknown (<code>NULL</code>) and another is a real zero, patient 5 has no encounters, and most encounters have no prescription. Bronze exploration and Silver cleaning will find all of it.</p>
+<p><strong>Download:</strong> <a download href="lab-files/sqlserver/seed.sql">seed.sql</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">USE master;
 GO
 IF DB_ID(N'amerimed') IS NOT NULL BEGIN
@@ -1345,6 +1352,7 @@ docker exec tini-dl-sqlserver /opt/mssql-tools18/bin/sqlcmd \
 <p>✅ <strong>Checkpoint:</strong> counts are 5, 5, 5, 12 and 5, and the known encounter charges total <strong>1700</strong> (encounter 4's charge is unknown).</p>
 <h3 id="3-4-prepare-sql-server-for-ongoing-replication">3.4 Prepare SQL Server for ongoing replication</h3>
 <p>DMS uses SQL Server replication for these primary-key tables. A self-managed SQL Server source needs full recovery, a full backup, SQL Server Agent and a local distribution database. Run:</p>
+<p><strong>Download:</strong> <a download href="lab-files/sqlserver/enable-cdc.sql">enable-cdc.sql</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">USE master;
 GO
 BACKUP DATABASE amerimed TO DISK = N'/var/opt/mssql/data/amerimed-full.bak' WITH INIT;
@@ -1554,7 +1562,7 @@ c,TELEHEALTH
 D ,Home visit
 </code></pre></div>
 <ol>
-<li>Download the file: right-click <a href="lab-files/encounter_types.csv">encounter_types.csv</a> → <strong>Save link as</strong> (or save the text above as <code>encounter_types.csv</code>; keep the spaces after <code>a</code> and <code>D</code>).</li>
+<li>Download the file: right-click <a download href="lab-files/encounter_types.csv">encounter_types.csv</a> → <strong>Save link as</strong> (or save the text above as <code>encounter_types.csv</code>; keep the spaces after <code>a</code> and <code>D</code>).</li>
 <li>In the <strong>S3</strong> console open <code>&lt;LAKE_BUCKET&gt;</code> → <code>landing/</code>. Choose <strong>Create folder</strong>, name it <code>encounter_types</code>, and open it.</li>
 <li>Choose <strong>Upload → Add files</strong>, pick <code>encounter_types.csv</code> and choose <strong>Upload</strong>.</li>
 </ol>
@@ -1562,9 +1570,10 @@ D ,Home visit
 <h4 id="4b-2-the-ingest-job">4B.2 The ingest job</h4>
 <p>The job copies the file <strong>as is</strong> (no cleaning, which is Silver's job) and only adds load metadata. You create it in the Glue console's script editor; Labs 7 and 8 create their jobs the same way.</p>
 <ol>
-<li>Open the <strong>AWS Glue</strong> console. In the left menu choose <strong>ETL jobs</strong>, then <strong>Script editor</strong> ①. Keep <strong>Engine: Spark</strong> and <strong>Start fresh</strong>, and choose <strong>Create script</strong>.</li>
+<li>Open the <strong>AWS Glue</strong> console. In the left menu choose <strong>ETL jobs</strong>, then <strong>Script editor</strong> ①. Keep <strong>Engine: Spark</strong> and <strong>Start fresh</strong>, and choose <strong>Create script</strong>. (If you downloaded the script, you can choose <strong>Upload script</strong> instead of <strong>Start fresh</strong>, pick the <code>.py</code> file, and skip step 2.)</li>
 <li>Delete the sample code in the <strong>Script</strong> tab and paste the script below ②.</li>
 </ol>
+<p><strong>Download:</strong> <a download href="lab-files/glue/ingest_files.py">ingest_files.py</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
 from awsglue.utils import getResolvedOptions
 from awsglue.context import GlueContext
@@ -1900,6 +1909,7 @@ SELECT patientname FROM bronze_db.patients LIMIT 5;
 <h2 id="lab-7-bronze-silver-as-apache-iceberg-tables">Lab 7: Bronze → Silver as Apache Iceberg tables</h2>
 <p>Silver uses <strong>Apache Iceberg</strong>, an open table format that adds a metadata layer over Parquet files. The data still lives in S3, but each atomic write creates a snapshot. Athena and Glue can query the current table, inspect its history and time travel to an earlier snapshot.</p>
 <p>The job's script:</p>
+<p><strong>Download:</strong> <a download href="lab-files/glue/bronze_to_silver.py">bronze_to_silver.py</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
 from awsglue.utils import getResolvedOptions
 from awsglue.context import GlueContext
@@ -2195,6 +2205,7 @@ ORDER BY committed_at DESC;
 <p><strong>Teaching point: the repeated-charge trap.</strong> Encounter 1 has two prescriptions. Join encounters to prescriptions and sum the charge, and encounter 1's 100 is counted twice. Gold sums prescriptions <strong>per encounter first</strong>, then joins, so <code>fact_encounters</code> keeps exactly one row and one charge per encounter.</p>
 </blockquote>
 <p>The job's script:</p>
+<p><strong>Download:</strong> <a download href="lab-files/glue/silver_to_gold.py">silver_to_gold.py</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-python">import sys
 from awsglue.utils import getResolvedOptions
 from awsglue.context import GlueContext
@@ -2415,6 +2426,7 @@ FROM gold_db.agg_monthly_encounters GROUP BY encounter_month ORDER BY encounter_
 <h2 id="lab-10-cdc-end-to-end-then-automate-with-a-glue-workflow">Lab 10: CDC end to end, then automate with a Glue Workflow</h2>
 <h3 id="10-1-change-the-source">10.1 Change the source</h3>
 <p>Change <strong>all five tables</strong>: the three master tables and the two transaction tables. The statements run parents before children, because SQL Server enforces the foreign keys. Open the EC2 Instance Connect terminal again (Lab 3.1) and create <code>changes.sql</code>:</p>
+<p><strong>Download:</strong> <a download href="lab-files/sqlserver/changes.sql">changes.sql</a>, or copy it from the box below.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sql">USE amerimed;
 GO
 -- Patients: patient 3 moves from North to South
@@ -2676,23 +2688,23 @@ FROM gold_db.fact_encounters GROUP BY patient_region ORDER BY patient_region;
 </thead>
 <tbody>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/patients.csv">patients.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/patients.csv">patients.csv</a></td>
   <td><code>landing/healthcare-amerimed/patients/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/doctors.csv">doctors.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/doctors.csv">doctors.csv</a></td>
   <td><code>landing/healthcare-amerimed/doctors/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/medications.csv">medications.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/medications.csv">medications.csv</a></td>
   <td><code>landing/healthcare-amerimed/medications/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/encounters.csv">encounters.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/encounters.csv">encounters.csv</a></td>
   <td><code>landing/healthcare-amerimed/encounters/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/prescriptions.csv">prescriptions.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/landing/prescriptions.csv">prescriptions.csv</a></td>
   <td><code>landing/healthcare-amerimed/prescriptions/</code></td>
 </tr>
 </tbody>
@@ -3155,23 +3167,23 @@ I,2025-01-15 09:02:00.000,13,5,  Mu-Thirteen,b,Open,90,1,20250115,2025-01-15T09:
 </thead>
 <tbody>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/patients_cdc_20250115.csv">patients_cdc_20250115.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/patients_cdc_20250115.csv">patients_cdc_20250115.csv</a></td>
   <td><code>landing/healthcare-amerimed/cdc/patients/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/doctors_cdc_20250115.csv">doctors_cdc_20250115.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/doctors_cdc_20250115.csv">doctors_cdc_20250115.csv</a></td>
   <td><code>landing/healthcare-amerimed/cdc/doctors/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/medications_cdc_20250115.csv">medications_cdc_20250115.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/medications_cdc_20250115.csv">medications_cdc_20250115.csv</a></td>
   <td><code>landing/healthcare-amerimed/cdc/medications/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/encounters_cdc_20250115.csv">encounters_cdc_20250115.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/encounters_cdc_20250115.csv">encounters_cdc_20250115.csv</a></td>
   <td><code>landing/healthcare-amerimed/cdc/encounters/</code></td>
 </tr>
 <tr>
-  <td><a href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/prescriptions_cdc_20250115.csv">prescriptions_cdc_20250115.csv</a></td>
+  <td><a download href="advanced-migration-support/domains/healthcare-amerimed/s3-to-iceberg/data/cdc/prescriptions_cdc_20250115.csv">prescriptions_cdc_20250115.csv</a></td>
   <td><code>landing/healthcare-amerimed/cdc/prescriptions/</code></td>
 </tr>
 </tbody>

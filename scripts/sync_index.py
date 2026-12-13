@@ -54,6 +54,13 @@ class TutorialRenderer(mistune.HTMLRenderer):
         return ('<div class="code"><button class="copy" type="button">Copy</button>'
                 f'<pre><code class="language-{language}">{mistune.escape(code)}</code></pre></div>\n')
 
+    def link(self, text, url, title=None):
+        html = super().link(text, url, title)
+        # Course files (lab-files/, the bonus lab's data) download instead of opening.
+        if re.match(r"(lab-files|advanced-migration-support)/.+\.(csv|sql|py|json|yaml)$", url):
+            html = html.replace("<a ", "<a download ", 1)
+        return html
+
     def table(self, text):
         return f'<div class="scroll"><table>\n{text}</table></div>\n'
 

@@ -28,6 +28,9 @@ collisions, the 560 px screenshot has no sideways overflow, and the hop numbers 
    is EC2 Instance Connect in Labs 3 and 10.1 (SQL Server in Docker). Every CLI command lives in
    `## Appendix: CLI equivalents (optional)`, headed `A<lab>.<step>`; when a console step changes, change its appendix
    twin too. Files students upload are download links: `lab-files/` and the s3-to-iceberg `data/` CSVs.
+   Code students paste (IAM JSON, compose/SQL Server scripts, Glue jobs) has a `**Download:** [name](lab-files/…)` line
+   right above the block; `python scripts/export_lab_files.py` writes those blocks to `lab-files/` (never edit them by hand),
+   then run sync_index.py, which adds `download` to such links.
    Don't indent a Markdown table inside a numbered list: mistune prints it as raw text. End the list, put the table at
    column 0, and continue the list with the next number.
 5. Console pictures are SVG illustrations in `images/lab1`–`lab10/`, drawn by `scripts/make_console_figures.py` (Labs
